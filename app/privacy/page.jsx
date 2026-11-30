@@ -49,7 +49,8 @@ export default function PrivacyPage() {
           <p>
             This website does not intentionally use advertising or behavioural analytics
             cookies. Staff authentication may use browser storage to maintain a signed-in
-            session.
+            session. The contact page embeds a Google Map, which is served by Google and
+            may set its own cookies once the map loads.
           </p>
 
           <h2>Data questions</h2>

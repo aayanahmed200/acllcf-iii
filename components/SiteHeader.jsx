@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const NAV = [
   { href: '/', label: 'Home' },
@@ -16,6 +16,8 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const menuRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,8 +34,14 @@ export default function SiteHeader() {
     document.body.classList.toggle('menu-open', open);
     if (!open) return undefined;
 
+    const firstLink = menuRef.current && menuRef.current.querySelector('a');
+    if (firstLink) firstLink.focus({ preventScroll: true });
+
     const onKey = event => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        if (toggleRef.current) toggleRef.current.focus({ preventScroll: true });
+      }
     };
     const onResize = () => {
       if (window.innerWidth > 960) setOpen(false);
@@ -71,6 +79,7 @@ export default function SiteHeader() {
         </nav>
 
         <button
+          ref={toggleRef}
           className={`menu-toggle${open ? ' is-open' : ''}`}
           type="button"
           aria-expanded={open}
@@ -85,7 +94,12 @@ export default function SiteHeader() {
         </button>
       </header>
 
-      <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} hidden={!open}>
+      <div
+        id="mobile-menu"
+        ref={menuRef}
+        className={`mobile-menu${open ? ' is-open' : ''}`}
+        hidden={!open}
+      >
         <nav aria-label="Festival sections">
           {NAV.map((item, index) => (
             <Link
