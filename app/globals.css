@@ -663,7 +663,7 @@ ul, ol {
 }
 
 .article {
-  max-width: 780px;
+  max-width: 660px;
   margin: 0 auto;
 }
 
@@ -690,7 +690,7 @@ ul, ol {
 }
 
 .article p + p {
-  margin-top: 16px;
+  margin-top: 22px;
 }
 
 .article a {
