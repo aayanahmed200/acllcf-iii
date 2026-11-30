@@ -21,5 +21,20 @@ for y in range(h):
             a,
         ))
 
+box = out.getbbox()
+if box:
+    pad = round(max(box[2] - box[0], box[3] - box[1]) * 0.06)
+    box = (
+        max(0, box[0] - pad),
+        max(0, box[1] - pad),
+        min(w, box[2] + pad),
+        min(h, box[3] + pad),
+    )
+    side = max(box[2] - box[0], box[3] - box[1])
+    square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    cropped = out.crop(box)
+    square.alpha_composite(cropped, ((side - cropped.width) // 2, (side - cropped.height) // 2))
+    out = square.resize((512, 512), Image.LANCZOS)
+
 out.save('public/emblem.png')
 print('public/emblem.png', out.size)
