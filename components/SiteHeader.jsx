@@ -53,7 +53,7 @@ export default function SiteHeader() {
         </button>
 
         <Link className="site-mark" href="/" aria-label="ACLLCF III home">
-          <img src="/icon.png" alt="" width="46" height="46" />
+          <img src="/emblem.png" alt="" width="46" height="46" />
         </Link>
       </header>
 
