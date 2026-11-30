@@ -465,6 +465,28 @@ select {
   font-size: 15px;
 }
 
+.contact-note {
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.quiet-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.quiet-link {
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.quiet-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 .venue-link {
   display: flex;
   width: fit-content;

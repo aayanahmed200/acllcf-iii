@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowIcon, InstagramIcon, MailIcon, PinIcon } from '../../components/Icons';
 
 export const metadata = {
@@ -48,9 +49,12 @@ export default function ContactPage() {
             <div>
               <h2 className="venue-name">Aitchison College</h2>
               <p className="venue-meta">Lahore, Pakistan</p>
-              <p className="section-note section-note--tight">
-                Staff access to the scoring workspace is invitation-only. Write to the
-                festival email above.
+              <p className="section-note contact-note">
+                Scoring is handled by the festival office. Access is issued to category
+                heads before the festival.
+              </p>
+              <p className="quiet-line">
+                Festival staff can <Link className="quiet-link" href="/admin">sign in to the workspace</Link>.
               </p>
               <a
                 className="text-link"
