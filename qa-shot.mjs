@@ -36,6 +36,7 @@ await send('Log.enable');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const cases = [
+  { name: 'home-320', url: '/', width: 320, height: 700, mobile: true },
   { name: 'home-390', url: '/', width: 390, height: 844, mobile: true },
   { name: 'home-768', url: '/', width: 768, height: 1024, mobile: true },
   { name: 'home-1440', url: '/', width: 1440, height: 900, mobile: false },
@@ -43,6 +44,9 @@ const cases = [
   { name: 'wings-1440', url: '/wings', width: 1440, height: 1200, mobile: false },
   { name: 'contact-1440', url: '/contact', width: 1440, height: 1400, mobile: false },
   { name: 'leaderboard-1440', url: '/leaderboard', width: 1440, height: 1100, mobile: false },
+  { name: 'about-1024', url: '/about', width: 1024, height: 900, mobile: false },
+  { name: 'contact-390', url: '/contact', width: 390, height: 1000, mobile: true },
+  { name: 'home-1920', url: '/', width: 1920, height: 1080, mobile: false },
   { name: 'admin-390', url: '/admin', width: 390, height: 844, mobile: true },
   { name: '404-1440', url: '/missing-page', width: 1440, height: 900, mobile: false }
 ];
