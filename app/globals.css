@@ -1189,6 +1189,12 @@ select option {
   }
 }
 
+@media (max-aspect-ratio: 1/1) {
+  .hero-media img {
+    object-position: 12% 50%;
+  }
+}
+
 @media (max-width: 680px) {
   .hero {
     min-height: 92svh;
