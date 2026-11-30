@@ -9,27 +9,32 @@ const WINGS = [
   {
     roman: 'I',
     name: 'English',
-    copy: 'A celebration of expression and eloquence, the English Wing challenges participants to explore the depths of language through debate, creative writing, dramatic arts and literary analysis. It is where voices rise, ideas meet, and words leave a lasting impact.'
+    copy: 'Debate, creative writing, dramatic arts and literary analysis.',
+    events: 'Debate · Creative writing · Drama · Literary analysis'
   },
   {
     roman: 'II',
     name: 'French',
-    copy: 'A journey into the elegance of Francophone culture, the French Wing blends language with creativity. Participants showcase their flair through dialogues, poetry and cultural presentations that celebrate the art, history and sophistication of France.'
+    copy: 'Language, poetry and Francophone culture.',
+    events: 'Dialogue · Poetry · Cultural presentation'
   },
   {
     roman: 'III',
     name: 'German',
-    copy: 'Structured yet expressive, the German Wing opens the door to one of Europe’s influential languages and literary traditions. Competitions in language skills, poetry and cultural knowledge offer a taste of the Germanic world.'
+    copy: 'Language skills, poetry and cultural knowledge.',
+    events: 'Language skills · Poetry · Cultural knowledge'
   },
   {
     roman: 'IV',
     name: 'Heritage & Horizons',
-    copy: 'Combining History and Geography, this wing brings time and place alive. Delegates explore historical analysis, simulations and storytelling, reading the world like a map and the past as a guide to the present.'
+    copy: 'History and geography, read together.',
+    events: 'Historical analysis · Simulations · Storytelling'
   },
   {
     roman: 'V',
     name: 'Faith & Expression',
-    copy: 'Combining Islamic Studies and Urdu, this wing honours the richness of Islamic thought alongside the beauty of the national language. Through recitation, speeches, mushaira, prose readings and discussion, it fosters a deeper connection with faith, philosophy and South Asian literary heritage.'
+    copy: 'Islamic Studies and Urdu.',
+    events: 'Recitation · Speeches · Mushaira · Prose'
   }
 ];
 
@@ -38,33 +43,30 @@ export default function WingsPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">II · Our Wings</p>
-          <h1 className="page-title">Five wings, one festival.</h1>
-          <p className="page-lead">
-            Each wing is a chapter of its own — with its own languages, traditions and
-            competitions.
-          </p>
+          <p className="page-label">Wings</p>
+          <h1 className="page-title">Five wings.</h1>
+          <p className="page-lead">Each wing carries its own languages and competitions.</p>
         </div>
       </header>
 
       <section className="section">
         <div className="wrap">
-          <div className="wings-list">
+          <div className="wings-list wings-list--full">
             {WINGS.map(wing => (
               <article className="wing-row" key={wing.roman}>
                 <span className="roman">{wing.roman}</span>
-                <h2 className="wing-name">{wing.name}</h2>
-                <p className="wing-copy">{wing.copy}</p>
+                <div>
+                  <h2 className="wing-name">{wing.name}</h2>
+                  <p className="wing-copy">{wing.copy}</p>
+                </div>
+                <p className="wing-events">{wing.events}</p>
               </article>
             ))}
           </div>
 
-          <div className="section-foot">
-            <p className="section-note" style={{ marginTop: 0 }}>
-              Individual competition categories and scoring schedules will be published by
-              the festival administration.
-            </p>
-          </div>
+          <p className="section-note section-note--foot">
+            Categories and schedules are published by the festival office.
+          </p>
         </div>
       </section>
     </main>

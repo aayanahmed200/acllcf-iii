@@ -47,6 +47,7 @@ const cases = [
   { name: 'about-1024', url: '/about', width: 1024, height: 900, mobile: false },
   { name: 'contact-390', url: '/contact', width: 390, height: 1000, mobile: true },
   { name: 'contact-map', url: '/contact', width: 1440, height: 900, mobile: false, scrollTo: '.map-frame' },
+  { name: 'home-map', url: '/', width: 1440, height: 900, mobile: false, scrollTo: '.map-frame' },
   { name: 'home-1920', url: '/', width: 1920, height: 1080, mobile: false },
   { name: 'admin-390', url: '/admin', width: 390, height: 844, mobile: true },
   { name: '404-1440', url: '/missing-page', width: 1440, height: 900, mobile: false }

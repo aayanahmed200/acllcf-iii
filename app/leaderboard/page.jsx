@@ -1,8 +1,8 @@
 export const metadata = {
-  title: 'Live Team & Delegation Standings',
+  title: 'Team & Delegation Standings',
   alternates: { canonical: '/leaderboard' },
   description:
-    'Published team and delegation standings for ACLLCF III, with the rules behind both rankings.'
+    'Team and delegation standings for ACLLCF III, published once results are confirmed.'
 };
 
 export default function LeaderboardPage() {
@@ -10,12 +10,9 @@ export default function LeaderboardPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">III · The Live Table</p>
-          <h1 className="page-title">The standings.</h1>
-          <p className="page-lead">
-            Follow the teams and school delegations as results are confirmed across the
-            festival.
-          </p>
+          <p className="page-label">Standings</p>
+          <h1 className="page-title">The table.</h1>
+          <p className="page-lead">Results appear here as the festival office confirms them.</p>
         </div>
       </header>
 
@@ -30,41 +27,22 @@ export default function LeaderboardPage() {
             <div className="standings-empty">
               <p className="title">No results published yet.</p>
               <p className="copy">
-                Standings appear here once the festival administration releases the first
-                set of category results. Registered teams may be listed before scoring
-                begins; award positions stay open until points are confirmed.
+                Team and delegation tables open once the first round is scored. Draft and
+                withdrawn entries are never shown.
               </p>
             </div>
           </div>
 
           <div className="notes">
             <div>
-              <h3>Team awards</h3>
-              <p>
-                Each registered team is ranked independently on its own published points.
-                Equal totals share a place.
-              </p>
+              <h2>Team awards</h2>
+              <p>Each registered team is ranked on its own published points.</p>
             </div>
             <div>
-              <h3>Delegation awards</h3>
+              <h2>Delegation awards</h2>
               <p>
-                A delegation&apos;s total adds the published points of every team that school
-                registers. A school may enter more than one team, so Best Team and Best
-                Delegation are separate rankings.
-              </p>
-            </div>
-            <div>
-              <h3>Published only</h3>
-              <p>
-                Draft and void entries are never shown publicly. Results may be corrected
-                after review.
-              </p>
-            </div>
-            <div>
-              <h3>Questions</h3>
-              <p>
-                For queries about a result, contact the festival office at{' '}
-                <a href="mailto:acllcf.iii@gmail.com">acllcf.iii@gmail.com</a>.
+                A school&apos;s total adds the points of every team it registers, so Best
+                Team and Best Delegation are separate tables.
               </p>
             </div>
           </div>

@@ -1,8 +1,10 @@
+import { ArrowIcon, InstagramIcon, MailIcon, PinIcon } from '../../components/Icons';
+
 export const metadata = {
   title: 'Contact & Venue',
   alternates: { canonical: '/contact' },
   description:
-    'Write to ACLLCF III, follow the festival, and find Aitchison College in Lahore.'
+    'Contact ACLLCF III and find Aitchison College, Lahore, on the map.'
 };
 
 export default function ContactPage() {
@@ -10,66 +12,66 @@ export default function ContactPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">IV · Correspondence</p>
-          <h1 className="page-title">Venue &amp; correspondence.</h1>
-          <p className="page-lead">Find us in Lahore, or write to us.</p>
+          <p className="page-label">Contact</p>
+          <h1 className="page-title">Get in touch.</h1>
+          <p className="page-lead">15–16 January 2027 · Aitchison College, Lahore</p>
         </div>
       </header>
 
       <section className="section">
         <div className="wrap">
-          <div className="contact-grid">
-            <div className="contact-block">
-              <p className="label">Email</p>
-              <a className="value" href="mailto:acllcf.iii@gmail.com">acllcf.iii@gmail.com</a>
-              <p>For festival enquiries and correspondence.</p>
-            </div>
+          <div className="contact-cards">
+            <a className="contact-card" href="mailto:acllcf.iii@gmail.com">
+              <MailIcon />
+              <span>
+                <span className="k">Email</span>
+                <span className="v">acllcf.iii@gmail.com</span>
+              </span>
+              <ArrowIcon className="go" />
+            </a>
 
-            <div className="contact-block">
-              <p className="label">Instagram</p>
-              <a
-                className="value"
-                href="https://instagram.com/acllcf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                @acllcf
-              </a>
-              <p>Updates and announcements from ACLLCF III.</p>
-            </div>
+            <a
+              className="contact-card"
+              href="https://instagram.com/acllcf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <InstagramIcon />
+              <span>
+                <span className="k">Instagram</span>
+                <span className="v">@acllcf</span>
+              </span>
+              <ArrowIcon className="go" />
+            </a>
           </div>
 
-          <div className="contact-grid">
-            <div className="contact-block">
-              <p className="label">The venue</p>
+          <div className="venue-grid">
+            <div>
+              <h2 className="venue-name">Aitchison College</h2>
+              <p className="venue-meta">Lahore, Pakistan</p>
+              <p className="section-note section-note--tight">
+                Staff access to the scoring workspace is invitation-only. Write to the
+                festival email above.
+              </p>
               <a
-                className="value"
+                className="text-link"
                 href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
                 target="_blank"
                 rel="noreferrer"
               >
-                Aitchison College, Lahore
+                <PinIcon className="link-icon" /> Directions
               </a>
-              <p>15–16 January 2027 · Lahore, Pakistan</p>
             </div>
 
-            <div className="contact-block">
-              <p className="label">Festival office</p>
-              <p>
-                Staff access to the scoring workspace is invitation-only. Write to the
-                festival email above for access or result queries.
-              </p>
+            <div className="map-frame">
+              <iframe
+                title="Map showing Aitchison College, Lahore"
+                src="https://www.google.com/maps?q=31.5516555,74.3463241&z=16&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
-          </div>
-
-          <div className="map-frame">
-            <iframe
-              title="Map showing Aitchison College, Lahore"
-              src="https://www.google.com/maps?q=31.5516555,74.3463241&z=16&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
           </div>
         </div>
       </section>

@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter';
 export const metadata = {
   metadataBase: new URL('https://acllcf.vercel.app'),
   title: {
-    default: 'ACLLCF III — Till the Third.',
+    default: 'ACLLCF III — Aitchison College Festival',
     template: '%s | ACLLCF III'
   },
   description:
@@ -20,7 +20,7 @@ export const metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'ACLLCF III — Till the Third.',
+    title: 'ACLLCF III — Aitchison College Festival',
     description:
       'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
     url: 'https://acllcf.vercel.app',
@@ -31,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ACLLCF III — Till the Third.',
+    title: 'ACLLCF III — Aitchison College Festival',
     description:
       'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
     images: ['/og-image.jpg']

@@ -1,113 +1,67 @@
 import Link from 'next/link';
+import { ArrowIcon, InstagramIcon, MailIcon, PinIcon } from '../components/Icons';
 
 export const metadata = {
   alternates: { canonical: '/' }
 };
 
 const WINGS = [
-  {
-    roman: 'I',
-    name: 'English',
-    copy: 'Debate, creative writing, dramatic arts and literary analysis — the wing where voices rise and words leave a mark.'
-  },
-  {
-    roman: 'II',
-    name: 'French',
-    copy: 'Francophone language, poetry and cultural presentation, from dialogue to the art and history of France.'
-  },
-  {
-    roman: 'III',
-    name: 'German',
-    copy: 'Language skills, poetry and cultural knowledge — structured, expressive, and a door into the Germanic world.'
-  },
-  {
-    roman: 'IV',
-    name: 'Heritage & Horizons',
-    copy: 'History and Geography read together: historical analysis, simulations and storytelling across time and place.'
-  },
-  {
-    roman: 'V',
-    name: 'Faith & Expression',
-    copy: 'Islamic Studies and Urdu in dialogue — recitation, speeches, mushaira and South Asian literary heritage.'
-  }
+  { roman: 'I', name: 'English', copy: 'Debate, creative writing, drama and literary analysis.' },
+  { roman: 'II', name: 'French', copy: 'Language, poetry and Francophone culture.' },
+  { roman: 'III', name: 'German', copy: 'Language skills, poetry and cultural knowledge.' },
+  { roman: 'IV', name: 'Heritage & Horizons', copy: 'History and geography, read together.' },
+  { roman: 'V', name: 'Faith & Expression', copy: 'Islamic Studies and Urdu: recitation, speeches and mushaira.' }
 ];
 
 export default function HomePage() {
   return (
     <main id="main">
       <section className="hero">
-        <div className="hero-media">
+        <div className="hero-media" aria-hidden="true">
           <img
             src="/campus-aerial.webp"
-            alt="Aerial view of the Aitchison College campus in Lahore"
-            width="2560"
-            height="1138"
+            alt=""
+            width="3200"
+            height="1422"
             fetchPriority="high"
             decoding="async"
           />
         </div>
-
-        <div className="hero-inner">
-          <h1 className="hero-wordmark">ACLLCF III</h1>
-          <p className="hero-tagline">Till the Third.</p>
-          <p className="hero-sub">The Aitchison College Literary, Languages &amp; Cultural Festival</p>
-
-          <div className="hero-actions">
-            <Link className="button solid" href="/about">Explore the festival</Link>
-            <Link className="text-link" href="/leaderboard">View the standings</Link>
-          </div>
-
-          <div className="hero-meta">
-            <div>
-              <span className="meta-label">Dates</span>
-              <span className="meta-value">15–16 January 2027</span>
-            </div>
-            <div>
-              <span className="meta-label">Venue</span>
-              <span className="meta-value">Aitchison College, Lahore</span>
-            </div>
-            <div>
-              <span className="meta-label">Edition</span>
-              <span className="meta-value">The third</span>
-            </div>
-          </div>
-        </div>
+        <h1 className="hero-wordmark">ACLLCF III</h1>
       </section>
+
+      <div className="factbar">
+        <div className="wrap factbar-inner">
+          <span>15–16 January 2027</span>
+          <span>Aitchison College, Lahore</span>
+          <span>Third edition</span>
+        </div>
+      </div>
 
       <section className="section" id="festival">
         <div className="wrap">
-          <p className="section-label">I · The Festival</p>
-
-          <div className="festival-grid">
-            <h2 className="section-title">A festival of letters, languages and culture.</h2>
-            <div className="festival-copy">
-              <p>
-                At ACLLCF, young people find their voice — in debate and verse, in the
-                languages of our heritage and those of the wider world. Across two days,
-                delegates compete, collaborate and discover common ground in the company
-                of fellow readers, speakers and thinkers.
+          <p className="section-label">The festival</p>
+          <div className="split">
+            <h2 className="section-title">Literature, languages and culture.</h2>
+            <div>
+              <p className="section-note">
+                Two days of competition across five wings, hosted by Aitchison College,
+                Lahore. Delegations travel from schools across Pakistan.
               </p>
-              <p>
-                The third edition follows ACLLCF II, which brought more than 850 delegates
-                and thirty competition categories to the Aitchison campus. We carry that
-                standard forward on 15–16 January 2027.{' '}
-                <Link href="/about">More about the festival</Link>
-              </p>
-            </div>
-          </div>
-
-          <div className="stats">
-            <div className="stat">
-              <p className="value">850+</p>
-              <p className="label">Delegates at ACLLCF II</p>
-            </div>
-            <div className="stat">
-              <p className="value">02</p>
-              <p className="label">Days of festival</p>
-            </div>
-            <div className="stat">
-              <p className="value">30+</p>
-              <p className="label">Categories last edition</p>
+              <div className="stats">
+                <div className="stat">
+                  <p className="value">850+</p>
+                  <p className="label">Delegates, ACLLCF II</p>
+                </div>
+                <div className="stat">
+                  <p className="value">02</p>
+                  <p className="label">Days</p>
+                </div>
+                <div className="stat">
+                  <p className="value">30+</p>
+                  <p className="label">Categories</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -115,13 +69,7 @@ export default function HomePage() {
 
       <section className="section" id="wings">
         <div className="wrap">
-          <p className="section-label">II · The Wings</p>
-          <h2 className="section-title">Five wings, one festival.</h2>
-          <p className="section-note">
-            Each wing is a chapter of its own — with its own languages, traditions and
-            competitions.
-          </p>
-
+          <p className="section-label">The wings</p>
           <div className="wings-list">
             {WINGS.map(wing => (
               <article className="wing-row" key={wing.roman}>
@@ -131,91 +79,64 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-
           <div className="section-foot">
-            <Link className="text-link" href="/wings">Explore all five wings</Link>
-            <span className="section-note" style={{ marginTop: 0 }}>
-              Individual categories and schedules are published by the festival administration.
-            </span>
+            <Link className="text-link" href="/wings">
+              All five wings <ArrowIcon className="link-icon" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="section" id="competition">
+      <section className="section" id="venue">
         <div className="wrap">
-          <p className="section-label">III · The Competition</p>
-
-          <div className="competition-grid">
+          <p className="section-label">The venue</p>
+          <div className="venue-grid">
             <div>
-              <h2 className="section-title">Two rankings, one register of results.</h2>
-              <p className="section-note">
-                Team awards rank each registered team on its own points. Delegation awards
-                add the published points of every team a school registers, so a school with
-                several teams competes on both tables. Equal totals share a place.
-              </p>
-              <div className="section-foot">
-                <Link className="text-link" href="/leaderboard">See how standings are published</Link>
-              </div>
-            </div>
+              <h2 className="venue-name">Aitchison College</h2>
+              <p className="venue-meta">15–16 January 2027 · Lahore, Pakistan</p>
 
-            <ul className="awards">
-              <li>
-                <span className="award-name">Best Team</span>
-                <span className="award-note">The highest published total for a single registered team.</span>
-              </li>
-              <li>
-                <span className="award-name">Runner-up Team</span>
-                <span className="award-note">The next ranked team, or a shared place on equal points.</span>
-              </li>
-              <li>
-                <span className="award-name">Best Delegation</span>
-                <span className="award-note">Combined points across every team registered by one school.</span>
-              </li>
-              <li>
-                <span className="award-name">Runner-up Delegation</span>
-                <span className="award-note">The next ranked school, or a shared place on equal points.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="gathering">
-        <div className="wrap">
-          <p className="section-label">IV · The Gathering</p>
-
-          <div className="gathering">
-            <div>
-              <h2 className="section-title">The next chapter belongs to those who arrive.</h2>
-              <p className="section-note">
-                Join us at Aitchison College, Lahore, on 15–16 January 2027. Follow the
-                festival and keep an eye on the standings as the competition unfolds.
-              </p>
-
-              <div className="venue">
-                <span className="venue-name">Aitchison College</span>
-                <span className="venue-meta">15–16 January 2027 · Lahore, Pakistan</span>
-              </div>
-            </div>
-
-            <div className="gathering-actions">
-              <Link className="button" href="/contact">Venue &amp; correspondence</Link>
               <a
-                className="text-link"
+                className="text-link venue-link"
                 href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
                 target="_blank"
                 rel="noreferrer"
               >
-                Directions
+                <PinIcon className="link-icon" /> Directions
               </a>
-              <a
-                className="text-link"
-                href="https://instagram.com/acllcf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Follow @acllcf
-              </a>
+
+              <div className="icon-links">
+                <a
+                  className="icon-link"
+                  href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Directions to Aitchison College"
+                >
+                  <PinIcon />
+                </a>
+                <a className="icon-link" href="mailto:acllcf.iii@gmail.com" aria-label="Email the festival">
+                  <MailIcon />
+                </a>
+                <a
+                  className="icon-link"
+                  href="https://instagram.com/acllcf"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="ACLLCF on Instagram"
+                >
+                  <InstagramIcon />
+                </a>
+              </div>
+            </div>
+
+            <div className="map-frame">
+              <iframe
+                title="Map showing Aitchison College, Lahore"
+                src="https://www.google.com/maps?q=31.5516555,74.3463241&z=15&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

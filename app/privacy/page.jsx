@@ -19,7 +19,8 @@ export default function PrivacyPage() {
       </header>
 
       <section className="section">
-        <div className="article">
+        <div className="wrap">
+          <div className="article">
           <p className="lede">Last updated: 30 November 2026.</p>
 
           <h2>Public event information</h2>
@@ -64,6 +65,7 @@ export default function PrivacyPage() {
             This notice describes the current site implementation and is not a substitute
             for legal advice or an organiser-approved privacy policy.
           </p>
+          </div>
         </div>
       </section>
     </main>

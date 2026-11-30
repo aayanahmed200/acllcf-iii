@@ -1,17 +1,17 @@
-import Link from 'next/link';
+import { InstagramIcon, MailIcon } from '../../components/Icons';
 
 export const metadata = {
   title: 'About the Festival',
   alternates: { canonical: '/about' },
   description:
-    'The idea behind ACLLCF, a welcome from the executive council, and the people behind the third edition.'
+    'The Aitchison College Literary, Languages & Cultural Festival, third edition, 15–16 January 2027.'
 };
 
 const COUNCIL = [
-  { initials: 'AN', name: 'Ali Nawaz', role: 'President of Event' },
-  { initials: 'MS', name: 'Mehdi Ali Syed', role: 'General Secretary of Event' },
-  { initials: 'MH', name: 'Momin Hashim', role: 'General Secretary of Event' },
-  { initials: 'AA', name: 'M. Aayan Ahmed', role: 'Head of Event' }
+  { name: 'Ali Nawaz', role: 'President of Event' },
+  { name: 'Mehdi Ali Syed', role: 'General Secretary of Event' },
+  { name: 'Momin Hashim', role: 'General Secretary of Event' },
+  { name: 'M. Aayan Ahmed', role: 'Head of Event' }
 ];
 
 export default function AboutPage() {
@@ -19,75 +19,54 @@ export default function AboutPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">I · About</p>
-          <h1 className="page-title">A festival of letters, languages and culture.</h1>
-          <p className="page-lead">
-            Two days for literature, language, ideas and the people who bring them to life.
-          </p>
+          <p className="page-label">About</p>
+          <h1 className="page-title">The third edition.</h1>
+          <p className="page-lead">15–16 January 2027 · Aitchison College, Lahore</p>
         </div>
       </header>
 
       <section className="section">
-        <div className="article">
-          <h2>The idea</h2>
+        <div className="wrap">
+          <div className="article">
           <p className="lede">
-            Words matter. So do the voices behind them.
+            ACLLCF is the Aitchison College Literary, Languages &amp; Cultural Festival:
+            two days of competition in English, French, German, Heritage &amp; Horizons and
+            Faith &amp; Expression.
           </p>
           <p>
-            The Aitchison College Literary, Languages &amp; Cultural Festival brings
-            together students from across the country to celebrate literature, language
-            and culture through spirited competition and collaboration. At its heart is a
-            simple belief: that words matter — and that listening to one another is where
-            common ground begins.
+            The second edition brought more than 850 delegates and thirty categories to the
+            campus. The third keeps that programme and adds to it. Delegations register
+            through their schools; categories and schedules are issued by the festival
+            office.
           </p>
 
-          <h2>A welcome from the council</h2>
-          <div className="letter">
-            <p>Dear Delegates, Teachers and Friends of the Festival,</p>
-            <p>
-              It is with great pride and warmth that we welcome you to the third edition of
-              the Aitchison College Literary, Languages &amp; Cultural Festival. Whether you
-              are travelling from Karachi or Quetta, Peshawar or Islamabad, or simply
-              crossing Lahore, you arrive as part of a gathering that belongs to the whole
-              nation.
-            </p>
-            <p>
-              ACLLCF was founded on a simple belief: that words matter. In debate and verse,
-              in the languages of our heritage and those of the wider world, young people
-              find their voice — and in hearing one another, they find common ground. Over
-              two days, you will compete, collaborate, and, we hope, leave with friendships
-              that outlast the final ceremony.
-            </p>
-            <p>
-              Our predecessors set a remarkable standard with ACLLCF II. We have inherited
-              their torch with gratitude, and we promise to carry it further — with sharper
-              competitions, warmer hospitality, and a festival worthy of the talent you
-              bring.
-            </p>
-            <p>
-              We look forward to receiving you at Aitchison College on 15–16 January 2027.
-              Come ready to speak, to listen, and to be inspired.
-            </p>
-            <p className="signature">The Executive Council · ACLLCF III</p>
-          </div>
-
-          <h2>The people behind the third edition</h2>
+          <h2>The council</h2>
           <ul className="council">
             {COUNCIL.map(person => (
-              <li key={person.initials + person.name}>
-                <span className="initials">{person.initials}</span>
+              <li key={person.name}>
                 <span className="name">{person.name}</span>
                 <span className="role">{person.role}</span>
               </li>
             ))}
           </ul>
 
-          <h2>Get in touch</h2>
-          <p>
-            For festival enquiries, write to{' '}
-            <a href="mailto:acllcf.iii@gmail.com">acllcf.iii@gmail.com</a>, or find the
-            venue and directions on the <Link href="/contact">contact page</Link>.
-          </p>
+          <h2>Contact</h2>
+          <p>For registration, scheduling and results, write to the festival office.</p>
+          <div className="icon-links">
+            <a className="icon-link" href="mailto:acllcf.iii@gmail.com" aria-label="Email the festival">
+              <MailIcon />
+            </a>
+            <a
+              className="icon-link"
+              href="https://instagram.com/acllcf"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="ACLLCF on Instagram"
+            >
+              <InstagramIcon />
+            </a>
+          </div>
+        </div>
         </div>
       </section>
     </main>

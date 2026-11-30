@@ -63,7 +63,7 @@ export default function SiteHeader() {
 
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <Link className="site-mark" href="/" aria-label="ACLLCF III — home">
-          <img src="/emblem.png" alt="" width="46" height="46" aria-hidden="true" />
+          <img src="/emblem.png" alt="" width="68" height="68" aria-hidden="true" />
         </Link>
 
         <nav className="site-nav" aria-label="Festival">
@@ -112,12 +112,12 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/admin" onClick={() => setOpen(false)}>
-            <span>06</span>
-            Staff access
-          </Link>
         </nav>
-        <p className="mobile-menu-foot">Aitchison College · Lahore · 15–16 January 2027</p>
+        <p className="mobile-menu-foot">
+          Aitchison College, Lahore
+          <br />
+          15–16 January 2027
+        </p>
       </div>
     </>
   );

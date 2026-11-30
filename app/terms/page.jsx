@@ -18,7 +18,8 @@ export default function TermsPage() {
       </header>
 
       <section className="section">
-        <div className="article">
+        <div className="wrap">
+          <div className="article">
           <p className="lede">Last updated: 30 November 2026.</p>
 
           <h2>Using the website</h2>
@@ -52,6 +53,7 @@ export default function TermsPage() {
             These website terms are a practical notice pending formal approval by the event
             organisers; they are not legal advice.
           </p>
+          </div>
         </div>
       </section>
     </main>
