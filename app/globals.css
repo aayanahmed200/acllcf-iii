@@ -158,6 +158,10 @@ ul, ol {
 .menu-toggle.is-open .menu-toggle-bars i:last-child { transform: translateY(-3px) rotate(-45deg); }
 
 .mobile-menu {
+  display: none;
+}
+
+.mobile-menu.is-open {
   position: fixed;
   inset: 0;
   z-index: 55;
@@ -167,6 +171,10 @@ ul, ol {
   flex-direction: column;
   justify-content: space-between;
   animation: menu-in 0.3s ease both;
+}
+
+.mobile-menu[hidden] {
+  display: none;
 }
 
 @keyframes menu-in {
@@ -926,6 +934,8 @@ ul, ol {
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .site-nav { display: none; }
+
+  .mobile-menu.is-open { display: flex; }
   .menu-toggle { display: inline-flex; }
   .site-header { height: 72px; }
   .festival-grid,
