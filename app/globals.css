@@ -1004,6 +1004,13 @@ ul, ol {
   }
 
   .hero-meta > div:last-child { display: none; }
+}
+
+@media (max-width: 380px) {
+  .hero-meta {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
   .site-header { height: 76px; }
 
