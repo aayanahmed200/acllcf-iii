@@ -2,12 +2,14 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Staff Access',
+  alternates: { canonical: '/admin' },
+  robots: { index: false, follow: false },
   description: 'Scoring office access for the ACLLCF III festival administration.'
 };
 
 export default function AdminPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">Scoring office</p>

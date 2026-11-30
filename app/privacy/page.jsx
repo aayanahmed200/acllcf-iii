@@ -1,11 +1,12 @@
 export const metadata = {
   title: 'Privacy Notice',
+  alternates: { canonical: '/privacy' },
   description: 'What the ACLLCF III website stores, what it displays, and how to get in touch.'
 };
 
 export default function PrivacyPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">Festival information</p>

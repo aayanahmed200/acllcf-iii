@@ -1,12 +1,13 @@
 export const metadata = {
   title: 'Live Team & Delegation Standings',
+  alternates: { canonical: '/leaderboard' },
   description:
     'Published team and delegation standings for ACLLCF III, with the rules behind both rankings.'
 };
 
 export default function LeaderboardPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">III · The Live Table</p>

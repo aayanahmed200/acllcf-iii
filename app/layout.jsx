@@ -10,16 +10,31 @@ export const metadata = {
   },
   description:
     'The Aitchison College Literary, Languages & Cultural Festival. Third edition, 15–16 January 2027, Lahore.',
-  icons: { icon: '/icon.png', apple: '/icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' }
+    ],
+    apple: '/apple-icon.png',
+    shortcut: '/favicon.ico'
+  },
+  manifest: '/site.webmanifest',
   openGraph: {
     title: 'ACLLCF III — Till the Third.',
     description:
       'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
     url: 'https://acllcf.vercel.app',
     siteName: 'ACLLCF III',
-    images: ['/campus-aerial.webp'],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Aerial view of Aitchison College' }],
     locale: 'en_PK',
     type: 'website'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ACLLCF III — Till the Third.',
+    description:
+      'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
+    images: ['/og-image.jpg']
   }
 };
 

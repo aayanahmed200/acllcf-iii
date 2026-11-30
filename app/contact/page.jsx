@@ -1,12 +1,13 @@
 export const metadata = {
   title: 'Contact & Venue',
+  alternates: { canonical: '/contact' },
   description:
     'Write to ACLLCF III, follow the festival, and find Aitchison College in Lahore.'
 };
 
 export default function ContactPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">IV · Correspondence</p>
@@ -43,7 +44,7 @@ export default function ContactPage() {
               <p className="label">The venue</p>
               <a
                 className="value"
-                href="https://maps.google.com/?q=Aitchison+College+Lahore"
+                href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -59,6 +60,16 @@ export default function ContactPage() {
                 festival email above for access or result queries.
               </p>
             </div>
+          </div>
+
+          <div className="map-frame">
+            <iframe
+              title="Map showing Aitchison College, Lahore"
+              src="https://www.google.com/maps?q=31.5516555,74.3463241&z=16&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>

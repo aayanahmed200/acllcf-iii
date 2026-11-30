@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const NAV = [
@@ -12,6 +13,7 @@ const NAV = [
 ];
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -23,16 +25,46 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     document.body.classList.toggle('menu-open', open);
-    return () => document.body.classList.remove('menu-open');
+    if (!open) return undefined;
+
+    const onKey = event => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 960) setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      document.body.classList.remove('menu-open');
+    };
   }, [open]);
+
+  const isCurrent = href => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
+
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <Link className="site-mark" href="/" aria-label="ACLLCF III — home">
+          <img src="/emblem.png" alt="" width="46" height="46" aria-hidden="true" />
+        </Link>
+
         <nav className="site-nav" aria-label="Festival">
           {NAV.map(item => (
-            <Link key={item.href} href={item.href}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
               {item.label}
             </Link>
           ))}
@@ -51,16 +83,17 @@ export default function SiteHeader() {
             <i />
           </span>
         </button>
-
-        <Link className="site-mark" href="/" aria-label="ACLLCF III home">
-          <img src="/emblem.png" alt="" width="46" height="46" />
-        </Link>
       </header>
 
       <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} hidden={!open}>
         <nav aria-label="Festival sections">
           {NAV.map((item, index) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
               <span>{String(index + 1).padStart(2, '0')}</span>
               {item.label}
             </Link>

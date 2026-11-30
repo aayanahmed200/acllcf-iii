@@ -1,5 +1,9 @@
 import Link from 'next/link';
 
+export const metadata = {
+  alternates: { canonical: '/' }
+};
+
 const WINGS = [
   {
     roman: 'I',
@@ -30,37 +34,27 @@ const WINGS = [
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="main">
       <section className="hero">
         <div className="hero-media">
           <img
             src="/campus-aerial.webp"
             alt="Aerial view of the Aitchison College campus in Lahore"
-            width="3600"
-            height="1600"
+            width="2560"
+            height="1138"
             fetchPriority="high"
+            decoding="async"
           />
         </div>
 
         <div className="hero-inner">
-          <p className="hero-eyebrow">Aitchison College · Lahore · Third Edition · 2027</p>
-
           <h1 className="hero-wordmark">ACLLCF III</h1>
+          <p className="hero-tagline">Till the Third.</p>
+          <p className="hero-sub">The Aitchison College Literary, Languages &amp; Cultural Festival</p>
 
-          <div className="hero-lower">
-            <div>
-              <p className="hero-tagline">Till the Third.</p>
-              <div className="hero-actions">
-                <Link className="button solid" href="/about">Explore the festival</Link>
-                <Link className="text-link" href="/leaderboard">View the standings</Link>
-              </div>
-            </div>
-            <p className="hero-lead">
-              The Aitchison College Literary, Languages &amp; Cultural Festival brings
-              students together for two days of literature, language and culture — in
-              debate and verse, in the languages of our heritage and those of the wider
-              world.
-            </p>
+          <div className="hero-actions">
+            <Link className="button solid" href="/about">Explore the festival</Link>
+            <Link className="text-link" href="/leaderboard">View the standings</Link>
           </div>
 
           <div className="hero-meta">
@@ -208,7 +202,7 @@ export default function HomePage() {
               <Link className="button" href="/contact">Venue &amp; correspondence</Link>
               <a
                 className="text-link"
-                href="https://maps.google.com/?q=Aitchison+College+Lahore"
+                href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
                 target="_blank"
                 rel="noreferrer"
               >

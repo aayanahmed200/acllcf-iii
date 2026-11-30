@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'About the Festival',
+  alternates: { canonical: '/about' },
   description:
     'The idea behind ACLLCF, a welcome from the executive council, and the people behind the third edition.'
 };
@@ -15,7 +16,7 @@ const COUNCIL = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">I · About</p>

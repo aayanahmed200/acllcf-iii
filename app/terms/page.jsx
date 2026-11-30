@@ -1,11 +1,12 @@
 export const metadata = {
   title: 'Website Terms',
+  alternates: { canonical: '/terms' },
   description: 'Guidance for using the ACLLCF III website and published competition information.'
 };
 
 export default function TermsPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">Festival information</p>

@@ -1,5 +1,6 @@
 export const metadata = {
   title: 'The Five Wings',
+  alternates: { canonical: '/wings' },
   description:
     'English, French, German, Heritage & Horizons and Faith & Expression — the five wings of ACLLCF III.'
 };
@@ -34,7 +35,7 @@ const WINGS = [
 
 export default function WingsPage() {
   return (
-    <main>
+    <main id="main">
       <header className="page-hero">
         <div className="wrap">
           <p className="page-label">II · Our Wings</p>
