@@ -9,7 +9,6 @@ export default function TermsPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">Festival information</p>
           <h1 className="page-title">Website terms.</h1>
           <p className="page-lead">
             Guidance for using the ACLLCF III website and published competition information.

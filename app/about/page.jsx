@@ -19,7 +19,6 @@ export default function AboutPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">About</p>
           <h1 className="page-title">The third edition.</h1>
           <p className="page-lead">15–16 January 2027 · Aitchison College, Lahore</p>
         </div>

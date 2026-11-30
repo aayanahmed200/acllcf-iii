@@ -9,7 +9,6 @@ export default function PrivacyPage() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">Festival information</p>
           <h1 className="page-title">Privacy notice.</h1>
           <p className="page-lead">
             What this website stores, what it displays, and how to contact the festival

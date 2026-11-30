@@ -63,7 +63,7 @@ export default function SiteHeader() {
 
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <Link className="site-mark" href="/" aria-label="ACLLCF III — home">
-          <img src="/emblem.png" alt="" width="68" height="68" aria-hidden="true" />
+          <img src="/emblem.png" alt="" width="64" height="64" aria-hidden="true" />
         </Link>
 
         <nav className="site-nav" aria-label="Festival">
