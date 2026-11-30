@@ -66,7 +66,6 @@ export default function ContactPage() {
               <iframe
                 title="Map showing Aitchison College, Lahore"
                 src="https://www.google.com/maps?q=31.5516555,74.3463241&z=16&output=embed"
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />

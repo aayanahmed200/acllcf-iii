@@ -42,7 +42,7 @@ export default function HomePage() {
             <div className="stats">
               <div className="stat">
                 <p className="value">850+</p>
-                <p className="label">Delegates at ACLLCF II</p>
+                <p className="label">Delegates</p>
               </div>
               <div className="stat">
                 <p className="value">02</p>
@@ -116,7 +116,6 @@ export default function HomePage() {
               <iframe
                 title="Map showing Aitchison College, Lahore"
                 src="https://www.google.com/maps?q=31.5516555,74.3463241&z=15&output=embed"
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />

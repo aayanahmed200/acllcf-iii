@@ -401,6 +401,7 @@ select {
 .stat .label {
   margin-top: 8px;
   font-size: 12px;
+  line-height: 1.45;
   color: var(--faint);
 }
 
