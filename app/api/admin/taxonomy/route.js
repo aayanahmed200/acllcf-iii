@@ -116,6 +116,35 @@ export async function POST(request) {
   }
 }
 
+export async function PATCH(request) {
+  if (!(await authorized())) {
+    return Response.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const id = clean(body?.id, 40);
+  if (!id) return Response.json({ error: 'Missing round.' }, { status: 400 });
+
+  const update = {};
+  if (typeof body?.name === 'string') update.name = clean(body.name);
+  if (typeof body?.venue === 'string') update.venue = clean(body.venue, 120) || null;
+  if (typeof body?.startsAt === 'string') update.starts_at = clean(body.startsAt, 40) || null;
+
+  if (Object.keys(update).length === 0) {
+    return Response.json({ error: 'Nothing to update.' }, { status: 400 });
+  }
+
+  try {
+    await sb(`acllcf_rounds?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(update)
+    });
+    return Response.json({ ok: true });
+  } catch {
+    return Response.json({ error: 'Could not save the schedule.' }, { status: 500 });
+  }
+}
+
 export async function DELETE(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });

@@ -2,6 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+function localInput(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = part => String(part).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export default function AdminPage() {
   const [session, setSession] = useState('checking');
   const [password, setPassword] = useState('');
@@ -84,6 +92,16 @@ export default function AdminPage() {
         next[row.team_id] = String(row.points ?? '');
         if (row.status === 'published') published = true;
       }
+      try {
+        const staged = window.localStorage.getItem(`acllcf-draft:${roundId}`);
+        if (staged) {
+          Object.assign(next, JSON.parse(staged));
+          setNotice('Restored points that had not reached the server.');
+        }
+      } catch {
+        // A blocked or full localStorage simply means there is no draft to restore.
+      }
+
       setScores(next);
       setRoundState(published ? 'published' : 'draft');
     } finally {
@@ -139,6 +157,18 @@ export default function AdminPage() {
     setResults([]);
   }
 
+  function patch(url, body) {
+    return fetch(url, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(async response => {
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'That did not save.');
+      return payload;
+    });
+  }
+
   function post(url, body) {
     return fetch(url, {
       method: 'POST',
@@ -179,10 +209,20 @@ export default function AdminPage() {
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not save.');
+      try {
+        window.localStorage.removeItem(`acllcf-draft:${selection.roundId}`);
+      } catch {
+        // Nothing to clear if storage is unavailable.
+      }
       setNotice(`Saved ${payload.saved} score${payload.saved === 1 ? '' : 's'}.`);
       await loadAll();
     } catch (problem) {
-      setError(problem.message);
+      try {
+        window.localStorage.setItem(`acllcf-draft:${selection.roundId}`, JSON.stringify(scores));
+      } catch {
+        // The entries stay on screen even if the draft cannot be stored.
+      }
+      setError(`${problem.message} These points are held on this device — press Save again when the connection returns.`);
     } finally {
       setScoresBusy(false);
     }
@@ -390,16 +430,51 @@ export default function AdminPage() {
 
                               <div className="tree-rounds">
                                 {category.rounds.map(round => (
-                                  <span className="chip" key={round.id}>
-                                    {round.name}
+                                  <form
+                                    className="round-schedule"
+                                    key={round.id}
+                                    onSubmit={event => {
+                                      event.preventDefault();
+                                      const fields = event.currentTarget.elements;
+                                      const when = fields.when.value;
+                                      run(
+                                        () =>
+                                          patch('/api/admin/taxonomy', {
+                                            type: 'round',
+                                            id: round.id,
+                                            venue: fields.venue.value,
+                                            startsAt: when ? new Date(when).toISOString() : ''
+                                          }),
+                                        `Schedule saved for ${round.name}.`
+                                      );
+                                    }}
+                                  >
+                                    <span className="round-title">{round.name}</span>
+                                    <input
+                                      type="datetime-local"
+                                      name="when"
+                                      aria-label={`Start time for ${round.name}`}
+                                      defaultValue={localInput(round.starts_at)}
+                                    />
+                                    <input
+                                      type="text"
+                                      name="venue"
+                                      placeholder="Venue"
+                                      aria-label={`Venue for ${round.name}`}
+                                      defaultValue={round.venue || ''}
+                                    />
+                                    <button className="text-button" type="submit" disabled={busy}>
+                                      Save
+                                    </button>
                                     <button
+                                      className="round-x"
                                       type="button"
                                       aria-label={`Delete ${round.name}`}
                                       onClick={() => removeItem('round', round.id)}
                                     >
                                       ×
                                     </button>
-                                  </span>
+                                  </form>
                                 ))}
 
                                 <form
@@ -681,7 +756,12 @@ export default function AdminPage() {
               </section>
 
               <section className="panel">
-                <h2>Recorded results</h2>
+                <div className="panel-head">
+                  <h2>Recorded results</h2>
+                  <a className="text-link" href="/api/admin/export">
+                    Download CSV
+                  </a>
+                </div>
                 {results.length === 0 ? (
                   <p className="panel-empty">No points recorded yet.</p>
                 ) : (

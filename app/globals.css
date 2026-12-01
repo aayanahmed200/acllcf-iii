@@ -2198,3 +2198,147 @@ select option {
     gap: 10px;
   }
 }
+
+/* ---------- Admin schedule rows, category results ---------- */
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel-head h2 {
+  margin: 0;
+}
+
+.round-schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px minmax(0, 0.7fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.round-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.round-schedule input {
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: rgba(238, 243, 249, 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 2px;
+}
+
+.round-schedule input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.round-x {
+  background: none;
+  border: 0;
+  color: var(--faint);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.round-x:hover {
+  color: #e4919a;
+}
+
+.board-categories {
+  margin-top: 44px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.category-card {
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+}
+
+.category-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 22px;
+}
+
+.category-wing {
+  margin: 4px 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.category-card ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.category-card li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cat-rank {
+  font-family: var(--serif);
+  color: var(--faint);
+  font-size: 14px;
+}
+
+.cat-name {
+  font-size: 14.5px;
+  min-width: 0;
+}
+
+.cat-name em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.cat-points {
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .round-schedule {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+
+  .round-schedule input {
+    grid-column: 1 / -1;
+  }
+}
