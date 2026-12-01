@@ -10,32 +10,14 @@ export const metadata = {
 export const dynamic = 'force-dynamic';
 
 const WINGS = [
-  {
-    name: 'English',
-    copy: 'Debate, creative writing, drama and literary analysis.',
-    count: '8 categories'
-  },
-  {
-    name: 'French',
-    copy: 'Language, poetry and Francophone culture.',
-    count: '4 categories'
-  },
-  {
-    name: 'German',
-    copy: 'Language skills, poetry and cultural knowledge.',
-    count: '3 categories'
-  },
-  {
-    name: 'Heritage & Horizons',
-    copy: 'History and geography, read together.',
-    count: '5 categories'
-  },
-  {
-    name: 'Faith & Expression',
-    copy: 'Islamic Studies and Urdu: recitation, speeches and mushaira.',
-    count: '6 categories'
-  }
+  { name: 'English', copy: 'Debate, creative writing, drama and literary analysis.', count: '' },
+  { name: 'French', copy: 'Language, poetry and Francophone culture.', count: '' },
+  { name: 'German', copy: 'Language skills, poetry and cultural knowledge.', count: '' },
+  { name: 'Heritage & Horizons', copy: 'History and geography, read together.', count: '' },
+  { name: 'Faith & Expression', copy: 'Islamic Studies and Urdu: recitation, speeches and mushaira.', count: '' }
 ];
+
+const WING_COPY = Object.fromEntries(WINGS.map(wing => [wing.name, wing.copy]));
 
 const GUIDE =
   'https://drive.google.com/file/d/1BYwz_g3W-7jigWQY8IYKOsGHrDjnX4yT/view?usp=sharing';
@@ -63,6 +45,26 @@ async function upNext() {
   }
 }
 
+async function wingList() {
+  if (!isConfigured()) return WINGS;
+
+  try {
+    const rows = await sb('acllcf_wings?select=name,acllcf_categories(id)&order=sort.asc');
+    if (!rows || rows.length === 0) return WINGS;
+
+    return rows.map(row => {
+      const total = row.acllcf_categories?.length || 0;
+      return {
+        name: row.name,
+        copy: WING_COPY[row.name] || 'Categories confirmed by the wing head.',
+        count: total === 1 ? '1 category' : `${total} categories`
+      };
+    });
+  } catch {
+    return WINGS;
+  }
+}
+
 function slot(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
@@ -77,7 +79,7 @@ function slot(value) {
 }
 
 export default async function HomePage() {
-  const sessions = await upNext();
+  const [sessions, wings] = await Promise.all([upNext(), wingList()]);
 
   return (
     <main id="main">
@@ -122,7 +124,7 @@ export default async function HomePage() {
             <dd>Aitchison College, Lahore</dd>
           </div>
           <div>
-            <dt>Entries close</dt>
+            <dt>Opens in</dt>
             <dd>
               <Countdown />
             </dd>
@@ -200,12 +202,12 @@ export default async function HomePage() {
           </div>
 
           <div className="wings-grid">
-            {WINGS.map((wing, index) => (
+            {wings.map((wing, index) => (
               <Link className="wing-card" href="/wings" key={wing.name}>
                 <span className="wing-index">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{wing.name}</h3>
                 <p>{wing.copy}</p>
-                <span className="wing-count">{wing.count}</span>
+                {wing.count ? <span className="wing-count">{wing.count}</span> : null}
               </Link>
             ))}
           </div>

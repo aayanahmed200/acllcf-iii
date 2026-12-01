@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const CLOSES = new Date('2027-01-05T23:59:59+05:00');
+const CLOSES = new Date('2027-01-15T09:00:00+05:00');
 
 function distance() {
   const diff = CLOSES.getTime() - Date.now();
@@ -16,10 +16,10 @@ function distance() {
 }
 
 export default function Countdown() {
-  const [left, setLeft] = useState('5 January 2027');
+  const [left, setLeft] = useState('15 January 2027');
 
   useEffect(() => {
-    const update = () => setLeft(distance() || 'Closed');
+    const update = () => setLeft(distance() || 'Under way');
     update();
     const timer = setInterval(update, 60000);
     return () => clearInterval(timer);

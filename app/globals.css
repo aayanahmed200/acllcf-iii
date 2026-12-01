@@ -1854,7 +1854,8 @@ select option {
 
 .hero-media::after {
   background:
-    linear-gradient(180deg, rgba(6, 24, 43, 0.62) 0%, rgba(6, 24, 43, 0.18) 34%, rgba(6, 24, 43, 0.72) 74%, rgba(6, 24, 43, 0.96) 100%);
+    linear-gradient(100deg, rgba(6, 24, 43, 0.78) 0%, rgba(6, 24, 43, 0.42) 42%, rgba(6, 24, 43, 0.12) 72%),
+    linear-gradient(180deg, rgba(6, 24, 43, 0.55) 0%, rgba(6, 24, 43, 0.1) 30%, rgba(6, 24, 43, 0.7) 72%, rgba(6, 24, 43, 0.97) 100%);
 }
 
 .hero-inner {
@@ -1880,8 +1881,8 @@ select option {
   margin: 10px 0 0;
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(64px, 15vw, 224px);
-  line-height: 0.86;
+  font-size: clamp(56px, 12.6vw, 188px);
+  line-height: 0.9;
   letter-spacing: -0.035em;
   background: linear-gradient(96deg, #ffffff 6%, #eaf1fa 38%, #c3d2e6 72%, #9db1cd 96%);
   -webkit-background-clip: text;
@@ -2340,5 +2341,19 @@ select option {
 
   .round-schedule input {
     grid-column: 1 / -1;
+  }
+}
+
+.wings-grid {
+  border-top: 1px solid var(--line);
+}
+
+.wing-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .wing-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
