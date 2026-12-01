@@ -9,18 +9,33 @@ export default function NotFound() {
     <main id="main">
       <header className="page-hero">
         <div className="wrap">
-          <p className="page-label">404</p>
-          <h1 className="page-title">This page is not part of the festival.</h1>
+          <p className="eyebrow-line">404</p>
+          <h1 className="page-title">This page is not on the programme.</h1>
           <p className="page-lead">
-            The address may have changed. Return to the homepage, or find the festival,
-            its wings and the standings from there.
+            The link may have changed since it was shared. Everything about the festival is a
+            click away.
           </p>
-          <div className="access-actions">
-            <Link className="button solid" href="/">Back to the homepage</Link>
-            <Link className="text-link" href="/contact">Contact the festival</Link>
-          </div>
         </div>
       </header>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="not-found-links">
+            <Link className="button solid" href="/">
+              Home
+            </Link>
+            <Link className="button" href="/register">
+              Register
+            </Link>
+            <Link className="button" href="/programme">
+              Programme
+            </Link>
+            <Link className="button" href="/leaderboard">
+              Standings
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { InstagramIcon, MailIcon, PinIcon } from '../components/Icons';
+import Image from 'next/image';
+import { InstagramIcon, MailIcon } from '../components/Icons';
 
 export const metadata = {
   alternates: { canonical: '/' }
@@ -18,13 +19,14 @@ export default function HomePage() {
     <main id="main">
       <section className="hero">
         <div className="hero-media" aria-hidden="true">
-          <img
-            src="/campus-aerial.webp"
+          <Image
+            src="/campus-dusk.jpg"
             alt=""
-            width="3200"
-            height="1422"
-            fetchPriority="high"
-            decoding="async"
+            fill
+            priority
+            sizes="100vw"
+            quality={88}
+            className="hero-image"
           />
         </div>
         <h1 className="hero-wordmark">ACLLCF III</h1>
@@ -41,8 +43,8 @@ export default function HomePage() {
 
             <div className="stats">
               <div className="stat">
-                <p className="value">850+</p>
-                <p className="label">Delegates</p>
+                <p className="value">650+</p>
+                <p className="label">Delegates in 2026</p>
               </div>
               <div className="stat">
                 <p className="value">02</p>
@@ -52,6 +54,20 @@ export default function HomePage() {
                 <p className="value">30+</p>
                 <p className="label">Categories</p>
               </div>
+            </div>
+
+            <div className="section-actions">
+              <Link className="button solid" href="/register">
+                Register your school
+              </Link>
+              <a
+                className="button"
+                href="https://drive.google.com/file/d/1BYwz_g3W-7jigWQY8IYKOsGHrDjnX4yT/view?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Category guide
+              </a>
             </div>
           </div>
         </div>
@@ -74,52 +90,6 @@ export default function HomePage() {
             <Link className="text-link" href="/wings">
               See every wing
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <h2 className="section-title">The venue.</h2>
-
-          <div className="venue-grid">
-            <div>
-              <p className="venue-name">Aitchison College</p>
-              <p className="venue-meta">15–16 January 2027 · Lahore, Pakistan</p>
-
-              <a
-                className="venue-link"
-                href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <PinIcon className="link-icon" /> Directions
-              </a>
-
-              <div className="icon-links">
-                <a className="icon-link" href="mailto:acllcf.iii@gmail.com" aria-label="Email the festival">
-                  <MailIcon />
-                </a>
-                <a
-                  className="icon-link"
-                  href="https://instagram.com/acllcf"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="ACLLCF on Instagram"
-                >
-                  <InstagramIcon />
-                </a>
-              </div>
-            </div>
-
-            <div className="map-frame">
-              <iframe
-                title="Map showing Aitchison College, Lahore"
-                src="https://www.google.com/maps?q=31.5516555,74.3463241&z=15&output=embed"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
           </div>
         </div>
       </section>

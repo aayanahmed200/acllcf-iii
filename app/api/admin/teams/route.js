@@ -40,6 +40,47 @@ export async function POST(request) {
   }
 }
 
+export async function PUT(request) {
+  if (!(await authorized())) {
+    return Response.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const incoming = Array.isArray(body?.teams) ? body.teams : [];
+
+  const wanted = new Map();
+  for (const item of incoming) {
+    const name = clean(item?.name, 120);
+    const school = clean(item?.school, 120);
+    if (!name || !school) continue;
+    wanted.set(`${name}::${school}`.toLowerCase(), { name, school });
+  }
+
+  if (wanted.size === 0) {
+    return Response.json({ error: 'No teams found in that list.' }, { status: 400 });
+  }
+
+  try {
+    const existing = await sb('acllcf_teams?select=name,school');
+    for (const row of existing || []) {
+      wanted.delete(`${row.name}::${row.school}`.toLowerCase());
+    }
+
+    const added = [];
+    for (const team of wanted.values()) {
+      const [saved] = await sb('acllcf_teams', {
+        method: 'POST',
+        body: JSON.stringify(team)
+      });
+      if (saved) added.push(saved);
+    }
+
+    return Response.json({ added: added.length, skipped: incoming.length - added.length });
+  } catch {
+    return Response.json({ error: 'Could not import the teams.' }, { status: 500 });
+  }
+}
+
 export async function DELETE(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });

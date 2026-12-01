@@ -17,7 +17,7 @@ function rank(rows) {
 export async function GET() {
   try {
     const rows = await sb(
-      'acllcf_results?select=points,team_id,category,acllcf_teams(id,name,school)&status=eq.published&order=created_at.asc'
+      'acllcf_results?select=points,team_id,category,status,acllcf_teams(id,name,school),acllcf_rounds(id,name,acllcf_categories(name,acllcf_wings(name)))&status=eq.published&order=created_at.asc'
     );
 
     const teamMap = new Map();
@@ -28,19 +28,31 @@ export async function GET() {
       const school = row.acllcf_teams?.school;
       if (!name || !school) continue;
 
-      const team = teamMap.get(row.team_id) || { name, school, points: 0, results: 0 };
-      team.points += Number(row.points) || 0;
+      const points = Number(row.points) || 0;
+      const wing = row.acllcf_rounds?.acllcf_categories?.acllcf_wings?.name || null;
+
+      const team = teamMap.get(row.team_id) || { name, school, points: 0, results: 0, wings: new Set() };
+      team.points += points;
       team.results += 1;
+      if (wing) team.wings.add(wing);
       teamMap.set(row.team_id, team);
 
       const delegation = schoolMap.get(school) || { school, points: 0, teams: new Set() };
-      delegation.points += Number(row.points) || 0;
+      delegation.points += points;
       delegation.teams.add(row.team_id);
       schoolMap.set(school, delegation);
     }
 
     const teams = rank(
-      [...teamMap.values()].sort((a, b) => b.points - a.points)
+      [...teamMap.values()]
+        .map(team => ({
+          name: team.name,
+          school: team.school,
+          points: team.points,
+          results: team.results,
+          wings: team.wings.size
+        }))
+        .sort((a, b) => b.points - a.points || b.results - a.results || a.name.localeCompare(b.name))
     );
 
     const delegations = rank(
@@ -50,7 +62,7 @@ export async function GET() {
           points: delegation.points,
           teams: delegation.teams.size
         }))
-        .sort((a, b) => b.points - a.points)
+        .sort((a, b) => b.points - a.points || a.school.localeCompare(b.school))
     );
 
     return Response.json(
@@ -62,7 +74,7 @@ export async function GET() {
       },
       { headers: { 'Cache-Control': 'no-store' } }
     );
-  } catch (error) {
+  } catch {
     return Response.json(
       { teams: [], delegations: [], results: 0, error: 'Standings are unavailable.' },
       { status: 503, headers: { 'Cache-Control': 'no-store' } }

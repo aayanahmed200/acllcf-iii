@@ -1,6 +1,19 @@
+import { Fraunces, Inter } from 'next/font/google';
 import './globals.css';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+
+const serif = Fraunces({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-fraunces'
+});
+
+const sans = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter'
+});
 
 export const metadata = {
   metadataBase: new URL('https://acllcf.vercel.app'),
@@ -25,7 +38,7 @@ export const metadata = {
       'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
     url: 'https://acllcf.vercel.app',
     siteName: 'ACLLCF III',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Aerial view of Aitchison College' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Aitchison College at dusk' }],
     locale: 'en_PK',
     type: 'website'
   },
@@ -42,21 +55,47 @@ export const viewport = {
   themeColor: '#06182b'
 };
 
+const EVENT = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Aitchison College Literary, Languages & Cultural Festival III',
+  alternateName: 'ACLLCF III',
+  startDate: '2027-01-15T08:00:00+05:00',
+  endDate: '2027-01-16T20:00:00+05:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: 'Aitchison College',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Shahrah-e-Quaid-e-Azam',
+      addressLocality: 'Lahore',
+      addressRegion: 'Punjab',
+      addressCountry: 'PK'
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 31.5516555, longitude: 74.3463241 }
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: 'Aitchison College',
+    url: 'https://acllcf.vercel.app'
+  },
+  image: ['https://acllcf.vercel.app/og-image.jpg'],
+  url: 'https://acllcf.vercel.app'
+};
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300..600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <SiteHeader />
         {children}
         <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT) }}
+        />
       </body>
     </html>
   );

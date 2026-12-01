@@ -1,29 +1,47 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-
-const EMPTY_RESULT = { teamId: '', category: '', position: '', points: '10', status: 'draft' };
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export default function AdminPage() {
   const [session, setSession] = useState('checking');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const [wings, setWings] = useState([]);
   const [teams, setTeams] = useState([]);
   const [results, setResults] = useState([]);
-  const [teamForm, setTeamForm] = useState({ name: '', school: '' });
-  const [resultForm, setResultForm] = useState(EMPTY_RESULT);
 
-  const loadData = useCallback(async () => {
-    const response = await fetch('/api/admin/data', { cache: 'no-store' });
-    if (response.status === 401) {
+  const [newWing, setNewWing] = useState('');
+  const [newCategory, setNewCategory] = useState({});
+  const [newRound, setNewRound] = useState({});
+  const [teamForm, setTeamForm] = useState({ name: '', school: '' });
+  const [importText, setImportText] = useState('');
+
+  const [selection, setSelection] = useState({ wingId: '', categoryId: '', roundId: '' });
+  const [scores, setScores] = useState({});
+  const [roundState, setRoundState] = useState('draft');
+  const [scoresBusy, setScoresBusy] = useState(false);
+
+  const loadAll = useCallback(async () => {
+    const [treeResponse, dataResponse] = await Promise.all([
+      fetch('/api/admin/taxonomy', { cache: 'no-store' }),
+      fetch('/api/admin/data', { cache: 'no-store' })
+    ]);
+
+    if (treeResponse.status === 401 || dataResponse.status === 401) {
       setSession('out');
       return;
     }
-    const payload = await response.json();
-    if (response.ok) {
-      setTeams(payload.teams || []);
-      setResults(payload.results || []);
+
+    const tree = await treeResponse.json().catch(() => ({}));
+    const data = await dataResponse.json().catch(() => ({}));
+
+    if (treeResponse.ok) setWings(tree.wings || []);
+    if (dataResponse.ok) {
+      setTeams(data.teams || []);
+      setResults(data.results || []);
       setSession('in');
     }
   }, []);
@@ -32,12 +50,65 @@ export default function AdminPage() {
     fetch('/api/admin/session', { cache: 'no-store' })
       .then(response => response.json())
       .then(payload => {
-        if (payload.authenticated) return loadData();
+        if (payload.authenticated) return loadAll();
         setSession('out');
         return null;
       })
       .catch(() => setSession('out'));
-  }, [loadData]);
+  }, [loadAll]);
+
+  const categories = useMemo(
+    () => wings.find(wing => wing.id === selection.wingId)?.categories || [],
+    [wings, selection.wingId]
+  );
+
+  const rounds = useMemo(
+    () => categories.find(category => category.id === selection.categoryId)?.rounds || [],
+    [categories, selection.categoryId]
+  );
+
+  const loadScores = useCallback(async roundId => {
+    if (!roundId) {
+      setScores({});
+      return;
+    }
+    setScoresBusy(true);
+    try {
+      const response = await fetch(`/api/admin/scores?roundId=${encodeURIComponent(roundId)}`, {
+        cache: 'no-store'
+      });
+      const payload = await response.json();
+      const next = {};
+      let published = false;
+      for (const row of payload.scores || []) {
+        next[row.team_id] = String(row.points ?? '');
+        if (row.status === 'published') published = true;
+      }
+      setScores(next);
+      setRoundState(published ? 'published' : 'draft');
+    } finally {
+      setScoresBusy(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadScores(selection.roundId);
+  }, [selection.roundId, loadScores]);
+
+  async function run(action, successMessage) {
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      await action();
+      if (successMessage) setNotice(successMessage);
+      await loadAll();
+    } catch (problem) {
+      setError(problem.message || 'Something went wrong.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function signIn(event) {
     event.preventDefault();
@@ -52,9 +123,9 @@ export default function AdminPage() {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not sign in.');
       setPassword('');
-      await loadData();
-    } catch (loginError) {
-      setError(loginError.message);
+      await loadAll();
+    } catch (problem) {
+      setError(problem.message);
     } finally {
       setBusy(false);
     }
@@ -63,74 +134,137 @@ export default function AdminPage() {
   async function signOut() {
     await fetch('/api/admin/logout', { method: 'POST' });
     setSession('out');
+    setWings([]);
     setTeams([]);
     setResults([]);
   }
 
-  async function addTeam(event) {
-    event.preventDefault();
-    setBusy(true);
-    setError('');
-    try {
-      const response = await fetch('/api/admin/teams', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(teamForm)
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || 'Could not save the team.');
-      setTeamForm({ name: '', school: '' });
-      await loadData();
-    } catch (saveError) {
-      setError(saveError.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function removeTeam(id) {
-    if (!confirm('Delete this team and all of its results?')) return;
-    await fetch(`/api/admin/teams?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
-    await loadData();
-  }
-
-  async function addResult(event) {
-    event.preventDefault();
-    setBusy(true);
-    setError('');
-    try {
-      const response = await fetch('/api/admin/results', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(resultForm)
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || 'Could not save the result.');
-      setResultForm({ ...EMPTY_RESULT, teamId: resultForm.teamId });
-      await loadData();
-    } catch (saveError) {
-      setError(saveError.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function toggleStatus(result) {
-    await fetch('/api/admin/results', {
-      method: 'PATCH',
+  function post(url, body) {
+    return fetch(url, {
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id: result.id,
-        status: result.status === 'published' ? 'draft' : 'published'
-      })
+      body: JSON.stringify(body)
+    }).then(async response => {
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'That did not save.');
+      return payload;
     });
-    await loadData();
   }
 
-  async function removeResult(id) {
-    if (!confirm('Delete this result?')) return;
-    await fetch(`/api/admin/results?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
-    await loadData();
+  function removeItem(type, id) {
+    const label = type === 'wing' ? 'wing, its categories and their results' : type;
+    if (!confirm(`Delete this ${label}?`)) return;
+    return run(
+      () =>
+        fetch(`/api/admin/taxonomy?type=${type}&id=${encodeURIComponent(id)}`, {
+          method: 'DELETE'
+        }).then(response => {
+          if (!response.ok) throw new Error('Could not delete that.');
+        }),
+      'Deleted.'
+    );
+  }
+
+  async function saveScores() {
+    if (!selection.roundId) return;
+    setScoresBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      const entries = Object.entries(scores).map(([teamId, points]) => ({ teamId, points }));
+      const response = await fetch('/api/admin/scores', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ roundId: selection.roundId, entries })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Could not save.');
+      setNotice(`Saved ${payload.saved} score${payload.saved === 1 ? '' : 's'}.`);
+      await loadAll();
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setScoresBusy(false);
+    }
+  }
+
+  async function setRoundStatus(status) {
+    setScoresBusy(true);
+    setError('');
+    try {
+      const response = await fetch('/api/admin/scores', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ roundId: selection.roundId, status })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Could not update.');
+      setRoundState(status);
+      setNotice(status === 'published' ? 'Round published to the standings.' : 'Round hidden from the standings.');
+      await loadAll();
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setScoresBusy(false);
+    }
+  }
+
+  async function importTeams() {
+    const rows = importText
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(line => {
+        const [name, ...rest] = line.split(/[,\t;]/);
+        return { name: (name || '').trim(), school: rest.join(' ').trim() };
+      })
+      .filter(row => row.name && row.school);
+
+    if (rows.length === 0) {
+      setError('Use one line per team: Team name, School');
+      return;
+    }
+
+    await run(async () => {
+      const response = await fetch('/api/admin/teams', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teams: rows })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Could not import.');
+      setImportText('');
+      setNotice(`Imported ${payload.added} team${payload.added === 1 ? '' : 's'}.`);
+    });
+  }
+
+  async function syncSheet() {
+    await run(async () => {
+      const response = await fetch('/api/admin/sync', { method: 'POST' });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Could not read the sheet.');
+      setNotice(`Added ${payload.added} team${payload.added === 1 ? '' : 's'} from the registration sheet.`);
+    });
+  }
+
+  const selectedRound = rounds.find(round => round.id === selection.roundId);
+  const scoringTeams = teams;
+
+  if (session === 'checking') {
+    return (
+      <main id="main">
+        <section className="section">
+          <div className="wrap skeleton-list" aria-busy="true">
+            {[0, 1, 2].map(row => (
+              <div className="skeleton-row" key={row}>
+                <span className="skeleton skeleton-line" />
+                <span className="skeleton skeleton-points" />
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+    );
   }
 
   return (
@@ -139,15 +273,14 @@ export default function AdminPage() {
         <div className="wrap">
           <h1 className="page-title">Staff workspace.</h1>
           <p className="page-lead">
-            Enter teams and category results. Only published results appear on the public table.
+            Build the wings, categories and rounds once. After that you only enter points and
+            publish each round.
           </p>
         </div>
       </header>
 
       <section className="section">
         <div className="wrap">
-          {session === 'checking' && <p className="board-empty">Checking access…</p>}
-
           {session === 'out' && (
             <form className="admin-login" onSubmit={signIn}>
               <label htmlFor="password">Staff password</label>
@@ -179,31 +312,198 @@ export default function AdminPage() {
               </div>
 
               {error && <p className="form-error">{error}</p>}
+              {notice && <p className="form-notice">{notice}</p>}
 
               <div className="admin-grid">
                 <section className="panel">
+                  <h2>Wings &amp; categories</h2>
+
+                  <form
+                    className="field-row"
+                    onSubmit={event => {
+                      event.preventDefault();
+                      const name = newWing.trim();
+                      if (!name) return;
+                      run(() => post('/api/admin/taxonomy', { type: 'wing', name }), 'Wing added.').then(
+                        () => setNewWing('')
+                      );
+                    }}
+                  >
+                    <input
+                      aria-label="New wing"
+                      placeholder="New wing"
+                      value={newWing}
+                      onChange={event => setNewWing(event.target.value)}
+                    />
+                    <button className="button" type="submit" disabled={busy}>
+                      Add wing
+                    </button>
+                  </form>
+
+                  <div className="wing-tree">
+                    {wings.map(wing => (
+                      <div className="tree-wing" key={wing.id}>
+                        <div className="tree-head">
+                          <h3>{wing.name}</h3>
+                          <button
+                            className="text-button danger"
+                            type="button"
+                            onClick={() => removeItem('wing', wing.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+
+                        <ul className="tree-categories">
+                          {wing.categories.map(category => (
+                            <li key={category.id}>
+                              <div className="tree-category">
+                                <span>{category.name}</span>
+                                <button
+                                  className="text-button danger small"
+                                  type="button"
+                                  onClick={() => removeItem('category', category.id)}
+                                >
+                                  Remove
+                                </button>
+                              </div>
+
+                              <div className="tree-rounds">
+                                {category.rounds.map(round => (
+                                  <span className="chip" key={round.id}>
+                                    {round.name}
+                                    <button
+                                      type="button"
+                                      aria-label={`Delete ${round.name}`}
+                                      onClick={() => removeItem('round', round.id)}
+                                    >
+                                      ×
+                                    </button>
+                                  </span>
+                                ))}
+
+                                <form
+                                  className="chip-form"
+                                  onSubmit={event => {
+                                    event.preventDefault();
+                                    const value = (newRound[category.id] || '').trim();
+                                    if (!value) return;
+                                    run(
+                                      () =>
+                                        post('/api/admin/taxonomy', {
+                                          type: 'round',
+                                          categoryId: category.id,
+                                          name: value
+                                        }),
+                                      'Round added.'
+                                    ).then(() =>
+                                      setNewRound(current => ({ ...current, [category.id]: '' }))
+                                    );
+                                  }}
+                                >
+                                  <input
+                                    aria-label={`Add round to ${category.name}`}
+                                    placeholder="+ round"
+                                    value={newRound[category.id] || ''}
+                                    onChange={event =>
+                                      setNewRound(current => ({
+                                        ...current,
+                                        [category.id]: event.target.value
+                                      }))
+                                    }
+                                  />
+                                </form>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <form
+                          className="field-row compact"
+                          onSubmit={event => {
+                            event.preventDefault();
+                            const value = (newCategory[wing.id] || '').trim();
+                            if (!value) return;
+                            run(
+                              () =>
+                                post('/api/admin/taxonomy', {
+                                  type: 'category',
+                                  wingId: wing.id,
+                                  name: value
+                                }),
+                              'Category added.'
+                            ).then(() =>
+                              setNewCategory(current => ({ ...current, [wing.id]: '' }))
+                            );
+                          }}
+                        >
+                          <input
+                            aria-label={`Add category to ${wing.name}`}
+                            placeholder="Add category"
+                            value={newCategory[wing.id] || ''}
+                            onChange={event =>
+                              setNewCategory(current => ({ ...current, [wing.id]: event.target.value }))
+                            }
+                          />
+                          <button className="button" type="submit" disabled={busy}>
+                            Add
+                          </button>
+                        </form>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="panel">
                   <h2>Teams</h2>
-                  <form className="stack" onSubmit={addTeam}>
+                  <form
+                    className="field-row"
+                    onSubmit={event => {
+                      event.preventDefault();
+                      run(
+                        () => post('/api/admin/teams', teamForm),
+                        'Team added.'
+                      ).then(() => setTeamForm({ name: '', school: '' }));
+                    }}
+                  >
+                    <input
+                      aria-label="Team name"
+                      placeholder="Team"
+                      value={teamForm.name}
+                      onChange={event => setTeamForm({ ...teamForm, name: event.target.value })}
+                      required
+                    />
+                    <input
+                      aria-label="School"
+                      placeholder="School"
+                      value={teamForm.school}
+                      onChange={event => setTeamForm({ ...teamForm, school: event.target.value })}
+                      required
+                    />
+                    <button className="button" type="submit" disabled={busy}>
+                      Add
+                    </button>
+                  </form>
+
+                  <details className="import-block">
+                    <summary>Import a list or sync the registration form</summary>
+                    <p className="field-hint">One team per line: <code>Team, School</code></p>
+                    <textarea
+                      aria-label="Team list"
+                      rows={5}
+                      placeholder={'Debate A, Aitchison College\nFrench, Cathedral School'}
+                      value={importText}
+                      onChange={event => setImportText(event.target.value)}
+                    />
                     <div className="field-row">
-                      <input
-                        aria-label="Team name"
-                        placeholder="Team name"
-                        value={teamForm.name}
-                        onChange={event => setTeamForm({ ...teamForm, name: event.target.value })}
-                        required
-                      />
-                      <input
-                        aria-label="School"
-                        placeholder="School"
-                        value={teamForm.school}
-                        onChange={event => setTeamForm({ ...teamForm, school: event.target.value })}
-                        required
-                      />
-                      <button className="button" type="submit" disabled={busy}>
-                        Add
+                      <button className="button" type="button" onClick={importTeams} disabled={busy}>
+                        Import list
+                      </button>
+                      <button className="button" type="button" onClick={syncSheet} disabled={busy}>
+                        Sync from sheet
                       </button>
                     </div>
-                  </form>
+                  </details>
 
                   {teams.length === 0 ? (
                     <p className="panel-empty">No teams yet.</p>
@@ -216,7 +516,16 @@ export default function AdminPage() {
                           <button
                             className="text-button danger"
                             type="button"
-                            onClick={() => removeTeam(team.id)}
+                            onClick={() => {
+                              if (!confirm('Delete this team and all of its scores?')) return;
+                              run(() =>
+                                fetch(`/api/admin/teams?id=${encodeURIComponent(team.id)}`, {
+                                  method: 'DELETE'
+                                }).then(response => {
+                                  if (!response.ok) throw new Error('Could not delete the team.');
+                                })
+                              );
+                            }}
                             aria-label={`Delete ${team.name}`}
                           >
                             Delete
@@ -226,97 +535,141 @@ export default function AdminPage() {
                     </ul>
                   )}
                 </section>
-
-                <section className="panel">
-                  <h2>New result</h2>
-                  <form className="stack" onSubmit={addResult}>
-                    <select
-                      aria-label="Team"
-                      value={resultForm.teamId}
-                      onChange={event => setResultForm({ ...resultForm, teamId: event.target.value })}
-                      required
-                    >
-                      <option value="">Select a team</option>
-                      {teams.map(team => (
-                        <option key={team.id} value={team.id}>
-                          {team.name} — {team.school}
-                        </option>
-                      ))}
-                    </select>
-
-                    <input
-                      aria-label="Category"
-                      placeholder="Category (e.g. English debate)"
-                      value={resultForm.category}
-                      onChange={event => setResultForm({ ...resultForm, category: event.target.value })}
-                      required
-                    />
-
-                    <div className="field-row">
-                      <input
-                        aria-label="Position"
-                        placeholder="Place (optional)"
-                        inputMode="numeric"
-                        value={resultForm.position}
-                        onChange={event => setResultForm({ ...resultForm, position: event.target.value })}
-                      />
-                      <input
-                        aria-label="Points"
-                        placeholder="Points"
-                        inputMode="numeric"
-                        value={resultForm.points}
-                        onChange={event => setResultForm({ ...resultForm, points: event.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="field-row">
-                      <label className="check">
-                        <input
-                          type="checkbox"
-                          checked={resultForm.status === 'published'}
-                          onChange={event =>
-                            setResultForm({
-                              ...resultForm,
-                              status: event.target.checked ? 'published' : 'draft'
-                            })
-                          }
-                        />
-                        Publish immediately
-                      </label>
-                      <button className="button solid" type="submit" disabled={busy}>
-                        Add result
-                      </button>
-                    </div>
-                  </form>
-                </section>
               </div>
 
               <section className="panel">
-                <h2>Results</h2>
+                <h2>Enter points</h2>
+                <p className="field-hint">
+                  Pick a wing, then a category, then the round. Leave a team blank if it did not
+                  take part.
+                </p>
+
+                <div className="field-row select-row">
+                  <select
+                    aria-label="Wing"
+                    value={selection.wingId}
+                    onChange={event =>
+                      setSelection({ wingId: event.target.value, categoryId: '', roundId: '' })
+                    }
+                  >
+                    <option value="">Select wing</option>
+                    {wings.map(wing => (
+                      <option key={wing.id} value={wing.id}>
+                        {wing.name}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    aria-label="Category"
+                    value={selection.categoryId}
+                    disabled={!selection.wingId}
+                    onChange={event =>
+                      setSelection(current => ({
+                        ...current,
+                        categoryId: event.target.value,
+                        roundId: ''
+                      }))
+                    }
+                  >
+                    <option value="">Select category</option>
+                    {categories.map(category => (
+                      <option key={category.id} value={category.id}>
+                        {category.name}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    aria-label="Round"
+                    value={selection.roundId}
+                    disabled={!selection.categoryId}
+                    onChange={event =>
+                      setSelection(current => ({ ...current, roundId: event.target.value }))
+                    }
+                  >
+                    <option value="">Select round</option>
+                    {rounds.map(round => (
+                      <option key={round.id} value={round.id}>
+                        {round.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {selection.roundId && (
+                  <>
+                    <div className="score-head">
+                      <span>
+                        {selectedRound?.name} · <em>{roundState}</em>
+                      </span>
+                      <div className="score-actions">
+                        <button
+                          className="button"
+                          type="button"
+                          onClick={saveScores}
+                          disabled={scoresBusy || busy}
+                        >
+                          {scoresBusy ? 'Saving…' : 'Save scores'}
+                        </button>
+                        <button
+                          className="button solid"
+                          type="button"
+                          onClick={() => setRoundStatus(roundState === 'published' ? 'draft' : 'published')}
+                          disabled={scoresBusy || busy}
+                        >
+                          {roundState === 'published' ? 'Unpublish round' : 'Publish round'}
+                        </button>
+                      </div>
+                    </div>
+
+                    {scoringTeams.length === 0 ? (
+                      <p className="panel-empty">Add teams first.</p>
+                    ) : (
+                      <div className="score-grid">
+                        {scoringTeams.map(team => (
+                          <label className="score-cell" key={team.id}>
+                            <span className="score-team">
+                              {team.name}
+                              <em>{team.school}</em>
+                            </span>
+                            <input
+                              type="number"
+                              min="0"
+                              max="1000"
+                              inputMode="numeric"
+                              aria-label={`Points for ${team.name}`}
+                              value={scores[team.id] ?? ''}
+                              onChange={event =>
+                                setScores(current => ({ ...current, [team.id]: event.target.value }))
+                              }
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
+              </section>
+
+              <section className="panel">
+                <h2>Recorded results</h2>
                 {results.length === 0 ? (
-                  <p className="panel-empty">No results recorded yet.</p>
+                  <p className="panel-empty">No points recorded yet.</p>
                 ) : (
                   <div className="result-list">
                     {results.map(result => (
                       <div className="result-row" key={result.id}>
                         <div className="result-main">
                           <span className="result-team">{result.acllcf_teams?.name}</span>
-                          <span className="result-category">{result.category}</span>
+                          <span className="result-category">
+                            {result.acllcf_rounds?.acllcf_categories?.name || result.category || '—'}
+                            {result.acllcf_rounds ? ` · ${result.acllcf_rounds.name}` : ''}
+                          </span>
                         </div>
                         <span className="result-school">{result.acllcf_teams?.school}</span>
                         <span className="result-points">{result.points} pts</span>
                         <span className={`pill ${result.status}`}>{result.status}</span>
-                        <button className="text-button" type="button" onClick={() => toggleStatus(result)}>
-                          {result.status === 'published' ? 'Unpublish' : 'Publish'}
-                        </button>
-                        <button
-                          className="text-button danger"
-                          type="button"
-                          onClick={() => removeResult(result.id)}
-                        >
-                          Delete
-                        </button>
                       </div>
                     ))}
                   </div>

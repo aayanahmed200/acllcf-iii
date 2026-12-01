@@ -14,12 +14,12 @@ export async function GET() {
     const [teams, results] = await Promise.all([
       sb('acllcf_teams?select=id,name,school,created_at&order=school.asc,name.asc'),
       sb(
-        'acllcf_results?select=id,team_id,category,position,points,status,created_at,acllcf_teams(name,school)&order=created_at.desc'
+        'acllcf_results?select=id,team_id,category,position,points,status,created_at,acllcf_teams(name,school),acllcf_rounds(name,acllcf_categories(name,acllcf_wings(name)))&order=created_at.desc'
       )
     ]);
 
     return Response.json({ teams: teams || [], results: results || [] });
-  } catch (error) {
+  } catch {
     return Response.json({ error: 'Could not load the workspace.' }, { status: 503 });
   }
 }
