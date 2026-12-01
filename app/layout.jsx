@@ -4,7 +4,6 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
-import RegistrationTracking from '../components/RegistrationTracking';
 
 const serif = Fraunces({
   subsets: ['latin'],
@@ -97,7 +96,6 @@ export default function RootLayout({ children }) {
         <SiteFooter />
         <Analytics />
         <SpeedInsights />
-        <RegistrationTracking />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT) }}
