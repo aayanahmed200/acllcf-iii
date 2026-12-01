@@ -2,8 +2,18 @@ export const dynamic = 'force-static';
 
 export default function sitemap() {
   const base = 'https://acllcf.vercel.app';
-  const routes = ['', '/about', '/wings', '/leaderboard', '/contact', '/privacy', '/terms'];
-  const lastModified = new Date('2026-11-30');
+  const routes = [
+    '',
+    '/about',
+    '/wings',
+    '/programme',
+    '/register',
+    '/leaderboard',
+    '/contact',
+    '/privacy',
+    '/terms'
+  ];
+  const lastModified = new Date('2026-12-01');
 
   return routes.map(route => ({
     url: `${base}${route}`,

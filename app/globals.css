@@ -2357,3 +2357,27 @@ select option {
     grid-column: auto;
   }
 }
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero-inner {
+    min-height: calc(100svh - 116px);
+  }
+
+  .hero-title {
+    font-size: clamp(58px, 19vw, 104px);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .button {
+    flex: 0 0 auto;
+    padding-block: 14px;
+  }
+}
