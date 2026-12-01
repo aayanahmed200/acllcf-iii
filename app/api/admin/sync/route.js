@@ -1,58 +1,81 @@
 import { cookies } from 'next/headers';
 import { COOKIE, verifyToken } from '../../../../lib/auth';
 import { sb } from '../../../../lib/supabase';
+import { readRegistrations } from '../../../../lib/sheet';
 
 export const dynamic = 'force-dynamic';
 
 const SHEET_ID = '1BTlGWB0EyDPEwkLHILQcHjg6IiR7Utd2aE2zOysPm7s';
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let quoted = false;
-
-  for (let index = 0; index < text.length; index += 1) {
-    const char = text[index];
-    if (quoted) {
-      if (char === '"') {
-        if (text[index + 1] === '"') {
-          field += '"';
-          index += 1;
-        } else {
-          quoted = false;
-        }
-      } else {
-        field += char;
-      }
-      continue;
-    }
-
-    if (char === '"') {
-      quoted = true;
-    } else if (char === ',') {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else if (char !== '\r') {
-      field += char;
-    }
+function sources() {
+  if (process.env.REGISTRATION_SHEET_CSV) {
+    return [process.env.REGISTRATION_SHEET_CSV];
   }
 
-  if (field || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
+  const tab = process.env.REGISTRATION_SHEET_TAB;
+  const sheet = tab ? `&sheet=${encodeURIComponent(tab)}` : '';
 
-  return rows.filter(entry => entry.some(cell => cell.trim() !== ''));
+  return [
+    `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv${sheet}`,
+    `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?output=csv`
+  ];
 }
 
-function pickIndex(headers, words) {
-  return headers.findIndex(header => words.some(word => header.includes(word)));
+async function loadSheet() {
+  let lastStatus = 0;
+
+  for (const url of sources()) {
+    try {
+      const response = await fetch(url, { cache: 'no-store', redirect: 'follow' });
+      lastStatus = response.status;
+      if (!response.ok) continue;
+
+      const text = await response.text();
+      if (!text.trim() || text.trimStart().startsWith('<')) continue;
+
+      return text;
+    } catch {
+      lastStatus = 0;
+    }
+  }
+
+  const error = new Error(
+    lastStatus === 401 || lastStatus === 403
+      ? 'The registration sheet is still private. In Google Sheets: Share → General access → Anyone with the link → Viewer, then try again.'
+      : 'The registration sheet could not be read. In Google Sheets: Share → General access → Anyone with the link → Viewer, then try again.'
+  );
+  error.status = 409;
+  error.sheetStatus = lastStatus;
+  throw error;
+}
+
+async function authorized() {
+  const store = await cookies();
+  return verifyToken(store.get(COOKIE)?.value);
+}
+
+export async function GET() {
+  if (!(await authorized())) {
+    return Response.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+
+  try {
+    const text = await loadSheet();
+    const sheet = readRegistrations(text);
+
+    return Response.json(
+      {
+        headers: sheet.headers,
+        mapping: sheet.mapping,
+        rows: sheet.rows,
+        usable: sheet.teams.length,
+        sample: sheet.teams.slice(0, 3)
+      },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: error.status || 400 });
+  }
 }
 
 export async function POST() {
@@ -60,74 +83,48 @@ export async function POST() {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
   }
 
-  const source =
-    process.env.REGISTRATION_SHEET_CSV ||
-    `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
-
-  let csv;
+  let sheet;
   try {
-    const response = await fetch(source, { cache: 'no-store' });
-    if (!response.ok) {
-      return Response.json(
-        {
-          error:
-            'The registration sheet is not readable. In Google Sheets choose Share → Anyone with the link → Viewer, then try again.'
-        },
-        { status: 409 }
-      );
-    }
-    csv = await response.text();
-  } catch {
-    return Response.json({ error: 'Could not reach the registration sheet.' }, { status: 502 });
+    sheet = readRegistrations(await loadSheet());
+  } catch (error) {
+    return Response.json({ error: error.message, headers: error.headers }, { status: error.status || 400 });
   }
 
-  const table = parseCsv(csv);
-  if (table.length < 2) {
-    return Response.json({ error: 'The sheet has no responses yet.' }, { status: 400 });
-  }
-
-  const headers = table[0].map(header => header.toLowerCase());
-  const schoolIndex = pickIndex(headers, ['school', 'institution', 'delegation']);
-  const teamIndex = pickIndex(headers, ['team', 'participant', 'delegate', 'name']);
-
-  if (schoolIndex === -1 && teamIndex === -1) {
-    return Response.json(
-      { error: 'Could not find school or team columns in the sheet.' },
-      { status: 400 }
-    );
-  }
-
-  const wanted = new Map();
-  for (const row of table.slice(1)) {
-    const school = (row[schoolIndex] || '').trim();
-    const team = (row[teamIndex] || '').trim() || school;
-    if (!school || !team) continue;
-    wanted.set(`${team}::${school}`.toLowerCase(), { name: team.slice(0, 120), school: school.slice(0, 120) });
-  }
-
-  if (wanted.size === 0) {
-    return Response.json({ error: 'No usable rows in the sheet.' }, { status: 400 });
+  if (sheet.teams.length === 0) {
+    return Response.json({ error: 'No usable rows in the sheet yet.' }, { status: 400 });
   }
 
   try {
     const existing = await sb('acllcf_teams?select=name,school');
-    for (const row of existing || []) {
-      wanted.delete(`${row.name}::${row.school}`.toLowerCase());
-    }
+
+    const known = new Set(
+      (existing || []).map(row => `${String(row.name).toLowerCase()}::${String(row.school).toLowerCase()}`)
+    );
+
+    const pending = sheet.teams.filter(
+      team => !known.has(`${team.name.toLowerCase()}::${team.school.toLowerCase()}`)
+    );
 
     let added = 0;
-    for (const team of wanted.values()) {
-      const [saved] = await sb('acllcf_teams', { method: 'POST', body: JSON.stringify(team) });
+    for (const team of pending) {
+      const [saved] = await sb('acllcf_teams', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: team.name.slice(0, 120),
+          school: team.school.slice(0, 120)
+        })
+      });
       if (saved) added += 1;
     }
 
-    return Response.json({ added, skipped: table.length - 1 - added, rows: table.length - 1 });
+    return Response.json({
+      added,
+      alreadyThere: sheet.teams.length - pending.length,
+      rows: sheet.rows,
+      skipped: sheet.skipped,
+      mapping: sheet.mapping
+    });
   } catch {
-    return Response.json({ error: 'Could not import the teams.' }, { status: 500 });
+    return Response.json({ error: 'Could not save the teams from the sheet.' }, { status: 500 });
   }
-}
-
-async function authorized() {
-  const store = await cookies();
-  return verifyToken(store.get(COOKIE)?.value);
 }

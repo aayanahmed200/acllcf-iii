@@ -243,7 +243,27 @@ export default function AdminPage() {
       const response = await fetch('/api/admin/sync', { method: 'POST' });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not read the sheet.');
-      setNotice(`Added ${payload.added} team${payload.added === 1 ? '' : 's'} from the registration sheet.`);
+
+      const mapped = payload.mapping?.school
+        ? ` Reading school from “${payload.mapping.school}”${payload.mapping.team ? ` and team from “${payload.mapping.team}”` : ''}.`
+        : '';
+      setNotice(
+        `Added ${payload.added} team${payload.added === 1 ? '' : 's'} from ${payload.rows} answer${payload.rows === 1 ? '' : 's'}${payload.alreadyThere ? `, ${payload.alreadyThere} already on the list` : ''}.${mapped}`
+      );
+    });
+  }
+
+  async function checkSheet() {
+    await run(async () => {
+      const response = await fetch('/api/admin/sync');
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Could not read the sheet.');
+
+      const columns = payload.headers.join(', ') || '(none)';
+      const usable = payload.mapping?.school
+        ? `school ← “${payload.mapping.school}”${payload.mapping.team ? `, team ← “${payload.mapping.team}”` : ', team ← school name'} · ${payload.usable} team${payload.usable === 1 ? '' : 's'} from ${payload.rows} answer${payload.rows === 1 ? '' : 's'}`
+        : 'no school column recognised';
+      setNotice(`Columns: ${columns}. Matching ${usable}.`);
     });
   }
 
@@ -502,7 +522,15 @@ export default function AdminPage() {
                       <button className="button" type="button" onClick={syncSheet} disabled={busy}>
                         Sync from sheet
                       </button>
+                      <button className="text-button" type="button" onClick={checkSheet} disabled={busy}>
+                        Check columns
+                      </button>
                     </div>
+                    <p className="field-hint">
+                      Sheet must be shared as “Anyone with the link · Viewer”. The school answer must
+                      be titled “School Name”; a “Team Name” column is used for the team, otherwise the
+                      school becomes the team.
+                    </p>
                   </details>
 
                   {teams.length === 0 ? (
