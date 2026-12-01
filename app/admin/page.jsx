@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { mergeServerAndDraft } from '../../lib/score-draft';
 
 function localInput(value) {
   if (!value) return '';
@@ -86,23 +87,45 @@ export default function AdminPage() {
         cache: 'no-store'
       });
       const payload = await response.json();
-      const next = {};
       let published = false;
       for (const row of payload.scores || []) {
-        next[row.team_id] = String(row.points ?? '');
         if (row.status === 'published') published = true;
       }
+
+      let draft = null;
       try {
-        const staged = window.localStorage.getItem(`acllcf-draft:${roundId}`);
-        if (staged) {
-          Object.assign(next, JSON.parse(staged));
-          setNotice('Restored points that had not reached the server.');
-        }
+        draft = JSON.parse(window.localStorage.getItem(`acllcf-draft:${roundId}`) || 'null');
       } catch {
         // A blocked or full localStorage simply means there is no draft to restore.
       }
 
-      setScores(next);
+      const merged = mergeServerAndDraft(payload.scores, draft);
+
+      if (draft) {
+        try {
+          if (Object.keys(merged.pending).length > 0) {
+            window.localStorage.setItem(
+              `acllcf-draft:${roundId}`,
+              JSON.stringify(merged.pending)
+            );
+          } else {
+            window.localStorage.removeItem(`acllcf-draft:${roundId}`);
+          }
+        } catch {
+          // The restored points are on screen whether or not the draft can be pruned.
+        }
+
+        if (merged.restored > 0) {
+          const rest = merged.setAside > 0 ? ' Points already sent from another device were kept.' : '';
+          setNotice(
+            `Restored ${merged.restored} unsent score${merged.restored === 1 ? '' : 's'} from this device.${rest}`
+          );
+        } else if (merged.setAside > 0) {
+          setNotice('A saved draft was set aside — the server holds newer points for this round.');
+        }
+      }
+
+      setScores(merged.scores);
       setRoundState(published ? 'published' : 'draft');
     } finally {
       setScoresBusy(false);
