@@ -2381,3 +2381,24 @@ select option {
     padding-block: 14px;
   }
 }
+
+@media (max-width: 680px) {
+  .hero-title {
+    font-size: clamp(42px, 15.4vw, 92px);
+    white-space: nowrap;
+  }
+
+  .hero-inner {
+    min-height: calc(100svh - 232px);
+    padding-bottom: 18px;
+  }
+
+  .hero-actions .button {
+    padding-block: 15px;
+    line-height: 1.2;
+  }
+
+  .hero-strip {
+    padding-bottom: 18px;
+  }
+}
