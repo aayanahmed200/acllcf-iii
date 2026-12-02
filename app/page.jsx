@@ -86,52 +86,37 @@ export default async function HomePage() {
       <section className="hero">
         <div className="hero-media" aria-hidden="true">
           <Image
-            src="/campus-dusk.jpg"
+            src="/campus.webp"
             alt=""
             fill
             priority
             sizes="100vw"
-            quality={88}
             className="hero-image"
           />
         </div>
 
-        <div className="hero-inner wrap">
-          <p className="hero-eyebrow">Aitchison College · Third edition</p>
-          <h1 className="hero-title">ACLLCF III</h1>
-          <p className="hero-line">
-            Two days of literature, languages and culture on the Mall, with delegations from
-            schools across Pakistan.
-          </p>
+        <h1 className="hero-title">ACLLCF III</h1>
+      </section>
 
-          <div className="hero-actions">
-            <Link className="button solid" href="/register">
-              Register your school
-            </Link>
-            <Link className="button ghost" href="/programme">
-              See the programme
-            </Link>
+      <section className="facts" aria-label="Festival details">
+        <dl className="facts-inner wrap">
+          <div className="fact">
+            <dt className="fact-label">Dates</dt>
+            <dd className="fact-value">15–16 January 2027</dd>
           </div>
-        </div>
-
-        <dl className="hero-strip wrap">
-          <div>
-            <dt>Dates</dt>
-            <dd>15–16 January 2027</dd>
+          <div className="fact">
+            <dt className="fact-label">Venue</dt>
+            <dd className="fact-value">Aitchison College, Lahore</dd>
           </div>
-          <div>
-            <dt>Venue</dt>
-            <dd>Aitchison College, Lahore</dd>
-          </div>
-          <div>
-            <dt>Opens in</dt>
-            <dd>
+          <div className="fact">
+            <dt className="fact-label">Opens in</dt>
+            <dd className="fact-value">
               <Countdown />
             </dd>
           </div>
-          <div>
-            <dt>Delegates in 2026</dt>
-            <dd>650+</dd>
+          <div className="fact">
+            <dt className="fact-label">Delegates in 2026</dt>
+            <dd className="fact-value">650+</dd>
           </div>
         </dl>
       </section>
