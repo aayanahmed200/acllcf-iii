@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import Flag from '../components/Flags';
 import Countdown from '../components/Countdown';
-import { isConfigured, sb } from '../lib/supabase';
+import { WINGS as GUIDE_WINGS } from '../lib/guide';
 
 export const metadata = {
   alternates: { canonical: '/' }
@@ -8,76 +9,21 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic';
 
-const WINGS = [
-  { name: 'English', copy: 'Debate, creative writing, drama and literary analysis.', count: '' },
-  { name: 'French', copy: 'Language, poetry and Francophone culture.', count: '' },
-  { name: 'German', copy: 'Language skills, poetry and cultural knowledge.', count: '' },
-  { name: 'Heritage & Horizons', copy: 'History and geography, read together.', count: '' },
-  { name: 'Faith & Expression', copy: 'Islamic Studies and Urdu: recitation, speeches and mushaira.', count: '' }
-];
+const ORDER = ['english', 'french', 'german', 'faith-expression', 'heritage-horizons'];
+const FLAGS = { english: 'gb', french: 'fr', german: 'de', 'faith-expression': 'pk' };
 
-const WING_COPY = Object.fromEntries(WINGS.map(wing => [wing.name, wing.copy]));
+const WINGS = ORDER.map(slug => {
+  const wing = GUIDE_WINGS.find(item => item.slug === slug);
+  return {
+    slug,
+    name: wing.name.replace(' Wing', ''),
+    copy: wing.blurb,
+    flag: FLAGS[slug],
+    count: `${wing.categories.length} categories`
+  };
+});
 
-const INVITE =
-  'https://drive.google.com/file/d/1TDjefoK5Dt1yXzoOcq9YQ0ZwYEjmOM-V/view?usp=sharing';
-
-async function upNext() {
-  if (!isConfigured()) return [];
-
-  try {
-    const rows = await sb(
-      'acllcf_rounds?select=id,name,starts_at,venue,acllcf_categories(name,acllcf_wings(name))&starts_at=not.is.null&order=starts_at.asc&limit=4'
-    );
-
-    return (rows || []).map(row => ({
-      id: row.id,
-      round: row.name,
-      category: row.acllcf_categories?.name || '',
-      wing: row.acllcf_categories?.acllcf_wings?.name || '',
-      venue: row.venue || '',
-      startsAt: row.starts_at
-    }));
-  } catch {
-    return [];
-  }
-}
-
-async function wingList() {
-  if (!isConfigured()) return WINGS;
-
-  try {
-    const rows = await sb('acllcf_wings?select=name,acllcf_categories(id)&order=sort.asc');
-    if (!rows || rows.length === 0) return WINGS;
-
-    return rows.map(row => {
-      const total = row.acllcf_categories?.length || 0;
-      return {
-        name: row.name,
-        copy: WING_COPY[row.name] || 'Categories confirmed by the wing head.',
-        count: total === 1 ? '1 category' : `${total} categories`
-      };
-    });
-  } catch {
-    return WINGS;
-  }
-}
-
-function slot(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleString('en-GB', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Karachi'
-  });
-}
-
-export default async function HomePage() {
-  const [sessions, wings] = await Promise.all([upNext(), wingList()]);
-
+export default function HomePage() {
   return (
     <main id="main">
       <section className="hero">
@@ -100,10 +46,7 @@ export default async function HomePage() {
 
       <section className="countdown-band" aria-label="Countdown to the festival">
         <div className="wrap countdown-inner">
-          <div>
-            <p className="band-kicker">Opens 15 January 2027</p>
-            <p className="countdown-place">Aitchison College, Lahore</p>
-          </div>
+          <p className="band-kicker">Opens 15 January 2027 · Aitchison College, Lahore</p>
           <Countdown />
         </div>
       </section>
@@ -143,43 +86,18 @@ export default async function HomePage() {
           </div>
 
           <div className="wings-grid">
-            {wings.map((wing, index) => (
-              <Link className="wing-card" href={`/guide#${wing.name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`} key={wing.name}>
+            {WINGS.map((wing, index) => (
+              <Link className="wing-card" href={`/wings#${wing.slug}`} key={wing.slug}>
                 <span className="wing-index">{String(index + 1).padStart(2, '0')}</span>
+                {wing.flag ? <Flag country={wing.flag} /> : null}
                 <h3>{wing.name}</h3>
                 <p>{wing.copy}</p>
-                {wing.count ? <span className="wing-count">{wing.count}</span> : null}
+                <span className="wing-count">{wing.count}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
-
-      {sessions.length > 0 ? (
-        <section className="band">
-          <div className="wrap">
-            <div className="band-head">
-              <h2 className="section-title">Next on the programme.</h2>
-              <Link className="text-link" href="/programme">
-                Full programme
-              </Link>
-            </div>
-
-            <ol className="next-list">
-              {sessions.map(session => (
-                <li key={session.id}>
-                  <time>{slot(session.startsAt)}</time>
-                  <span className="next-round">{session.category}</span>
-                  <span className="next-meta">
-                    {session.wing}
-                    {session.venue ? ` · ${session.venue}` : ''}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
 
       <section className="band cta-band">
         <div className="wrap cta-inner">
@@ -187,19 +105,16 @@ export default async function HomePage() {
             <h2 className="cta-title">Entries for the third edition are open.</h2>
             <p className="cta-copy">
               One form per school. The office confirms your categories before the draw, and
-              the category guide lists every format and marking scheme.
+              the wings page lists every format and marking scheme.
             </p>
           </div>
           <div className="cta-actions">
             <Link className="button solid" href="/register">
               Register
             </Link>
-            <Link className="button ghost" href="/guide">
+            <Link className="button ghost" href="/wings">
               Category guide
             </Link>
-            <a className="text-link" href={INVITE} target="_blank" rel="noreferrer">
-              Invitation pack
-            </a>
           </div>
         </div>
       </section>

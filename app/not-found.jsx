@@ -18,7 +18,7 @@ export default function NotFound() {
           <Link className="button solid" href="/">
             Back to the festival
           </Link>
-          <Link className="button" href="/guide">
+          <Link className="button" href="/wings">
             Category guide
           </Link>
         </div>

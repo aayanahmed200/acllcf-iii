@@ -6,7 +6,6 @@ export default function sitemap() {
     '',
     '/about',
     '/wings',
-    '/guide',
     '/programme',
     '/register',
     '/leaderboard',

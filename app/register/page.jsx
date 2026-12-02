@@ -57,7 +57,7 @@ export default function RegisterPage() {
               <span className="register-note">Letter, dates and contact details</span>
             </a>
 
-            <Link className="register-card" href="/guide">
+            <Link className="register-card" href="/wings">
               <span className="register-kicker">Guide</span>
               <span className="register-label">Category guide</span>
               <span className="register-note">Every category, format and marking</span>

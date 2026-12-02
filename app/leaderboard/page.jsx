@@ -3,58 +3,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import Loader from '../../components/Loader';
 
-function Table({ title, rows, firstColumn, secondColumn, empty }) {
-  return (
-    <div className="board">
-      <div className="board-head">
-        <h2>{title}</h2>
-        <span>Published points</span>
-      </div>
-
-      {rows.length === 0 ? (
-        <p className="board-empty">{empty}</p>
-      ) : (
-        <table className="board-table">
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">{firstColumn}</th>
-              <th scope="col">{secondColumn}</th>
-              <th scope="col" className="num">Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(row => (
-              <tr key={row.id}>
-                <td className="rank">{row.rank}</td>
-                <td className="name">{row.name || row.school}</td>
-                <td className="sub">{row.name ? row.school : `${row.teams} team${row.teams === 1 ? '' : 's'}`}</td>
-                <td className="num">{row.points}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
-  );
-}
+const SAMPLE = [
+  { rank: 1, team: 'LGS Phase 1 Team A', school: 'LGS Phase 1', points: 0 },
+  { rank: 2, team: 'LGS Phase 1 Team B', school: 'LGS Phase 1', points: 0 }
+];
 
 export default function LeaderboardPage() {
   const [data, setData] = useState(null);
   const [state, setState] = useState('loading');
-  const [categories, setCategories] = useState([]);
 
   const load = useCallback(async () => {
     try {
       const response = await fetch('/api/standings', { cache: 'no-store' });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload?.error || 'Unavailable');
-      const byCategory = await fetch('/api/results', { cache: 'no-store' })
-        .then(response => response.json())
-        .catch(() => ({ categories: [] }));
-
       setData(payload);
-      setCategories(byCategory.categories || []);
       setState('ready');
     } catch {
       setState('error');
@@ -67,8 +30,14 @@ export default function LeaderboardPage() {
     return () => clearInterval(timer);
   }, [load]);
 
-  const teams = data?.teams || [];
-  const delegations = data?.delegations || [];
+  const published = (data?.teams || []).map((team, index) => ({
+    rank: index + 1,
+    team: team.name,
+    school: team.school,
+    points: team.points
+  }));
+
+  const rows = published.length > 0 ? published : SAMPLE;
 
   return (
     <main id="main">
@@ -76,7 +45,7 @@ export default function LeaderboardPage() {
         <div className="wrap">
           <h1 className="page-title">Standings.</h1>
           <p className="page-lead">
-            Live team and delegation tables, updated as results are published.
+            The overall table, awarded on points across all five wings.
           </p>
         </div>
       </header>
@@ -85,65 +54,32 @@ export default function LeaderboardPage() {
         <div className="wrap">
           {state === 'loading' && <Loader label="Loading standings" />}
 
-          {state === 'error' && (
-            <p className="board-empty">
-              Standings are unavailable right now. Refresh in a moment.
-            </p>
-          )}
-
-          {state === 'ready' && (
+          {state !== 'loading' && (
             <>
-              <Table
-                title="Team awards"
-                rows={teams.map((team, index) => ({ ...team, id: `${team.name}-${team.school}-${index}` }))}
-                firstColumn="Team"
-                secondColumn="School"
-                empty="No results published yet. Teams and delegations appear once the first round is scored."
-              />
+              <div className="leaderboard">
+                <div className="lb-row lb-head">
+                  <span>Rank</span>
+                  <span>Team</span>
+                  <span>School</span>
+                  <span className="lb-points">Points</span>
+                </div>
 
-              <Table
-                title="Delegation awards"
-                rows={delegations.map((row, index) => ({ ...row, id: `${row.school}-${index}` }))}
-                firstColumn="School"
-                secondColumn="Teams"
-                empty="No delegation totals yet."
-              />
-
-              {categories.length > 0 && (
-                <section className="board board-categories">
-                  <div className="board-head">
-                    <h2>By category</h2>
-                    <span>Top five per round</span>
-                  </div>
-
-                  <div className="category-grid">
-                    {categories.map(group => (
-                      <article
-                        className="category-card"
-                        key={`${group.wing}-${group.category}-${group.round}`}
-                      >
-                        <h3>{group.category}</h3>
-                        <p className="category-wing">{group.wing}</p>
-                        <ol>
-                          {group.entries.map(entry => (
-                            <li key={`${entry.name}-${entry.place}`}>
-                              <span className="cat-rank">{entry.place}</span>
-                              <span className="cat-name">
-                                {entry.name}
-                                <em>{entry.school}</em>
-                              </span>
-                              <span className="cat-points">{entry.points}</span>
-                            </li>
-                          ))}
-                        </ol>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              )}
+                <ol className="lb-list">
+                  {rows.map(row => (
+                    <li className="lb-row" key={`${row.team}-${row.school}`}>
+                      <span className="lb-rank">{String(row.rank).padStart(2, '0')}</span>
+                      <span className="lb-team">{row.team}</span>
+                      <span className="lb-school">{row.school}</span>
+                      <span className="lb-points">{row.points}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
               <p className="board-meta">
-                {data.results} published result{data.results === 1 ? '' : 's'} · updates every 30 seconds
+                {published.length > 0
+                  ? `${data.results} published result${data.results === 1 ? '' : 's'} · updates every 30 seconds`
+                  : 'Provisional table — points are added as rounds are scored.'}
               </p>
             </>
           )}

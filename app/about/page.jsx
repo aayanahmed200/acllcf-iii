@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { InstagramIcon, MailIcon } from '../../components/Icons';
 
 export const metadata = {
   title: 'About the Festival',
@@ -11,9 +10,9 @@ export const metadata = {
 
 const COUNCIL = [
   { name: 'Ali Nawaz', role: 'President of Event', slug: 'ali-nawaz' },
+  { name: 'M. Aayan Ahmed', role: 'Head of Event', slug: 'aayan-ahmed' },
   { name: 'Mehdi Ali Syed', role: 'General Secretary of Event', slug: 'mehdi-ali-syed' },
-  { name: 'Momin Hashim', role: 'General Secretary of Event', slug: 'momin-hashim' },
-  { name: 'M. Aayan Ahmed', role: 'Head of Event', slug: 'aayan-ahmed' }
+  { name: 'Momin Hashim', role: 'General Secretary of Event', slug: 'momin-hashim' }
 ];
 
 function portrait(slug) {
@@ -51,13 +50,40 @@ export default function AboutPage() {
           <div className="article">
             <p className="lede">
               ACLLCF is the Aitchison College Literary, Languages &amp; Cultural Festival: two
-              days of competition in English, French, German, Heritage &amp; Horizons and Faith
-              &amp; Expression.
+              days of competition in English, French, German, Faith &amp; Expression and
+              Heritage &amp; Horizons.
             </p>
             <p>
-              The second edition brought 650 delegates and more than thirty categories to the
-              campus. The third keeps that programme and adds to it. Delegations register through
-              their schools; categories and schedules are issued by the festival office.
+              The second edition brought over 850 delegates and more than thirty categories to
+              the campus. The third keeps that programme and adds to it. Delegations register
+              through their schools; categories and schedules are issued by the festival office.
+            </p>
+
+            <h2>Welcome</h2>
+            <p>
+              Three years ago the festival began as a single day of debate and poetry on this
+              campus. It has grown into a two-day gathering of schools from across Pakistan, and
+              the third edition is the largest we have put together: five wings, thirty
+              categories, and a mushaira to close the second evening.
+            </p>
+            <p>
+              The competitions are demanding on purpose. A delegate may spend the morning
+              defending a character in a literary trial and the afternoon spelling French words
+              over a game of Jenga; a team may build a city from cardboard and then argue the
+              politics of the French Revolution. What holds the two days together is the same
+              thing every year: students taking language, history and faith seriously enough to
+              perform them in front of strangers.
+            </p>
+            <p>
+              The campus is yours for those two days. Category heads, wing heads and the festival
+              office will be on hand from the first round to the last, and we would rather answer
+              a question early than discover a problem late. Register your school, read the
+              category you are entering, and come ready to work.
+            </p>
+            <p className="welcome-sign">
+              Ali Nawaz, President of Event
+              <br />
+              M. Aayan Ahmed, Head of Event
             </p>
 
             <h2>The council</h2>
@@ -81,23 +107,6 @@ export default function AboutPage() {
                 );
               })}
             </ul>
-
-            <h2>Contact</h2>
-            <p>For registration, scheduling and results, write to the festival office.</p>
-            <div className="icon-links">
-              <a className="icon-link" href="mailto:acllcf.iii@gmail.com" aria-label="Email the festival">
-                <MailIcon />
-              </a>
-              <a
-                className="icon-link"
-                href="https://instagram.com/acllcf"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="ACLLCF on Instagram"
-              >
-                <InstagramIcon />
-              </a>
-            </div>
           </div>
         </div>
       </section>
