@@ -2833,7 +2833,7 @@ body:has(.print-sheet) .site-footer {
 @media screen {
   .site-header { height: 92px; border-bottom-color: rgba(253, 248, 239, 0.14); }
   main { flex: 1 0 auto; }
-  .site-mark img { filter: drop-shadow(0 3px 14px rgba(8, 20, 34, 0.5)); }
+  .site-mark img { filter: drop-shadow(0 0 1px rgba(6, 18, 30, 0.85)) drop-shadow(0 3px 12px rgba(6, 18, 30, 0.55)); }
   .site-nav a { color: rgba(253, 248, 239, 0.82); }
   .site-nav a::after { background: #fdf8ef; }
   .site-nav a:hover,
