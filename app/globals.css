@@ -2855,7 +2855,9 @@ body:has(.print-sheet) .site-footer {
   .hero { position: relative; display: grid; place-items: center; min-height: 100svh; padding: 120px var(--pad) 96px; overflow: hidden; isolation: isolate; }
   .hero-media img { object-position: center 44%; }
   .hero-media::after {
-    background: linear-gradient(180deg, rgba(12, 32, 51, 0.58) 0%, rgba(12, 32, 51, 0.32) 44%, rgba(12, 32, 51, 0.66) 100%);
+    background:
+      radial-gradient(ellipse at 50% 54%, rgba(9, 26, 42, 0.48) 0%, rgba(9, 26, 42, 0.18) 42%, rgba(9, 26, 42, 0) 68%),
+      linear-gradient(180deg, rgba(12, 32, 51, 0.58) 0%, rgba(12, 32, 51, 0.32) 44%, rgba(12, 32, 51, 0.66) 100%);
   }
   .hero-title {
     margin: 0;
