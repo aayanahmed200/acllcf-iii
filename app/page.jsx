@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import Countdown from '../components/Countdown';
 import { isConfigured, sb } from '../lib/supabase';
 
@@ -83,12 +82,15 @@ export default async function HomePage() {
     <main id="main">
       <section className="hero">
         <div className="hero-media" aria-hidden="true">
-          <Image
-            src="/campus.webp"
-            alt=""
-            fill
-            priority
+          <img
+            src="/campus-1280.webp"
+            srcSet="/campus-1280.webp 1280w, /campus.webp 2560w"
             sizes="100vw"
+            alt=""
+            width="2560"
+            height="1700"
+            fetchPriority="high"
+            decoding="async"
             className="hero-image"
           />
         </div>
