@@ -78,16 +78,40 @@ export async function GET() {
   }
 }
 
-export async function POST() {
+export async function POST(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
   }
 
+  const body = await request.json().catch(() => null);
+  const uploaded = typeof body?.csv === 'string' ? body.csv : '';
+
+  if (uploaded.length > 2_000_000) {
+    return Response.json(
+      { error: 'That file is over 2 MB. Export just the responses sheet as CSV.' },
+      { status: 413 }
+    );
+  }
+
   let sheet;
   try {
-    sheet = readRegistrations(await loadSheet());
+    sheet = readRegistrations(uploaded.trim() ? uploaded : await loadSheet());
   } catch (error) {
     return Response.json({ error: error.message, headers: error.headers }, { status: error.status || 400 });
+  }
+
+  if (body?.preview) {
+    return Response.json(
+      {
+        headers: sheet.headers,
+        mapping: sheet.mapping,
+        rows: sheet.rows,
+        skipped: sheet.skipped,
+        usable: sheet.teams.length,
+        sample: sheet.teams.slice(0, 3)
+      },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
   }
 
   if (sheet.teams.length === 0) {
@@ -122,7 +146,8 @@ export async function POST() {
       alreadyThere: sheet.teams.length - pending.length,
       rows: sheet.rows,
       skipped: sheet.skipped,
-      mapping: sheet.mapping
+      mapping: sheet.mapping,
+      from: uploaded.trim() ? 'file' : 'sheet'
     });
   } catch {
     return Response.json({ error: 'Could not save the teams from the sheet.' }, { status: 500 });

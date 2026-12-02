@@ -28,6 +28,8 @@ export default function AdminPage() {
   const [newRound, setNewRound] = useState({});
   const [teamForm, setTeamForm] = useState({ name: '', school: '' });
   const [importText, setImportText] = useState('');
+  const [upload, setUpload] = useState(null);
+  const [uploadBusy, setUploadBusy] = useState(false);
 
   const [selection, setSelection] = useState({ wingId: '', categoryId: '', roundId: '' });
   const [scores, setScores] = useState({});
@@ -331,6 +333,43 @@ export default function AdminPage() {
         ? `school ← “${payload.mapping.school}”${payload.mapping.team ? `, team ← “${payload.mapping.team}”` : ', team ← school name'} · ${payload.usable} team${payload.usable === 1 ? '' : 's'} from ${payload.rows} answer${payload.rows === 1 ? '' : 's'}`
         : 'no school column recognised';
       setNotice(`Columns: ${columns}. Matching ${usable}.`);
+    });
+  }
+
+  async function chooseCsv(event) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setUpload(null);
+    setError('');
+    setNotice('');
+    setUploadBusy(true);
+
+    try {
+      const csv = await file.text();
+      const payload = await post('/api/admin/sync', { csv, preview: true });
+      setUpload({ name: file.name, csv, preview: payload });
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setUploadBusy(false);
+    }
+  }
+
+  async function importCsv() {
+    if (!upload) return;
+    const name = upload.name;
+
+    await run(async () => {
+      const payload = await post('/api/admin/sync', { csv: upload.csv });
+      const parts = [`Added ${payload.added} team${payload.added === 1 ? '' : 's'} from ${name}`];
+      if (payload.alreadyThere) parts.push(`${payload.alreadyThere} already on the list`);
+      if (payload.skipped) {
+        parts.push(`${payload.skipped} row${payload.skipped === 1 ? '' : 's'} had no school`);
+      }
+      setUpload(null);
+      setNotice(`${parts.join(', ')}.`);
     });
   }
 
@@ -646,7 +685,7 @@ export default function AdminPage() {
                   </form>
 
                   <details className="import-block">
-                    <summary>Import a list or sync the registration form</summary>
+                    <summary>Import a list, a CSV or the registration form</summary>
                     <p className="field-hint">One team per line: <code>Team, School</code></p>
                     <textarea
                       aria-label="Team list"
@@ -666,10 +705,72 @@ export default function AdminPage() {
                         Check columns
                       </button>
                     </div>
+                    <div className="upload-block">
+                      <label htmlFor="registration-csv">Registrations CSV</label>
+                      <p className="field-hint">
+                        Export the responses from the entry form and choose the file here. School and
+                        team columns are found the same way as in the linked sheet.
+                      </p>
+                      <div className="field-row">
+                        <input
+                          id="registration-csv"
+                          type="file"
+                          accept=".csv,text/csv,text/plain"
+                          onChange={chooseCsv}
+                          disabled={busy || uploadBusy}
+                        />
+                        {uploadBusy && <span className="field-hint">Reading the file…</span>}
+                      </div>
+
+                      {upload && (
+                        <div className="upload-preview">
+                          <p className="field-hint">
+                            <strong>{upload.name}</strong> — {upload.preview.usable} team
+                            {upload.preview.usable === 1 ? '' : 's'} from {upload.preview.rows} row
+                            {upload.preview.rows === 1 ? '' : 's'}. School ← “
+                            {upload.preview.mapping.school || 'team name'}”
+                            {upload.preview.mapping.team
+                              ? `, team ← “${upload.preview.mapping.team}”`
+                              : ', team ← school name'}
+                            {upload.preview.skipped
+                              ? `. ${upload.preview.skipped} row${upload.preview.skipped === 1 ? '' : 's'} had no school name.`
+                              : '.'}
+                          </p>
+                          <div className="field-row">
+                            <button
+                              className="button"
+                              type="button"
+                              onClick={importCsv}
+                              disabled={busy}
+                            >
+                              Add these teams
+                            </button>
+                            <button
+                              className="text-button"
+                              type="button"
+                              onClick={() => setUpload(null)}
+                              disabled={busy}
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                          {upload.preview.sample?.length > 0 && (
+                            <p className="field-hint">
+                              Starts with:{' '}
+                              {upload.preview.sample
+                                .map(team => `${team.name} · ${team.school}`)
+                                .join('; ')}
+                              .
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
                     <p className="field-hint">
-                      Sheet must be shared as “Anyone with the link · Viewer”. The school answer must
-                      be titled “School Name”; a “Team Name” column is used for the team, otherwise the
-                      school becomes the team.
+                      For the linked sheet: share it as “Anyone with the link · Viewer”. The school
+                      answer must be titled “School Name”; a “Team Name” column is used for the team,
+                      otherwise the school becomes the team.
                     </p>
                   </details>
 
