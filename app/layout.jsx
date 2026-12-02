@@ -54,7 +54,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f6efe2'
+  themeColor: '#071a2c'
 };
 
 const EVENT = {
