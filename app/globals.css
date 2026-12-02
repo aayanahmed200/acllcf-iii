@@ -1032,6 +1032,31 @@ select option {
   color: var(--faint);
 }
 
+.click-panel {
+  margin-top: 28px;
+}
+
+.click-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.click-stats .value {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.click-stats .label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
 .team-list {
   margin-top: 16px;
   border-top: 1px solid var(--line);

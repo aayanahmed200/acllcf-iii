@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import EntryFormLink from '../../components/EntryFormLink';
 
 export const metadata = {
   title: 'Register',
@@ -46,11 +47,11 @@ export default function RegisterPage() {
       <section className="section">
         <div className="wrap">
           <div className="register-actions">
-            <a className="register-card primary" href={FORM} target="_blank" rel="noreferrer">
+            <EntryFormLink href={FORM}>
               <span className="register-kicker">Entry form</span>
               <span className="register-label">Register your delegation</span>
               <span className="register-note">Google Form · opens in a new tab</span>
-            </a>
+            </EntryFormLink>
 
             <a className="register-card" href={INVITE} target="_blank" rel="noreferrer">
               <span className="register-kicker">PDF</span>

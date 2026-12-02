@@ -21,6 +21,7 @@ export default function AdminPage() {
   const [wings, setWings] = useState([]);
   const [teams, setTeams] = useState([]);
   const [results, setResults] = useState([]);
+  const [clicks, setClicks] = useState(null);
 
   const [newWing, setNewWing] = useState('');
   const [newCategory, setNewCategory] = useState({});
@@ -34,9 +35,10 @@ export default function AdminPage() {
   const [scoresBusy, setScoresBusy] = useState(false);
 
   const loadAll = useCallback(async () => {
-    const [treeResponse, dataResponse] = await Promise.all([
+    const [treeResponse, dataResponse, clicksResponse] = await Promise.all([
       fetch('/api/admin/taxonomy', { cache: 'no-store' }),
-      fetch('/api/admin/data', { cache: 'no-store' })
+      fetch('/api/admin/data', { cache: 'no-store' }),
+      fetch('/api/admin/entry-clicks', { cache: 'no-store' })
     ]);
 
     if (treeResponse.status === 401 || dataResponse.status === 401) {
@@ -46,7 +48,9 @@ export default function AdminPage() {
 
     const tree = await treeResponse.json().catch(() => ({}));
     const data = await dataResponse.json().catch(() => ({}));
+    const clickData = clicksResponse.ok ? await clicksResponse.json().catch(() => null) : null;
 
+    if (clickData) setClicks(clickData);
     if (treeResponse.ok) setWings(tree.wings || []);
     if (dataResponse.ok) {
       setTeams(data.teams || []);
@@ -396,6 +400,44 @@ export default function AdminPage() {
 
               {error && <p className="form-error">{error}</p>}
               {notice && <p className="form-notice">{notice}</p>}
+
+              <section className="panel click-panel">
+                <h2>Registration clicks</h2>
+                {clicks && clicks.total > 0 ? (
+                  <>
+                    <div className="click-stats">
+                      <div>
+                        <span className="value">{clicks.total}</span>
+                        <span className="label">All time</span>
+                      </div>
+                      <div>
+                        <span className="value">{clicks.week}</span>
+                        <span className="label">Last 7 days</span>
+                      </div>
+                      <div>
+                        <span className="value">{clicks.month}</span>
+                        <span className="label">Last 30 days</span>
+                      </div>
+                    </div>
+                    <p className="field-hint">
+                      {clicks.latest
+                        ? `Latest click ${new Date(clicks.latest).toLocaleString('en-GB', {
+                            day: 'numeric',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                          })}. `
+                        : ''}
+                      {clicks.sources.map(source => `${source.label} ${source.count}`).join(' · ')}
+                    </p>
+                  </>
+                ) : (
+                  <p className="panel-empty">
+                    No clicks recorded yet. The count starts the first time someone opens the entry
+                    form from the registration page.
+                  </p>
+                )}
+              </section>
 
               <div className="admin-grid">
                 <section className="panel">
