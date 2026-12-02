@@ -14,17 +14,9 @@ const NAV = [
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -61,7 +53,7 @@ export default function SiteHeader() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <header className="site-header">
         <Link className="site-mark" href="/" aria-label="ACLLCF III — home">
           <img src="/emblem.png" alt="" width="64" height="64" aria-hidden="true" />
         </Link>

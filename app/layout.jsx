@@ -27,11 +27,12 @@ export const metadata = {
     'The Aitchison College Literary, Languages & Cultural Festival. Third edition, 15–16 January 2027, Lahore.',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' }
+      { url: '/favicon-transparent.ico?v=3', sizes: 'any' },
+      { url: '/icons/icon-192.png?v=3', type: 'image/png', sizes: '192x192' },
+      { url: '/icons/icon-512.png?v=3', type: 'image/png', sizes: '512x512' }
     ],
-    apple: '/apple-icon.png',
-    shortcut: '/favicon.ico'
+    apple: '/apple-icon.png?v=3',
+    shortcut: '/favicon-transparent.ico?v=3'
   },
   manifest: '/site.webmanifest',
   openGraph: {
@@ -54,7 +55,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#071a2c'
+  themeColor: '#0d3a63'
 };
 
 const EVENT = {

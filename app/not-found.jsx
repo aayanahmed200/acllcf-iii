@@ -6,36 +6,23 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main">
-      <header className="page-hero">
-        <div className="wrap">
-          <p className="eyebrow-line">404</p>
-          <h1 className="page-title">This page is not on the programme.</h1>
-          <p className="page-lead">
-            The link may have changed since it was shared. Everything about the festival is a
-            click away.
-          </p>
+    <main id="main" className="not-found">
+      <div className="wrap not-found-inner">
+        <p className="not-found-kicker">ACLLCF III</p>
+        <h1 className="not-found-code">404</h1>
+        <p className="not-found-copy">
+          This page is not on the programme. It may have moved, or the address may be
+          mistyped.
+        </p>
+        <div className="not-found-actions">
+          <Link className="button solid" href="/">
+            Back to the festival
+          </Link>
+          <Link className="button" href="/guide">
+            Category guide
+          </Link>
         </div>
-      </header>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="not-found-links">
-            <Link className="button solid" href="/">
-              Home
-            </Link>
-            <Link className="button" href="/register">
-              Register
-            </Link>
-            <Link className="button" href="/programme">
-              Programme
-            </Link>
-            <Link className="button" href="/leaderboard">
-              Standings
-            </Link>
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

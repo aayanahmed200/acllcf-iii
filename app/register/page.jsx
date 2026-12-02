@@ -12,8 +12,6 @@ const FORM =
   'https://docs.google.com/forms/d/e/1FAIpQLSc2suh1YHPyrwOwoB8YYrUaEjNyNchwAzbXb0f5yprplFU26A/viewform?usp=dialog';
 const INVITE =
   'https://drive.google.com/file/d/1TDjefoK5Dt1yXzoOcq9YQ0ZwYEjmOM-V/view?usp=sharing';
-const GUIDE =
-  'https://drive.google.com/file/d/1BYwz_g3W-7jigWQY8IYKOsGHrDjnX4yT/view?usp=sharing';
 const LINKTREE = 'https://linktr.ee/acllcf.iii';
 
 const STEPS = [
@@ -59,11 +57,11 @@ export default function RegisterPage() {
               <span className="register-note">Letter, dates and contact details</span>
             </a>
 
-            <a className="register-card" href={GUIDE} target="_blank" rel="noreferrer">
-              <span className="register-kicker">PDF</span>
+            <Link className="register-card" href="/guide">
+              <span className="register-kicker">Guide</span>
               <span className="register-label">Category guide</span>
               <span className="register-note">Every category, format and marking</span>
-            </a>
+            </Link>
           </div>
 
           <div className="register-steps">

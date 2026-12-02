@@ -19,8 +19,6 @@ const WINGS = [
 
 const WING_COPY = Object.fromEntries(WINGS.map(wing => [wing.name, wing.copy]));
 
-const GUIDE =
-  'https://drive.google.com/file/d/1BYwz_g3W-7jigWQY8IYKOsGHrDjnX4yT/view?usp=sharing';
 const INVITE =
   'https://drive.google.com/file/d/1TDjefoK5Dt1yXzoOcq9YQ0ZwYEjmOM-V/view?usp=sharing';
 
@@ -98,27 +96,14 @@ export default async function HomePage() {
         <h1 className="hero-title">ACLLCF III</h1>
       </section>
 
-      <section className="facts" aria-label="Festival details">
-        <dl className="facts-inner wrap">
-          <div className="fact">
-            <dt className="fact-label">Dates</dt>
-            <dd className="fact-value">15–16 January 2027</dd>
+      <section className="countdown-band" aria-label="Countdown to the festival">
+        <div className="wrap countdown-inner">
+          <div>
+            <p className="band-kicker">Opens 15 January 2027</p>
+            <p className="countdown-place">Aitchison College, Lahore</p>
           </div>
-          <div className="fact">
-            <dt className="fact-label">Venue</dt>
-            <dd className="fact-value">Aitchison College, Lahore</dd>
-          </div>
-          <div className="fact">
-            <dt className="fact-label">Opens in</dt>
-            <dd className="fact-value">
-              <Countdown />
-            </dd>
-          </div>
-          <div className="fact">
-            <dt className="fact-label">Delegates in 2026</dt>
-            <dd className="fact-value">650+</dd>
-          </div>
-        </dl>
+          <Countdown />
+        </div>
       </section>
 
       <section className="band">
@@ -126,7 +111,7 @@ export default async function HomePage() {
           <div>
             <p className="band-kicker">The festival</p>
             <h2 className="section-title">
-              Five wings, one campus, thirty-odd categories.
+              Five wings, one campus, thirty categories.
             </h2>
           </div>
           <div className="band-copy">
@@ -146,21 +131,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band">
         <div className="wrap">
           <div className="band-head">
-            <h2 className="section-title">Next on the programme.</h2>
-            <Link className="text-link" href="/programme">
-              Full programme
+            <h2 className="section-title">The five wings.</h2>
+            <Link className="text-link" href="/wings">
+              Every category
             </Link>
           </div>
 
-          {sessions.length === 0 ? (
-            <p className="band-empty">
-              Room draws are being confirmed with each wing head. The published programme
-              appears here as soon as the first rounds are scheduled.
-            </p>
-          ) : (
+          <div className="wings-grid">
+            {wings.map((wing, index) => (
+              <Link className="wing-card" href={`/guide#${wing.name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`} key={wing.name}>
+                <span className="wing-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{wing.name}</h3>
+                <p>{wing.copy}</p>
+                {wing.count ? <span className="wing-count">{wing.count}</span> : null}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {sessions.length > 0 ? (
+        <section className="band">
+          <div className="wrap">
+            <div className="band-head">
+              <h2 className="section-title">Next on the programme.</h2>
+              <Link className="text-link" href="/programme">
+                Full programme
+              </Link>
+            </div>
+
             <ol className="next-list">
               {sessions.map(session => (
                 <li key={session.id}>
@@ -173,33 +175,11 @@ export default async function HomePage() {
                 </li>
               ))}
             </ol>
-          )}
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <div className="band-head">
-            <h2 className="section-title">The five wings.</h2>
-            <Link className="text-link" href="/wings">
-              Every category
-            </Link>
           </div>
+        </section>
+      ) : null}
 
-          <div className="wings-grid">
-            {wings.map((wing, index) => (
-              <Link className="wing-card" href="/wings" key={wing.name}>
-                <span className="wing-index">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{wing.name}</h3>
-                <p>{wing.copy}</p>
-                {wing.count ? <span className="wing-count">{wing.count}</span> : null}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="cta-band">
+      <section className="band cta-band">
         <div className="wrap cta-inner">
           <div>
             <h2 className="cta-title">Entries for the third edition are open.</h2>
@@ -212,9 +192,9 @@ export default async function HomePage() {
             <Link className="button solid" href="/register">
               Register
             </Link>
-            <a className="button ghost" href={GUIDE} target="_blank" rel="noreferrer">
+            <Link className="button ghost" href="/guide">
               Category guide
-            </a>
+            </Link>
             <a className="text-link" href={INVITE} target="_blank" rel="noreferrer">
               Invitation pack
             </a>

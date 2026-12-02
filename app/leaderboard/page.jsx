@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Loader from '../../components/Loader';
 
 function Table({ title, rows, firstColumn, secondColumn, empty }) {
   return (
@@ -82,7 +83,7 @@ export default function LeaderboardPage() {
 
       <section className="section">
         <div className="wrap">
-          {state === 'loading' && <p className="board-empty">Loading standings…</p>}
+          {state === 'loading' && <Loader label="Loading standings" />}
 
           {state === 'error' && (
             <p className="board-empty">

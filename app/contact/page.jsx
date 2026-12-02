@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import MapFrame from '../../components/MapFrame';
 import { ArrowIcon, InstagramIcon, MailIcon, PinIcon } from '../../components/Icons';
 
 export const metadata = {
@@ -66,14 +67,7 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="map-frame">
-              <iframe
-                title="Map showing Aitchison College, Lahore"
-                src="https://www.google.com/maps?q=31.5516555,74.3463241&z=16&output=embed"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
+            <MapFrame />
           </div>
         </div>
       </section>

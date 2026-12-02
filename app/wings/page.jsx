@@ -66,14 +66,9 @@ export default async function WingsPage() {
               <Link className="button solid" href="/register">
                 Register your school
               </Link>
-              <a
-                className="button"
-                href="https://drive.google.com/file/d/1BYwz_g3W-7jigWQY8IYKOsGHrDjnX4yT/view?usp=sharing"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <Link className="button" href="/guide">
                 Category guide
-              </a>
+              </Link>
             </div>
           </div>
         </div>
