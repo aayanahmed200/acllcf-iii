@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+
+# The staff workspace and the raw JSON feeds. Every public page is crawlable;
+# the print sheets carry their own noindex.
 Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://acllcf.vercel.app/sitemap.xml

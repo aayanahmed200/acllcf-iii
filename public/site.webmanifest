@@ -1,13 +1,18 @@
 {
-  "name": "ACLLCF III — Till the Third.",
+  "id": "/",
+  "name": "ACLLCF III — Aitchison College Festival",
   "short_name": "ACLLCF III",
-  "description": "The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.",
+  "description": "The Aitchison College Literary, Languages & Cultural Festival. Third edition, 15–16 January 2027, Lahore.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#04121f",
   "theme_color": "#0d3a63",
+  "lang": "en-PK",
+  "dir": "ltr",
+  "categories": ["education", "events"],
   "icons": [
-    { "src": "/icons/icon-192.png?v=3", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/icon-512.png?v=3", "sizes": "512x512", "type": "image/png" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
