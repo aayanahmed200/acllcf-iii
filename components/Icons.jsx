@@ -35,11 +35,19 @@ export function ArrowIcon() {
   );
 }
 
-export function LinkIcon() {
+export function LinktreeIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7l-1.3 1.3" />
-      <path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.3-1.3" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M12 20.5V10.4" />
+      <path d="M12 10.4 7.4 5.8" />
+      <path d="M12 10.4l4.6-4.6" />
     </svg>
   );
 }

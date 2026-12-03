@@ -29,12 +29,10 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-media" aria-hidden="true">
           <img
-            src="/campus-1280.webp"
-            srcSet="/campus-1280.webp 1280w, /campus.webp 2560w"
-            sizes="100vw"
+            src="/campus-field.webp"
             alt=""
-            width="2560"
-            height="1700"
+            width="1280"
+            height="960"
             fetchPriority="high"
             decoding="async"
             className="hero-image"
