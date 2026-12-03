@@ -5,7 +5,7 @@ export const metadata = {
   title: 'Register',
   alternates: { canonical: '/register' },
   description:
-    'Register a delegation for ACLLCF III, download the invitation pack and category guide, and read how entries are confirmed.'
+    'Register a delegation for ACLLCF III, open the invitation pack, read the category guide by wing, and see how entries are confirmed.'
 };
 
 const FORM =
@@ -54,13 +54,13 @@ export default function RegisterPage() {
             <a className="register-card" href={INVITE} target="_blank" rel="noreferrer">
               <span className="register-kicker">PDF</span>
               <span className="register-label">Invitation pack</span>
-              <span className="register-note">Letter, dates and contact details</span>
+              <span className="register-note">Letter, dates and contact details in Drive</span>
             </a>
 
             <Link className="register-card" href="/wings">
-              <span className="register-kicker">Guide</span>
+              <span className="register-kicker">Wings</span>
               <span className="register-label">Category guide</span>
-              <span className="register-note">Every category, format and marking</span>
+              <span className="register-note">Every category, format and marking, by wing</span>
             </Link>
           </div>
 
