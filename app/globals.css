@@ -3750,6 +3750,29 @@ body:has(.print-sheet) .site-footer {
     color: rgba(238, 243, 249, 0.86);
   }
 
+  @media (max-width: 560px) {
+    .wing-drawer { padding: 16px 18px; }
+    .wing-drawer summary {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) 30px;
+      grid-template-areas:
+        'flag name marker'
+        'flag count marker';
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 5px;
+    }
+    .wing-drawer summary .wing-flag { grid-area: flag; }
+    .wing-drawer-name { grid-area: name; font-size: 20px; line-height: 1.15; }
+    .wing-drawer-count {
+      grid-area: count;
+      justify-self: start;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+    }
+    .wing-drawer-marker { grid-area: marker; width: 28px; height: 28px; font-size: 16px; }
+  }
+
   @media (max-width: 680px) {
     .footer-row { justify-content: center; }
     .footer-word { flex-basis: 100%; order: 3; }
