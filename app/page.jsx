@@ -10,7 +10,13 @@ export const metadata = {
 export const dynamic = 'force-dynamic';
 
 const ORDER = ['english', 'french', 'german', 'faith-expression', 'heritage-horizons'];
-const FLAGS = { english: 'gb', french: 'fr', german: 'de', 'faith-expression': 'pk' };
+const FLAGS = {
+  english: 'gb',
+  french: 'fr',
+  german: 'de',
+  'faith-expression': 'pk',
+  'heritage-horizons': 'world'
+};
 
 const WINGS = ORDER.map(slug => {
   const wing = GUIDE_WINGS.find(item => item.slug === slug);

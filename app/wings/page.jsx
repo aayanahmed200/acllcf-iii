@@ -9,7 +9,13 @@ export const metadata = {
     'English, French, German, Faith & Expression and Heritage & Horizons — every category of ACLLCF III and its rules.'
 };
 
-const FLAGS = { english: 'gb', french: 'fr', german: 'de', 'faith-expression': 'pk' };
+const FLAGS = {
+  english: 'gb',
+  french: 'fr',
+  german: 'de',
+  'faith-expression': 'pk',
+  'heritage-horizons': 'world'
+};
 
 export default function WingsPage() {
   return (

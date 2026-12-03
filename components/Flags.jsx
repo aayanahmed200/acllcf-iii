@@ -34,6 +34,15 @@ export default function Flag({ country }) {
           fill="#ffffff"
         />
       </>
+    ),
+    world: (
+      <>
+        <rect width="60" height="40" fill="#0d2f4e" />
+        <circle cx="30" cy="20" r="13.6" fill="#2f7fae" />
+        <circle cx="30" cy="20" r="13.6" fill="none" stroke="#e9dcc4" strokeWidth="1.8" />
+        <ellipse cx="30" cy="20" rx="6.2" ry="13.6" fill="none" stroke="#e9dcc4" strokeWidth="1.6" />
+        <path d="M16.4 20h27.2" stroke="#e9dcc4" strokeWidth="1.6" strokeLinecap="round" />
+      </>
     )
   };
 
