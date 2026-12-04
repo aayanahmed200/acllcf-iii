@@ -6,9 +6,10 @@ export default function SiteFooter() {
       <div className="wrap footer-row">
         <img className="footer-mark" src="/emblem.png" alt="ACLLCF III" width="48" height="48" />
 
-        <p className="footer-word">2027 ACLLCF III</p>
+        <p className="footer-word">ACLLCF III</p>
 
-        <div className="footer-icons">
+        <div className="footer-side">
+          <div className="footer-icons">
           <a
             className="icon-link"
             href="https://instagram.com/acllcf"
@@ -30,17 +31,15 @@ export default function SiteFooter() {
           <a className="icon-link" href="mailto:acllcf.iii@gmail.com" aria-label="Email the festival">
             <MailIcon />
           </a>
-        </div>
-      </div>
+          </div>
 
-      <div className="wrap footer-credit">
-        <p>
-          Made by Aauan ·{' '}
-          <a href="https://instagram.com/aayan.197" target="_blank" rel="noreferrer">
-            @aayan.197
-          </a>{' '}
-          on Instagram
-        </p>
+          <p className="footer-credit">
+            Made by{' '}
+            <a href="https://instagram.com/aayan.197" target="_blank" rel="noreferrer">
+              Aauan
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

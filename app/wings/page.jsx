@@ -49,17 +49,21 @@ export default function WingsPage() {
                 <div className="wing-drawer-body">
                   {wing.categories.map(category => (
                     <article className="guide-item" key={category.title}>
-                      <div className="guide-item-head">
-                        <span className="guide-no">{category.no}</span>
-                        <h3>{category.title}</h3>
-                        {category.compulsory ? (
-                          <span className="guide-tag">Compulsory</span>
-                        ) : null}
+                      <div className="guide-item-lead">
+                        <div className="guide-item-head">
+                          <span className="guide-no">{category.no}</span>
+                          <h3>{category.title}</h3>
+                          {category.compulsory ? (
+                            <span className="guide-tag">Compulsory</span>
+                          ) : null}
+                        </div>
+                        <p className="guide-meta">{category.team}</p>
                       </div>
-                      <p className="guide-meta">{category.team}</p>
-                      {category.body.map(paragraph => (
-                        <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                      ))}
+                      <div className="guide-item-body">
+                        {category.body.map(paragraph => (
+                          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                        ))}
+                      </div>
                     </article>
                   ))}
                 </div>

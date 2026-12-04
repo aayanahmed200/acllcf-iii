@@ -127,7 +127,7 @@ export default function HomePage() {
               Category guide
             </a>
             <a className="button ghost" href={INVITE} target="_blank" rel="noreferrer">
-              Invitation pack
+              Invite
             </a>
           </div>
         </div>

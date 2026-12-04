@@ -70,7 +70,14 @@ export default function LeaderboardPage() {
                   {rows.map(row => (
                     <li className="lb-row" key={`${row.team}-${row.school}`}>
                       <span className="lb-rank">{String(row.rank).padStart(2, '0')}</span>
-                      <span className="lb-team">{row.team}</span>
+                      <span className="lb-team">
+                        {row.team}
+                        {row.rank === 1 || row.rank === 2 ? (
+                          <span className={`lb-tag ${row.rank === 1 ? 'gold' : 'silver'}`}>
+                            {row.rank === 1 ? 'Best team' : 'Runner-up'}
+                          </span>
+                        ) : null}
+                      </span>
                       <span className="lb-school">{row.school}</span>
                       <span className="lb-points">{row.points}</span>
                     </li>
