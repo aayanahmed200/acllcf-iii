@@ -81,9 +81,13 @@ export default function AboutPage() {
               category you are entering, and come ready to work.
             </p>
             <p className="welcome-sign">
-              Ali Nawaz, President of Event
-              <br />
-              M. Aayan Ahmed, Head of Event
+              <img
+                className="welcome-sign-img"
+                src="/signature.png"
+                alt="ACLLCF"
+                width="312"
+                height="88"
+              />
             </p>
 
             <h2>The council</h2>

@@ -5,7 +5,9 @@ import Loader from '../../components/Loader';
 
 const SAMPLE = [
   { rank: 1, team: 'LGS Phase 1 Team A', school: 'LGS Phase 1', points: 0 },
-  { rank: 2, team: 'LGS Phase 1 Team B', school: 'LGS Phase 1', points: 0 }
+  { rank: 2, team: 'LGS Phase 1 Team B', school: 'LGS Phase 1', points: 0 },
+  { rank: 3, team: 'TNS DHA Team AA', school: 'TNS DHA', points: 0 },
+  { rank: 4, team: 'TNS DHA Team AB', school: 'TNS DHA', points: 0 }
 ];
 
 export default function LeaderboardPage() {

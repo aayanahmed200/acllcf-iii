@@ -2934,3 +2934,117 @@ body {
 @media print {
   body { background: #ffffff; color: #000000; }
 }
+
+/* ---------- 2027: page banners dissolve into the section below ---------- */
+
+.page-hero {
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(4, 16, 28, 0.62) 0%, rgba(4, 16, 28, 0.28) 16%, rgba(4, 16, 28, 0) 34%),
+    linear-gradient(100deg, rgba(4, 16, 28, 0.7) 0%, rgba(4, 16, 28, 0.34) 46%, rgba(4, 16, 28, 0.1) 82%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(4, 16, 28, 0) 30%,
+      rgba(4, 16, 28, 0.34) 58%,
+      rgba(4, 16, 28, 0.52) 80%,
+      rgba(4, 16, 28, 0.46) 100%
+    ),
+    url('/campus.webp');
+  background-size: cover;
+  background-position: center 44%;
+  filter: saturate(1.14) contrast(1.05) brightness(0.94);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.92) 66%,
+    rgba(0, 0, 0, 0.66) 76%,
+    rgba(0, 0, 0, 0.34) 84%,
+    rgba(0, 0, 0, 0.12) 90%,
+    rgba(0, 0, 0, 0.03) 94%,
+    transparent 97%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.92) 66%,
+    rgba(0, 0, 0, 0.66) 76%,
+    rgba(0, 0, 0, 0.34) 84%,
+    rgba(0, 0, 0, 0.12) 90%,
+    rgba(0, 0, 0, 0.03) 94%,
+    transparent 97%
+  );
+}
+
+.page-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 2027: gold and silver in the standings ---------- */
+
+.lb-list .lb-row:nth-child(1) {
+  background: linear-gradient(
+    100deg,
+    rgba(216, 181, 106, 0.24) 0%,
+    rgba(216, 181, 106, 0.1) 52%,
+    rgba(238, 243, 249, 0.04) 100%
+  );
+  box-shadow:
+    inset 2px 0 0 rgba(230, 198, 128, 0.85),
+    inset 0 1px 0 rgba(230, 198, 128, 0.32),
+    0 16px 34px rgba(2, 10, 18, 0.38);
+}
+
+.lb-list .lb-row:nth-child(1) .lb-rank {
+  color: #e8c97f;
+}
+
+.lb-list .lb-row:nth-child(2) {
+  background: linear-gradient(
+    100deg,
+    rgba(199, 210, 223, 0.2) 0%,
+    rgba(199, 210, 223, 0.08) 52%,
+    rgba(238, 243, 249, 0.04) 100%
+  );
+  box-shadow:
+    inset 2px 0 0 rgba(214, 223, 233, 0.72),
+    inset 0 1px 0 rgba(214, 223, 233, 0.28);
+}
+
+.lb-list .lb-row:nth-child(2) .lb-rank {
+  color: #d3dde8;
+}
+
+/* ---------- 2027: uploaded marks ---------- */
+
+.icon-link .icon-img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.welcome-sign-img {
+  display: block;
+  width: min(300px, 72%);
+  height: auto;
+}
+
+@media (max-width: 680px) {
+  .footer-mark { display: none; }
+}

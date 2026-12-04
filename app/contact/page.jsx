@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import MapFrame from '../../components/MapFrame';
-import { ArrowIcon, InstagramIcon, MailIcon, PinIcon } from '../../components/Icons';
+import { ArrowIcon, InstagramIcon, MailIcon } from '../../components/Icons';
 
 export const metadata = {
   title: 'Contact & Venue',
@@ -54,17 +54,11 @@ export default function ContactPage() {
                 Scoring is handled by the festival office. Access is issued to category
                 heads before the festival.
               </p>
-              <p className="quiet-line">
-                Festival staff can <Link className="quiet-link" href="/admin">sign in to the workspace</Link>.
-              </p>
-              <a
-                className="text-link"
-                href="https://www.google.com/maps/dir/?api=1&destination=31.5516555,74.3463241"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <PinIcon className="link-icon" /> Directions
-              </a>
+              <div className="section-actions">
+                <Link className="button solid" href="/admin">
+                  Staff sign in
+                </Link>
+              </div>
             </div>
 
             <MapFrame />

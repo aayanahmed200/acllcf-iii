@@ -36,6 +36,8 @@ export default function HomePage() {
         <div className="hero-media" aria-hidden="true">
           <img
             src="/campus-field.webp"
+            srcSet="/campus-field.webp 1280w, /campus-field-1920.webp 1920w, /campus-field-2560.webp 2560w"
+            sizes="100vw"
             alt=""
             width="1280"
             height="960"

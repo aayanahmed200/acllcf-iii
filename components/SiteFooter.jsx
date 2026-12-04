@@ -1,4 +1,4 @@
-import { InstagramIcon, MailIcon, LinktreeIcon } from './Icons';
+import { InstagramIcon, MailIcon } from './Icons';
 
 export default function SiteFooter() {
   return (
@@ -25,7 +25,7 @@ export default function SiteFooter() {
             rel="noreferrer"
             aria-label="ACLLCF on Linktree"
           >
-            <LinktreeIcon />
+            <img className="icon-img" src="/linktree.png" alt="" width="96" height="96" aria-hidden="true" />
           </a>
           <a className="icon-link" href="mailto:acllcf.iii@gmail.com" aria-label="Email the festival">
             <MailIcon />
