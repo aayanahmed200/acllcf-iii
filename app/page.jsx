@@ -72,9 +72,10 @@ export default function HomePage() {
           </div>
           <div className="band-copy">
             <p>
-              The Council of Literary and Cultural Societies runs the festival for the
-              third year: debate and declamation in the morning, writing and languages
-              through the afternoon, and the mushaira closing the second evening.
+              The third edition is a combined effort of the Literary, Geography, History,
+              French, German, Bazm-e-Tamseel and Bazm-e-Adab societies: debate and
+              declamation in the morning, writing and languages through the afternoon, and
+              the mushaira closing the second evening.
             </p>
             <p>
               Delegations enter by wing. A school may enter as many categories as it can

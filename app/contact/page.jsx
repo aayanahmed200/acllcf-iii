@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import MapFrame from '../../components/MapFrame';
 import { ArrowIcon, InstagramIcon, MailIcon } from '../../components/Icons';
 
@@ -49,13 +50,15 @@ export default function ContactPage() {
             <div>
               <h2 className="venue-name">Aitchison College</h2>
               <p className="venue-meta">Lahore, Pakistan</p>
-              <p className="section-note contact-note">
-                Scoring is handled by the festival office. Access is issued to category
-                heads before the festival.
-              </p>
             </div>
 
             <MapFrame />
+          </div>
+
+          <div className="contact-staff">
+            <Link className="button ghost" href="/admin">
+              Staff
+            </Link>
           </div>
         </div>
       </section>

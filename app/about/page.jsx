@@ -59,6 +59,28 @@ export default function AboutPage() {
               through their schools; categories and schedules are issued by the festival office.
             </p>
 
+            <h2>The council</h2>
+            <ul className="council">
+              {COUNCIL.map(person => {
+                const photo = portrait(person.slug);
+                return (
+                  <li key={person.name}>
+                    <div className="council-photo">
+                      {photo ? (
+                        <img src={photo} alt={person.name} width="240" height="300" loading="lazy" />
+                      ) : (
+                        <span className="council-initials" aria-hidden="true">
+                          {initials(person.name)}
+                        </span>
+                      )}
+                    </div>
+                    <span className="name">{person.name}</span>
+                    <span className="role">{person.role}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
             <h2>Welcome</h2>
             <p>
               Three years ago the festival began as a single day of debate and poetry on this
@@ -90,27 +112,6 @@ export default function AboutPage() {
               />
             </p>
 
-            <h2>The council</h2>
-            <ul className="council">
-              {COUNCIL.map(person => {
-                const photo = portrait(person.slug);
-                return (
-                  <li key={person.name}>
-                    <div className="council-photo">
-                      {photo ? (
-                        <img src={photo} alt={person.name} width="240" height="300" loading="lazy" />
-                      ) : (
-                        <span className="council-initials" aria-hidden="true">
-                          {initials(person.name)}
-                        </span>
-                      )}
-                    </div>
-                    <span className="name">{person.name}</span>
-                    <span className="role">{person.role}</span>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
         </div>
       </section>
