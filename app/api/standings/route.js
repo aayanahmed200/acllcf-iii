@@ -1,4 +1,5 @@
 import { sb } from '../../../lib/supabase';
+import { syncTeamsFromSheet } from '../../../lib/team-sync';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,13 +16,38 @@ function rank(rows) {
 }
 
 export async function GET() {
+  // A quiet read of the registration sheet at most once an hour.
+  await syncTeamsFromSheet();
+
   try {
-    const rows = await sb(
-      'acllcf_results?select=points,team_id,category,status,acllcf_teams(id,name,school),acllcf_rounds(id,name,acllcf_categories(name,acllcf_wings(name)))&status=eq.published&order=created_at.asc'
-    );
+    const [rows, roster] = await Promise.all([
+      sb(
+        'acllcf_results?select=points,team_id,category,status,acllcf_teams(id,name,school),acllcf_rounds(id,name,acllcf_categories(name,acllcf_wings(name)))&status=eq.published&order=created_at.asc'
+      ),
+      sb('acllcf_teams?select=id,name,school&order=school.asc,name.asc')
+    ]);
 
     const teamMap = new Map();
     const schoolMap = new Map();
+
+    for (const team of roster || []) {
+      if (!team?.id || !team.name || !team.school) continue;
+      teamMap.set(team.id, {
+        name: team.name,
+        school: team.school,
+        points: 0,
+        results: 0,
+        wings: new Set()
+      });
+
+      const delegation = schoolMap.get(team.school) || {
+        school: team.school,
+        points: 0,
+        teams: new Set()
+      };
+      delegation.teams.add(team.id);
+      schoolMap.set(team.school, delegation);
+    }
 
     for (const row of rows || []) {
       const name = row.acllcf_teams?.name;
@@ -31,13 +57,20 @@ export async function GET() {
       const points = Number(row.points) || 0;
       const wing = row.acllcf_rounds?.acllcf_categories?.acllcf_wings?.name || null;
 
-      const team = teamMap.get(row.team_id) || { name, school, points: 0, results: 0, wings: new Set() };
+      let team = teamMap.get(row.team_id);
+      if (!team) {
+        team = { name, school, points: 0, results: 0, wings: new Set() };
+        teamMap.set(row.team_id, team);
+      }
       team.points += points;
       team.results += 1;
       if (wing) team.wings.add(wing);
-      teamMap.set(row.team_id, team);
 
-      const delegation = schoolMap.get(school) || { school, points: 0, teams: new Set() };
+      const delegation = schoolMap.get(school) || {
+        school,
+        points: 0,
+        teams: new Set()
+      };
       delegation.points += points;
       delegation.teams.add(row.team_id);
       schoolMap.set(school, delegation);
@@ -52,7 +85,10 @@ export async function GET() {
           results: team.results,
           wings: team.wings.size
         }))
-        .sort((a, b) => b.points - a.points || b.results - a.results || a.name.localeCompare(b.name))
+        .sort(
+          (a, b) =>
+            b.points - a.points || b.results - a.results || a.name.localeCompare(b.name)
+        )
     );
 
     const delegations = rank(

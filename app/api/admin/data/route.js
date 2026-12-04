@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { COOKIE, verifyToken } from '../../../../lib/auth';
 import { sb } from '../../../../lib/supabase';
+import { syncTeamsFromSheet } from '../../../../lib/team-sync';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,6 +10,8 @@ export async function GET() {
   if (!verifyToken(store.get(COOKIE)?.value)) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
   }
+
+  await syncTeamsFromSheet();
 
   try {
     const [teams, results] = await Promise.all([

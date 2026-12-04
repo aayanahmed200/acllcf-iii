@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { mergeServerAndDraft } from '../../lib/score-draft';
+import { COUNCIL } from '../../lib/council';
 
 function localInput(value) {
   if (!value) return '';
@@ -13,7 +14,9 @@ function localInput(value) {
 
 export default function AdminPage() {
   const [session, setSession] = useState('checking');
+  const [council, setCouncil] = useState('');
   const [password, setPassword] = useState('');
+  const [tab, setTab] = useState('score');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -165,7 +168,7 @@ export default function AdminPage() {
       const response = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ name: council, password })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not sign in.');
@@ -395,12 +398,12 @@ export default function AdminPage() {
 
   return (
     <main id="main">
-      <header className="page-hero">
+      <header className="page-hero admin-hero">
         <div className="wrap">
           <h1 className="page-title">Staff workspace.</h1>
           <p className="page-lead">
-            Build the wings, categories and rounds once. After that you only enter points and
-            publish each round.
+            Enter points for a round and publish it. Teams are read from the registration sheet
+            automatically.
           </p>
         </div>
       </header>
@@ -409,6 +412,23 @@ export default function AdminPage() {
         <div className="wrap">
           {session === 'out' && (
             <form className="admin-login" onSubmit={signIn}>
+              <label htmlFor="council">Council member</label>
+              <div className="field-row">
+                <select
+                  id="council"
+                  value={council}
+                  onChange={event => setCouncil(event.target.value)}
+                  required
+                >
+                  <option value="">Select your name</option>
+                  {COUNCIL.map(member => (
+                    <option key={member} value={member}>
+                      {member}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <label htmlFor="password">Staff password</label>
               <div className="field-row">
                 <input
@@ -431,7 +451,7 @@ export default function AdminPage() {
           {session === 'in' && (
             <div className="admin">
               <div className="admin-bar">
-                <span>Signed in to the scoring workspace</span>
+                <span>Event council workspace</span>
                 <button className="text-button" type="button" onClick={signOut}>
                   Sign out
                 </button>
@@ -440,8 +460,28 @@ export default function AdminPage() {
               {error && <p className="form-error">{error}</p>}
               {notice && <p className="form-notice">{notice}</p>}
 
-              <section className="panel click-panel">
-                <h2>Registration clicks</h2>
+              <div className="admin-tabs" role="tablist" aria-label="Staff workspace">
+                {[
+                  ['score', 'Enter points'],
+                  ['setup', 'Teams & setup']
+                ].map(([id, label]) => (
+                  <button
+                    key={id}
+                    className="admin-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === id}
+                    onClick={() => setTab(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {tab === 'setup' && (
+                <>
+              <details className="panel click-panel">
+                <summary>Registration clicks</summary>
                 {clicks && clicks.total > 0 ? (
                   <>
                     <div className="click-stats">
@@ -476,7 +516,7 @@ export default function AdminPage() {
                     form from the registration page.
                   </p>
                 )}
-              </section>
+              </details>
 
               <div className="admin-grid">
                 <section className="panel">
@@ -655,6 +695,9 @@ export default function AdminPage() {
 
                 <section className="panel">
                   <h2>Teams</h2>
+                  <p className="field-hint">
+                    Read from the registration sheet every hour, and whenever this page opens.
+                  </p>
                   <form
                     className="field-row"
                     onSubmit={event => {
@@ -685,7 +728,7 @@ export default function AdminPage() {
                   </form>
 
                   <details className="import-block">
-                    <summary>Import a list, a CSV or the registration form</summary>
+                    <summary>More import options</summary>
                     <p className="field-hint">One team per line: <code>Team, School</code></p>
                     <textarea
                       aria-label="Team list"
@@ -805,7 +848,11 @@ export default function AdminPage() {
                   )}
                 </section>
               </div>
+                </>
+              )}
 
+              {tab === 'score' && (
+                <>
               <section className="panel">
                 <h2>Enter points</h2>
                 <p className="field-hint">
@@ -949,6 +996,8 @@ export default function AdminPage() {
                   </div>
                 )}
               </section>
+                </>
+              )}
             </div>
           )}
         </div>

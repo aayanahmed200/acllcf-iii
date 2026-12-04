@@ -3219,3 +3219,79 @@ body {
 .wing-drawer .guide-item-body p:first-child {
   margin-top: 0;
 }
+
+/* ---------- 2027: a quieter staff workspace ---------- */
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 clamp(22px, 3vw, 34px);
+}
+
+.admin-tab {
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-tab:hover {
+  color: var(--text);
+  border-color: rgba(156, 196, 238, 0.45);
+}
+
+.admin-tab[aria-selected='true'] {
+  background: rgba(238, 243, 249, 0.1);
+  border-color: rgba(156, 196, 238, 0.6);
+  color: #ffffff;
+}
+
+.admin .panel {
+  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: 18px;
+  background: rgba(238, 243, 249, 0.035);
+}
+
+.admin-grid .panel {
+  margin-top: 0;
+}
+
+.admin-login label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.admin-login .field-row + label {
+  margin-top: 16px;
+}
+
+.admin-login select {
+  flex: 1 1 220px;
+  width: auto;
+  min-width: 0;
+}
+
+.admin-hero {
+  min-height: 240px;
+  padding-top: clamp(118px, 14vh, 156px);
+  padding-bottom: clamp(24px, 3vw, 38px);
+}
+
+.click-panel summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.3vw, 27px);
+  color: var(--text);
+}
+
+.click-panel[open] summary {
+  margin-bottom: 14px;
+}

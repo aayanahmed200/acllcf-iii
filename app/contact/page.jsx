@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import MapFrame from '../../components/MapFrame';
 import { ArrowIcon, InstagramIcon, MailIcon } from '../../components/Icons';
 
@@ -54,11 +53,6 @@ export default function ContactPage() {
                 Scoring is handled by the festival office. Access is issued to category
                 heads before the festival.
               </p>
-              <div className="section-actions">
-                <Link className="button solid" href="/admin">
-                  Staff sign in
-                </Link>
-              </div>
             </div>
 
             <MapFrame />
