@@ -24,7 +24,7 @@ export const metadata = {
     template: '%s | ACLLCF III'
   },
   description:
-    'The Aitchison College Literary, Languages & Cultural Festival. Third edition, 15–16 January 2027, Lahore.',
+    'The Aitchison College Literary, Languages & Cultural Festival. Third edition, 3–4 February 2027, Lahore.',
   icons: {
     icon: [
       { url: '/favicon-transparent.ico?v=3', sizes: 'any' },
@@ -38,7 +38,7 @@ export const metadata = {
   openGraph: {
     title: 'ACLLCF III — Aitchison College Festival',
     description:
-      'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
+      'The Aitchison College Literary, Languages & Cultural Festival. 3–4 February 2027, Lahore.',
     url: 'https://acllcf.vercel.app',
     siteName: 'ACLLCF III',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Aitchison College at dusk' }],
@@ -49,7 +49,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'ACLLCF III — Aitchison College Festival',
     description:
-      'The Aitchison College Literary, Languages & Cultural Festival. 15–16 January 2027, Lahore.',
+      'The Aitchison College Literary, Languages & Cultural Festival. 3–4 February 2027, Lahore.',
     images: ['/og-image.jpg']
   }
 };
@@ -63,8 +63,8 @@ const EVENT = {
   '@type': 'Event',
   name: 'Aitchison College Literary, Languages & Cultural Festival III',
   alternateName: 'ACLLCF III',
-  startDate: '2027-01-15T08:00:00+05:00',
-  endDate: '2027-01-16T20:00:00+05:00',
+  startDate: '2027-02-03T12:30:00+05:00',
+  endDate: '2027-02-04T20:00:00+05:00',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: {

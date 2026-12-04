@@ -5,13 +5,15 @@ export const metadata = {
   title: 'Register',
   alternates: { canonical: '/register' },
   description:
-    'Register a delegation for ACLLCF III, open the invitation pack, read the category guide by wing, and see how entries are confirmed.'
+    'Register a delegation for ACLLCF III, open the invitation pack, read the category guide, and see how entries are confirmed.'
 };
 
 const FORM =
   'https://docs.google.com/forms/d/e/1FAIpQLSc2suh1YHPyrwOwoB8YYrUaEjNyNchwAzbXb0f5yprplFU26A/viewform?usp=dialog';
 const INVITE =
-  'https://drive.google.com/file/d/1TDjefoK5Dt1yXzoOcq9YQ0ZwYEjmOM-V/view?usp=sharing';
+  'https://drive.google.com/file/d/1HFfhz39aj9yYQ8_7JqppW55GlnAYQc9A/view';
+const CAT_GUIDE =
+  'https://drive.google.com/file/d/1spsUG0ZKPZtNzW876ALJebNpFFZBURzm/view';
 const LINKTREE = 'https://linktr.ee/acllcf.iii';
 
 const STEPS = [
@@ -57,11 +59,16 @@ export default function RegisterPage() {
               <span className="register-note">Letter, dates and contact details in Drive</span>
             </a>
 
-            <Link className="register-card" href="/wings">
-              <span className="register-kicker">Wings</span>
+            <a
+              className="register-card"
+              href={CAT_GUIDE}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="register-kicker">Guide</span>
               <span className="register-label">Category guide</span>
               <span className="register-note">Every category, format and marking, by wing</span>
-            </Link>
+            </a>
           </div>
 
           <div className="register-steps">

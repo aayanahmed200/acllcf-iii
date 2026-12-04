@@ -108,7 +108,7 @@ export default function SiteHeader() {
         <p className="mobile-menu-foot">
           Aitchison College, Lahore
           <br />
-          15–16 January 2027
+          3–4 February 2027
         </p>
       </div>
     </>

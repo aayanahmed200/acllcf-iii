@@ -9,6 +9,11 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic';
 
+const INVITE =
+  'https://drive.google.com/file/d/1HFfhz39aj9yYQ8_7JqppW55GlnAYQc9A/view';
+const CAT_GUIDE =
+  'https://drive.google.com/file/d/1spsUG0ZKPZtNzW876ALJebNpFFZBURzm/view';
+
 const ORDER = ['english', 'french', 'german', 'faith-expression', 'heritage-horizons'];
 const FLAGS = {
   english: 'gb',
@@ -52,7 +57,7 @@ export default function HomePage() {
 
       <section className="countdown-band" aria-label="Countdown to the festival">
         <div className="wrap countdown-inner">
-          <p className="band-kicker">Opens 15 January 2027 · Aitchison College, Lahore</p>
+          <p className="band-kicker">Opens 3 February 2027 · Aitchison College, Lahore</p>
           <Countdown />
         </div>
       </section>
@@ -118,9 +123,12 @@ export default function HomePage() {
             <Link className="button solid" href="/register">
               Register
             </Link>
-            <Link className="button ghost" href="/wings">
+            <a className="button ghost" href={CAT_GUIDE} target="_blank" rel="noreferrer">
               Category guide
-            </Link>
+            </a>
+            <a className="button ghost" href={INVITE} target="_blank" rel="noreferrer">
+              Invitation pack
+            </a>
           </div>
         </div>
       </section>

@@ -15,7 +15,7 @@ export default function ContactPage() {
       <header className="page-hero">
         <div className="wrap">
           <h1 className="page-title">Get in touch.</h1>
-          <p className="page-lead">15–16 January 2027 · Aitchison College, Lahore</p>
+          <p className="page-lead">3–4 February 2027 · Aitchison College, Lahore</p>
         </div>
       </header>
 

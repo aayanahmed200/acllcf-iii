@@ -118,7 +118,7 @@ export default function ProgrammePage() {
         <div className="wrap">
           <h1 className="page-title">Programme.</h1>
           <p className="page-lead">
-            Rounds, venues and start times for 15–16 January 2027. This page follows the
+            Rounds, venues and start times for 3–4 February 2027. This page follows the
             clock while the festival is running.
           </p>
         </div>
@@ -157,7 +157,7 @@ export default function ProgrammePage() {
               </p>
               <a
                 className="button"
-                href="https://drive.google.com/file/d/1BYwz_g3W-7jigWQY8IYKOsGHrDjnX4yT/view?usp=sharing"
+                href="https://drive.google.com/file/d/1spsUG0ZKPZtNzW876ALJebNpFFZBURzm/view"
                 target="_blank"
                 rel="noreferrer"
               >

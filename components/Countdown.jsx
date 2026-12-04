@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const OPENS = new Date('2027-01-15T09:00:00+05:00');
+const OPENS = new Date('2027-02-03T12:30:00+05:00');
 
 function split(ms) {
   const total = Math.max(0, Math.floor(ms / 1000));

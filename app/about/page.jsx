@@ -5,7 +5,7 @@ export const metadata = {
   title: 'About the Festival',
   alternates: { canonical: '/about' },
   description:
-    'The Aitchison College Literary, Languages & Cultural Festival, third edition, 15–16 January 2027.'
+    'The Aitchison College Literary, Languages & Cultural Festival, third edition, 3–4 February 2027.'
 };
 
 const COUNCIL = [
@@ -41,7 +41,7 @@ export default function AboutPage() {
       <header className="page-hero">
         <div className="wrap">
           <h1 className="page-title">The third edition.</h1>
-          <p className="page-lead">15–16 January 2027 · Aitchison College, Lahore</p>
+          <p className="page-lead">3–4 February 2027 · Aitchison College, Lahore</p>
         </div>
       </header>
 

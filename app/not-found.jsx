@@ -18,9 +18,14 @@ export default function NotFound() {
           <Link className="button solid" href="/">
             Back to the festival
           </Link>
-          <Link className="button" href="/wings">
+          <a
+            className="button"
+            href="https://drive.google.com/file/d/1spsUG0ZKPZtNzW876ALJebNpFFZBURzm/view"
+            target="_blank"
+            rel="noreferrer"
+          >
             Category guide
-          </Link>
+          </a>
         </div>
       </div>
     </main>
