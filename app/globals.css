@@ -3048,3 +3048,22 @@ body {
 @media (max-width: 680px) {
   .footer-mark { display: none; }
 }
+
+.footer-credit {
+  margin-top: clamp(20px, 2.4vw, 30px);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.footer-credit a {
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-credit a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}

@@ -32,6 +32,16 @@ export default function SiteFooter() {
           </a>
         </div>
       </div>
+
+      <div className="wrap footer-credit">
+        <p>
+          Made by Aauan ·{' '}
+          <a href="https://instagram.com/aayan.197" target="_blank" rel="noreferrer">
+            @aayan.197
+          </a>{' '}
+          on Instagram
+        </p>
+      </div>
     </footer>
   );
 }
