@@ -2,7 +2,6 @@ import { cookies } from 'next/headers';
 import {
   COOKIE,
   cookieOptions,
-  councilMemberMatches,
   createToken,
   passwordMatches
 } from '../../../../lib/auth';
@@ -26,14 +25,6 @@ export async function POST(request) {
         error: `Too many attempts from this connection. Try again in ${retryAfterMinutes(key)} minutes.`
       },
       { status: 429 }
-    );
-  }
-
-  if (!councilMemberMatches(body?.name)) {
-    recordFailure(key);
-    return Response.json(
-      { error: 'Staff sign-in is limited to the event council. Choose a council member.' },
-      { status: 401 }
     );
   }
 

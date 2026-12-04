@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { mergeServerAndDraft } from '../../lib/score-draft';
-import { COUNCIL } from '../../lib/council';
 
 function localInput(value) {
   if (!value) return '';
@@ -14,7 +13,6 @@ function localInput(value) {
 
 export default function AdminPage() {
   const [session, setSession] = useState('checking');
-  const [council, setCouncil] = useState('');
   const [password, setPassword] = useState('');
   const [tab, setTab] = useState('score');
   const [error, setError] = useState('');
@@ -61,6 +59,9 @@ export default function AdminPage() {
       setTeams(data.teams || []);
       setResults(data.results || []);
       setSession('in');
+    } else {
+      setSession('out');
+      setError(data?.error || 'The workspace could not load. Try signing in again.');
     }
   }, []);
 
@@ -168,7 +169,7 @@ export default function AdminPage() {
       const response = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: council, password })
+        body: JSON.stringify({ password })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not sign in.');
@@ -412,23 +413,6 @@ export default function AdminPage() {
         <div className="wrap">
           {session === 'out' && (
             <form className="admin-login" onSubmit={signIn}>
-              <label htmlFor="council">Council member</label>
-              <div className="field-row">
-                <select
-                  id="council"
-                  value={council}
-                  onChange={event => setCouncil(event.target.value)}
-                  required
-                >
-                  <option value="">Select your name</option>
-                  {COUNCIL.map(member => (
-                    <option key={member} value={member}>
-                      {member}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
               <label htmlFor="password">Staff password</label>
               <div className="field-row">
                 <input
@@ -451,7 +435,7 @@ export default function AdminPage() {
           {session === 'in' && (
             <div className="admin">
               <div className="admin-bar">
-                <span>Event council workspace</span>
+                <span>Staff workspace</span>
                 <button className="text-button" type="button" onClick={signOut}>
                   Sign out
                 </button>

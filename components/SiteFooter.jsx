@@ -36,7 +36,7 @@ export default function SiteFooter() {
           <p className="footer-credit">
             Made by{' '}
             <a href="https://instagram.com/aayan.197" target="_blank" rel="noreferrer">
-              Aauan
+              Aayan
             </a>
           </p>
         </div>
