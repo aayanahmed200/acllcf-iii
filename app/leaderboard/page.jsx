@@ -3,13 +3,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Loader from '../../components/Loader';
 
-const SAMPLE = [
-  { rank: 1, team: 'LGS Phase 1 Team A', school: 'LGS Phase 1', points: 0 },
-  { rank: 2, team: 'LGS Phase 1 Team B', school: 'LGS Phase 1', points: 0 },
-  { rank: 3, team: 'TNS DHA Team AA', school: 'TNS DHA', points: 0 },
-  { rank: 4, team: 'TNS DHA Team AB', school: 'TNS DHA', points: 0 }
-];
-
 export default function LeaderboardPage() {
   const [data, setData] = useState(null);
   const [state, setState] = useState('loading');
@@ -39,7 +32,7 @@ export default function LeaderboardPage() {
     points: team.points
   }));
 
-  const rows = published.length > 0 ? published : SAMPLE;
+  const rows = published;
 
   return (
     <main id="main">
@@ -58,6 +51,15 @@ export default function LeaderboardPage() {
 
           {state !== 'loading' && (
             <>
+              {rows.length === 0 && (
+                <p className="board-meta board-empty">
+                  The table opens as soon as teams are registered. Teams arrive from the
+                  registration form automatically.
+                </p>
+              )}
+
+              {rows.length > 0 && (
+                <>
               <div className="leaderboard">
                 <div className="lb-row lb-head">
                   <span>Rank</span>
@@ -72,7 +74,7 @@ export default function LeaderboardPage() {
                       <span className="lb-rank">{String(row.rank).padStart(2, '0')}</span>
                       <span className="lb-team">
                         {row.team}
-                        {row.rank === 1 || row.rank === 2 ? (
+                        {row.points > 0 && (row.rank === 1 || row.rank === 2) ? (
                           <span className={`lb-tag ${row.rank === 1 ? 'gold' : 'silver'}`}>
                             {row.rank === 1 ? 'Best team' : 'Runner-up'}
                           </span>
@@ -86,10 +88,12 @@ export default function LeaderboardPage() {
               </div>
 
               <p className="board-meta">
-                {published.length > 0
+                {data.results > 0
                   ? `${data.results} published result${data.results === 1 ? '' : 's'} · updates every 30 seconds`
                   : 'Provisional table — points are added as rounds are scored.'}
               </p>
+                </>
+              )}
             </>
           )}
         </div>
