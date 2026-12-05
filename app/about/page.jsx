@@ -107,24 +107,19 @@ export default function AboutPage() {
 
             <h2>Welcome</h2>
             <p>
-              Three years ago the festival began as a single day of debate and poetry on this
-              campus. It has grown into a two-day gathering of schools from across Pakistan, and
-              the third edition is the largest we have put together: five wings, thirty
-              categories, and a mushaira to close the second evening.
+              The festival began as a single day of debate and poetry on this campus. The third
+              edition runs over two days, 3–4 February 2027, with five wings and thirty
+              categories, and closes with a mushaira on the second evening.
             </p>
             <p>
-              The competitions are demanding on purpose. A delegate may spend the morning
-              defending a character in a literary trial and the afternoon spelling French words
-              over a game of Jenga; a team may build a city from cardboard and then argue the
-              politics of the French Revolution. What holds the two days together is the same
-              thing every year: students taking language, history and faith seriously enough to
-              perform them in front of strangers.
+              Delegates may spend the morning defending a character in a literary trial and the
+              afternoon spelling French words over a game of Jenga; a team may build a city from
+              cardboard and then debate the politics of the French Revolution.
             </p>
             <p>
-              The campus is yours for those two days. Category heads, wing heads and the festival
-              office will be on hand from the first round to the last, and we would rather answer
-              a question early than discover a problem late. Register your school, read the
-              category you are entering, and come ready to work.
+              Category heads, wing heads and the festival office are on campus for both days.
+              Register your school, read the category you are entering, and ask us before the
+              round rather than after it.
             </p>
             <p className="welcome-sign">
               <img

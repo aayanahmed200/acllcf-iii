@@ -1,5 +1,3 @@
-import { WINGS } from '../../lib/guide';
-
 export const metadata = {
   title: 'Gallery',
   alternates: { canonical: '/gallery' },
@@ -119,8 +117,7 @@ export default function GalleryPage() {
           </div>
 
           <p className="gallery-note">
-            {WINGS.length} wings and two editions behind us. Photographs from earlier festivals
-            at Aitchison College, Lahore.
+            Photographs from earlier editions at Aitchison College, Lahore.
           </p>
         </div>
       </section>
