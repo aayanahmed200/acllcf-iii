@@ -20,19 +20,19 @@ export const metadata = {
 const PHOTOS = [
   {
     src: '/gallery/switzerland-stall.webp',
-    caption: 'The Switzerland stall at the countries’ expo.'
+    caption: 'The Switzerland stall at the expo.'
   },
   {
     src: '/gallery/best-delegation-trophy.webp',
-    caption: 'The extended event EC of ACLLCF II, with the Best Delegation trophy.'
+    caption: 'ACLLCF II’s extended EC with the trophy.'
   },
   {
     src: '/gallery/delegates-trophies.webp',
-    caption: 'Delegations and trophies after the closing ceremony.'
+    caption: 'Trophies after the closing ceremony.'
   },
   {
     src: '/gallery/podium.webp',
-    caption: 'The president of ACLLCF I addressing the hall.'
+    caption: 'ACLLCF I’s president addressing the hall.'
   },
   {
     src: '/gallery/campus-festival.webp',
@@ -48,11 +48,11 @@ const PHOTOS = [
   },
   {
     src: '/gallery/scrabble-round.webp',
-    caption: 'Scrabble on the tables between categories.'
+    caption: 'Scrabble between categories.'
   },
   {
     src: '/gallery/festival-banners.webp',
-    caption: 'Delegates arriving past the festival banners.'
+    caption: 'Delegates arriving past the banners.'
   },
   {
     src: '/gallery/festival-letters.webp',
@@ -64,7 +64,7 @@ const PHOTOS = [
   },
   {
     src: '/gallery/front-building.webp',
-    caption: 'The front of the college, dressed for the festival.'
+    caption: 'The college front on festival day.'
   },
   {
     src: '/gallery/lawn-badminton.webp',
@@ -76,7 +76,7 @@ const PHOTOS = [
   },
   {
     src: '/gallery/lectern-address.webp',
-    caption: 'A speaker addressing the hall from the lectern.'
+    caption: 'A speaker at the lectern.'
   }
 ];
 
