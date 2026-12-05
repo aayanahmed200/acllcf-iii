@@ -33,7 +33,7 @@ const PHOTOS = [
     slug: 'ali-nawaz',
     // 150x150 snapshot: take the tallest 3:4 strip and sharpen it softly.
     crop: { width: 112, height: 150, left: 19, top: 0 },
-    out: { width: 600, height: 800 }, sharpen: 2
+    out: { width: 600, height: 800 }, sharpen: 1.8
   },
   {
     file: '1a2baddfe560b9280af2c3a1e454beb5bc86543aa3f902708671b10e9d54cb76.webp',
@@ -46,7 +46,7 @@ const PHOTOS = [
     slug: 'ali-piracha',
     // The face sits right of centre, so take the right-hand strip.
     crop: { width: 112, height: 150, left: 38, top: 0 },
-    out: { width: 600, height: 800 }, sharpen: 2.4
+    out: { width: 600, height: 800 }, sharpen: 1.8
   }
 ];
 
@@ -63,7 +63,7 @@ for (const photo of PHOTOS) {
   image = image.modulate({ saturation: 0.97 });
 
   image = photo.sharpen
-    ? image.sharpen({ sigma: photo.sharpen, m1: 1, m2: 1.6 })
+    ? image.sharpen({ sigma: photo.sharpen, m1: 1.2, m2: 2.6 }).linear(1.06, -8)
     : image.sharpen({ sigma: 0.6 });
 
   await image

@@ -3872,21 +3872,29 @@ body {
   padding-inline: var(--pad);
 }
 
-/* Register keeps its boxes: one flat fill, one line, one radius, like the wings. */
+/* Register keeps its boxes, and hovers exactly like the contact cards: a line and a fill, nothing moves. */
 .register-card {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(238, 243, 249, 0.04);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .register-card:hover {
   border-color: rgba(156, 196, 238, 0.36);
   background: rgba(156, 196, 238, 0.07);
+  transform: none;
+  box-shadow: none;
 }
 
 .register-card.primary {
-  border-color: rgba(156, 196, 238, 0.44);
-  background: rgba(156, 196, 238, 0.09);
+  border-color: var(--line);
+  background: rgba(238, 243, 249, 0.04);
+}
+
+.register-card.primary:hover {
+  border-color: rgba(156, 196, 238, 0.36);
+  background: rgba(156, 196, 238, 0.07);
 }
 
 /* The event photographs are shown, not handed over: no drag, no save menu, no text pick. */

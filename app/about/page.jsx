@@ -23,7 +23,8 @@ const EXTENDED = [
 function portrait(slug) {
   const file = path.join(process.cwd(), 'public', 'council', `${slug}.jpg`);
   try {
-    return fs.existsSync(file) ? `/council/${slug}.jpg` : null;
+    // The version keeps browsers from showing a portrait cached before a reshoot.
+    return fs.existsSync(file) ? `/council/${slug}.jpg?v=2` : null;
   } catch {
     return null;
   }
