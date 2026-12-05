@@ -541,10 +541,9 @@ export default function AdminPage() {
                 <details className="panel admin-more">
                   <summary>Wings &amp; categories</summary>
                   <p className="field-hint">
-                    The category guide names thirty categories across five wings. Applying it keeps
-                    every wing and category exactly as the guide does: a list that came from
-                    somewhere else is renamed in order, missing entries are added, nothing is
-                    deleted.
+                    The category guide is the source for every wing and category name. Applying it
+                    keeps the workspace exactly as the guide does: a list that came from somewhere
+                    else is renamed in order, missing entries are added, nothing is deleted.
                   </p>
                   <div className="field-row admin-guide">
                     <button className="button" type="button" onClick={loadGuide} disabled={busy}>

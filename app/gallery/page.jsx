@@ -78,8 +78,8 @@ export default function GalleryPage() {
           </div>
 
           <p className="gallery-note">
-            {WINGS.length} wings, thirty categories, two editions behind us. Photographs from
-            earlier festivals at Aitchison College, Lahore.
+            {WINGS.length} wings and two editions behind us. Photographs from earlier festivals
+            at Aitchison College, Lahore.
           </p>
         </div>
       </section>
