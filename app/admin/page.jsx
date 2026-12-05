@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { mergeServerAndDraft } from '../../lib/score-draft';
+import Select from '../../components/Select';
 
 function localInput(value) {
   if (!value) return '';
@@ -402,10 +403,7 @@ export default function AdminPage() {
       <header className="page-hero admin-hero">
         <div className="wrap">
           <h1 className="page-title">Staff workspace.</h1>
-          <p className="page-lead">
-            Enter points for a round and publish it. Teams are read from the registration sheet
-            automatically.
-          </p>
+          <p className="page-lead">Type the points for a round, then publish it.</p>
         </div>
       </header>
 
@@ -528,7 +526,9 @@ export default function AdminPage() {
                     </button>
                   </form>
 
-                  <div className="wing-tree">
+                  <details className="admin-more">
+                    <summary>Edit wings, categories and rounds</summary>
+                    <div className="wing-tree">
                     {wings.map(wing => (
                       <div className="tree-wing" key={wing.id}>
                         <div className="tree-head">
@@ -674,7 +674,8 @@ export default function AdminPage() {
                         </form>
                       </div>
                     ))}
-                  </div>
+                    </div>
+                  </details>
                 </section>
 
                 <section className="panel">
@@ -840,61 +841,40 @@ export default function AdminPage() {
               <section className="panel">
                 <h2>Enter points</h2>
                 <p className="field-hint">
-                  Pick a wing, then a category, then the round. Leave a team blank if it did not
-                  take part.
+                  Choose a wing, then a category, then the round. Blank teams are not scored.
                 </p>
 
                 <div className="field-row select-row">
-                  <select
-                    aria-label="Wing"
+                  <Select
+                    label="Wing"
                     value={selection.wingId}
-                    onChange={event =>
-                      setSelection({ wingId: event.target.value, categoryId: '', roundId: '' })
-                    }
-                  >
-                    <option value="">Select wing</option>
-                    {wings.map(wing => (
-                      <option key={wing.id} value={wing.id}>
-                        {wing.name}
-                      </option>
-                    ))}
-                  </select>
+                    placeholder="Select wing"
+                    onChange={wingId => setSelection({ wingId, categoryId: '', roundId: '' })}
+                    options={wings.map(wing => ({ value: wing.id, label: wing.name }))}
+                  />
 
-                  <select
-                    aria-label="Category"
+                  <Select
+                    label="Category"
                     value={selection.categoryId}
+                    placeholder="Select category"
                     disabled={!selection.wingId}
-                    onChange={event =>
-                      setSelection(current => ({
-                        ...current,
-                        categoryId: event.target.value,
-                        roundId: ''
-                      }))
+                    onChange={categoryId =>
+                      setSelection(current => ({ ...current, categoryId, roundId: '' }))
                     }
-                  >
-                    <option value="">Select category</option>
-                    {categories.map(category => (
-                      <option key={category.id} value={category.id}>
-                        {category.name}
-                      </option>
-                    ))}
-                  </select>
+                    options={categories.map(category => ({
+                      value: category.id,
+                      label: category.name
+                    }))}
+                  />
 
-                  <select
-                    aria-label="Round"
+                  <Select
+                    label="Round"
                     value={selection.roundId}
+                    placeholder="Select round"
                     disabled={!selection.categoryId}
-                    onChange={event =>
-                      setSelection(current => ({ ...current, roundId: event.target.value }))
-                    }
-                  >
-                    <option value="">Select round</option>
-                    {rounds.map(round => (
-                      <option key={round.id} value={round.id}>
-                        {round.name}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={roundId => setSelection(current => ({ ...current, roundId }))}
+                    options={rounds.map(round => ({ value: round.id, label: round.name }))}
+                  />
                 </div>
 
                 {selection.roundId && (

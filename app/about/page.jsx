@@ -81,6 +81,18 @@ export default function AboutPage() {
               })}
             </ul>
 
+            <h3 className="council-subhead">Extended council</h3>
+            <ul className="council-extended">
+              <li>
+                <span className="name">Tawassal Khan</span>
+                <span className="role">Head of Core Team</span>
+              </li>
+              <li>
+                <span className="name">Ali Piracha</span>
+                <span className="role">Head of Core Team</span>
+              </li>
+            </ul>
+
             <h2>Welcome</h2>
             <p>
               Three years ago the festival began as a single day of debate and poetry on this

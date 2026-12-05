@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import MapFrame from '../../components/MapFrame';
-import { ArrowIcon, InstagramIcon, MailIcon } from '../../components/Icons';
+import { ArrowIcon, InstagramIcon, LockIcon, MailIcon } from '../../components/Icons';
 
 export const metadata = {
   title: 'Contact & Venue',
@@ -44,6 +44,15 @@ export default function ContactPage() {
               </span>
               <ArrowIcon className="go" />
             </a>
+
+            <Link className="contact-card" href="/admin">
+              <LockIcon />
+              <span>
+                <span className="k">Staff</span>
+                <span className="v">Workspace</span>
+              </span>
+              <ArrowIcon className="go" />
+            </Link>
           </div>
 
           <div className="venue-grid">
@@ -55,11 +64,6 @@ export default function ContactPage() {
             <MapFrame />
           </div>
 
-          <div className="contact-staff">
-            <Link className="button ghost" href="/admin">
-              Staff
-            </Link>
-          </div>
         </div>
       </section>
     </main>
