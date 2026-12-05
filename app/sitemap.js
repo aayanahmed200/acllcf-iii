@@ -14,7 +14,7 @@ export default function sitemap() {
     '/privacy',
     '/terms'
   ];
-  const lastModified = new Date('2026-12-01');
+  const lastModified = new Date('2026-12-05');
 
   return routes.map(route => ({
     url: `${base}${route}`,

@@ -4,7 +4,16 @@ import Countdown from '../components/Countdown';
 import { WINGS as GUIDE_WINGS } from '../lib/guide';
 
 export const metadata = {
-  alternates: { canonical: '/' }
+  title: 'ACLLCF III — Aitchison College Literary, Languages & Cultural Festival',
+  description:
+    'The third Aitchison College Literary, Languages & Cultural Festival: five wings, thirty categories, two days of competition in Lahore, 3–4 February 2027.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'ACLLCF III — Aitchison College Festival',
+    description:
+      'Five wings and thirty categories across two days at Aitchison College, Lahore. 3–4 February 2027.',
+    url: '/'
+  }
 };
 
 export const dynamic = 'force-dynamic';

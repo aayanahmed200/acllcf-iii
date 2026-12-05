@@ -19,6 +19,12 @@ const sans = Inter({
 
 export const metadata = {
   metadataBase: new URL('https://acllcf.vercel.app'),
+  applicationName: 'ACLLCF III',
+  authors: [{ name: 'Aitchison College' }],
+  creator: 'Aitchison College',
+  publisher: 'Aitchison College',
+  category: 'education',
+  robots: { index: true, follow: true },
   title: {
     default: 'ACLLCF III — Aitchison College Festival',
     template: '%s | ACLLCF III'
@@ -41,7 +47,14 @@ export const metadata = {
       'The Aitchison College Literary, Languages & Cultural Festival. 3–4 February 2027, Lahore.',
     url: 'https://acllcf.vercel.app',
     siteName: 'ACLLCF III',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Aitchison College at dusk' }],
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Aitchison College main building with the ACLLCF III festival name'
+      }
+    ],
     locale: 'en_PK',
     type: 'website'
   },
@@ -55,7 +68,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0d3a63'
+  themeColor: '#04121f'
 };
 
 const EVENT = {
