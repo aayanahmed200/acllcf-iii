@@ -74,10 +74,6 @@ const PHOTOS = [
     src: '/gallery/german-visitors.webp',
     caption: 'Visitors at the German stall.'
   },
-  {
-    src: '/gallery/lectern-address.webp',
-    caption: 'A speaker at the lectern.'
-  }
 ];
 
 export default function GalleryPage() {
