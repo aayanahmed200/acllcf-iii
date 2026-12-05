@@ -43,6 +43,30 @@ const PHOTOS = [
   {
     src: '/gallery/scrabble-round.webp',
     caption: 'Scrabble on the tables between categories.'
+  },
+  {
+    src: '/gallery/festival-banners.webp',
+    caption: 'Delegates arriving past the festival banners.'
+  },
+  {
+    src: '/gallery/festival-letters.webp',
+    caption: 'The festival letters in the garden.'
+  },
+  {
+    src: '/gallery/stage-opening.webp',
+    caption: 'The opening ceremony on stage.'
+  },
+  {
+    src: '/gallery/front-building.webp',
+    caption: 'The front of the college, dressed for the festival.'
+  },
+  {
+    src: '/gallery/lawn-badminton.webp',
+    caption: 'A game on the lawns between rounds.'
+  },
+  {
+    src: '/gallery/german-visitors.webp',
+    caption: 'Visitors at the German stall.'
   }
 ];
 

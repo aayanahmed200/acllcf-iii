@@ -3677,3 +3677,117 @@ body::before {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- 2027: the staff page is a points sheet ---------- */
+
+.admin-hero {
+  min-height: 0;
+  padding-top: clamp(116px, 14vh, 148px);
+  padding-bottom: clamp(20px, 2.6vw, 30px);
+}
+
+.admin-hero + .section {
+  padding-top: clamp(24px, 3vw, 36px);
+}
+
+.admin-bar {
+  margin-bottom: clamp(16px, 2vw, 22px);
+  padding-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.score-toolbar {
+  display: grid;
+  gap: clamp(16px, 2vw, 22px);
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: 18px;
+  background: rgba(238, 243, 249, 0.045);
+}
+
+.score-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+.score-selects .pick {
+  flex: 1 1 200px;
+}
+
+.score-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: clamp(14px, 1.8vw, 18px);
+  border-top: 1px solid var(--line);
+}
+
+.score-state {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.2;
+}
+
+.score-state em {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.admin-hint {
+  margin-top: clamp(20px, 2.6vw, 30px);
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+.admin-source {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.score-grid {
+  margin-top: clamp(18px, 2.4vw, 26px);
+  gap: 0 clamp(18px, 2.4vw, 32px);
+}
+
+.score-cell {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.score-cell input {
+  border-radius: 8px;
+}
+
+.admin-more {
+  margin-top: clamp(28px, 3.6vw, 42px);
+}
+
+@media (max-width: 680px) {
+  .score-toolbar-actions {
+    align-items: flex-start;
+  }
+
+  .score-actions {
+    width: 100%;
+  }
+
+  .score-actions .button {
+    flex: 1 1 auto;
+  }
+}
