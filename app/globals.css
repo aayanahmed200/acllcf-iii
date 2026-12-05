@@ -3881,7 +3881,8 @@ body {
 }
 
 .register-card:hover {
-  border-color: rgba(156, 196, 238, 0.36);
+  border: 1px solid rgba(156, 196, 238, 0.36);
+  border-radius: 18px;
   background: rgba(156, 196, 238, 0.07);
   transform: none;
   box-shadow: none;
@@ -3894,7 +3895,8 @@ body {
 }
 
 .register-card.primary:hover {
-  border-color: rgba(156, 196, 238, 0.36);
+  border: 1px solid rgba(156, 196, 238, 0.36);
+  border-radius: 18px;
   background: rgba(156, 196, 238, 0.07);
 }
 
