@@ -71,7 +71,7 @@ export async function POST(request) {
   const type = body?.type;
   const name = clean(body?.name);
 
-  if (!name) {
+  if (type !== 'guide' && !name) {
     return Response.json({ error: 'A name is required.' }, { status: 400 });
   }
 
