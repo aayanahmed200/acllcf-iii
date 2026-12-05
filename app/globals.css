@@ -3627,3 +3627,53 @@ body::before {
 .admin-more .wing-tree {
   margin-top: 0;
 }
+
+.admin-guide {
+  margin: 14px 0 18px;
+  align-items: center;
+}
+
+/* ---------- 2027: gallery ---------- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.gallery-item {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 16px;
+  background: rgba(238, 243, 249, 0.045);
+}
+
+.gallery-item figcaption {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.gallery-note {
+  margin-top: clamp(26px, 3vw, 38px);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--faint);
+  max-width: 56ch;
+}
+
+@media (max-width: 680px) {
+  .gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

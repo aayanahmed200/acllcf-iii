@@ -1,6 +1,8 @@
 import { cookies } from 'next/headers';
 import { COOKIE, verifyToken } from '../../../../lib/auth';
 import { sb } from '../../../../lib/supabase';
+import { seedGuideTree } from '../../../../lib/taxonomy';
+import { originAllowed } from '../../../../lib/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +30,12 @@ export async function GET() {
   }
 
   try {
+    const existing = await sb('acllcf_wings?select=id');
+    if (!existing?.length) {
+      // An empty workspace is filled from the category guide, never left blank.
+      await seedGuideTree();
+    }
+
     const [wings, categories, rounds] = await Promise.all([
       sb('acllcf_wings?select=id,name,slug,sort&order=sort.asc,name.asc'),
       sb('acllcf_categories?select=id,wing_id,name,sort&order=sort.asc,name.asc'),
@@ -55,6 +63,10 @@ export async function POST(request) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
   }
 
+  if (!originAllowed(request)) {
+    return Response.json({ error: 'Not allowed.' }, { status: 403 });
+  }
+
   const body = await request.json().catch(() => null);
   const type = body?.type;
   const name = clean(body?.name);
@@ -64,6 +76,11 @@ export async function POST(request) {
   }
 
   try {
+    if (type === 'guide') {
+      const added = await seedGuideTree();
+      return Response.json({ ok: true, ...added });
+    }
+
     if (type === 'wing') {
       const existing = await sb('acllcf_wings?select=id');
       const [wing] = await sb('acllcf_wings', {
@@ -121,6 +138,10 @@ export async function PATCH(request) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
   }
 
+  if (!originAllowed(request)) {
+    return Response.json({ error: 'Not allowed.' }, { status: 403 });
+  }
+
   const body = await request.json().catch(() => null);
   const id = clean(body?.id, 40);
   if (!id) return Response.json({ error: 'Missing round.' }, { status: 400 });
@@ -148,6 +169,10 @@ export async function PATCH(request) {
 export async function DELETE(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+
+  if (!originAllowed(request)) {
+    return Response.json({ error: 'Not allowed.' }, { status: 403 });
   }
 
   const url = new URL(request.url);

@@ -5,7 +5,11 @@ import { sb } from '../../../../lib/supabase';
 export const dynamic = 'force-dynamic';
 
 function escape(value) {
-  const text = String(value ?? '');
+  let text = String(value ?? '');
+
+  // A cell that begins with a formula character is text, not a formula.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 

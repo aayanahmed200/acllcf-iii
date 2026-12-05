@@ -6,10 +6,15 @@ import {
   passwordMatches
 } from '../../../../lib/auth';
 import { blocked, clearFailures, clientKey, recordFailure, retryAfterMinutes } from '../../../../lib/throttle';
+import { originAllowed } from '../../../../lib/guard';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request) {
+  if (!originAllowed(request)) {
+    return Response.json({ error: 'Not allowed.' }, { status: 403 });
+  }
+
   let body;
   try {
     body = await request.json();
@@ -35,8 +40,18 @@ export async function POST(request) {
 
   clearFailures(key);
 
+  let token;
+  try {
+    token = createToken();
+  } catch {
+    return Response.json(
+      { error: 'Staff sign-in is not configured.' },
+      { status: 503 }
+    );
+  }
+
   const store = await cookies();
-  store.set(COOKIE, createToken(), cookieOptions);
+  store.set(COOKIE, token, cookieOptions);
 
   return Response.json({ ok: true });
 }

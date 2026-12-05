@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { COOKIE, verifyToken } from '../../../../lib/auth';
 import { sb } from '../../../../lib/supabase';
+import { originAllowed } from '../../../../lib/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,10 @@ export async function GET(request) {
 export async function POST(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+
+  if (!originAllowed(request)) {
+    return Response.json({ error: 'Not allowed.' }, { status: 403 });
   }
 
   const body = await request.json().catch(() => null);
@@ -104,6 +109,10 @@ export async function POST(request) {
 export async function PATCH(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+
+  if (!originAllowed(request)) {
+    return Response.json({ error: 'Not allowed.' }, { status: 403 });
   }
 
   const body = await request.json().catch(() => null);

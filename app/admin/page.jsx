@@ -3,6 +3,25 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { mergeServerAndDraft } from '../../lib/score-draft';
 import Select from '../../components/Select';
+import { WINGS as GUIDE_WINGS } from '../../lib/guide';
+
+// Which guide categories this wing is still missing, by exact title.
+function missingGuide(wing) {
+  const guide = GUIDE_WINGS.find(
+    item =>
+      item.slug === wing.slug ||
+      item.name.toLowerCase() === String(wing.name || '').toLowerCase()
+  );
+  if (!guide) return [];
+
+  const present = new Set(
+    (wing.categories || []).map(category => String(category.name).trim().toLowerCase())
+  );
+
+  return guide.categories
+    .map(category => category.title)
+    .filter(title => !present.has(title.trim().toLowerCase()));
+}
 
 function localInput(value) {
   if (!value) return '';
@@ -327,6 +346,19 @@ export default function AdminPage() {
     });
   }
 
+  async function loadGuide() {
+    await run(async () => {
+      const payload = await post('/api/admin/taxonomy', { type: 'guide' });
+      const wings = payload.wings || 0;
+      const categories = payload.categories || 0;
+      setNotice(
+        wings + categories === 0
+          ? 'The workspace already matches the category guide.'
+          : `Added ${wings} wing${wings === 1 ? '' : 's'} and ${categories} categor${categories === 1 ? 'y' : 'ies'} from the guide.`
+      );
+    });
+  }
+
   async function checkSheet() {
     await run(async () => {
       const response = await fetch('/api/admin/sync');
@@ -501,8 +533,21 @@ export default function AdminPage() {
               </details>
 
               <div className="admin-grid">
-                <section className="panel">
-                  <h2>Wings &amp; categories</h2>
+                <details className="panel admin-more">
+                  <summary>Wings &amp; categories</summary>
+                  <p className="field-hint">
+                    The category guide names thirty categories across five wings. Load them once and
+                    every dropdown here uses those exact names.
+                  </p>
+                  <div className="field-row admin-guide">
+                    <button className="button" type="button" onClick={loadGuide} disabled={busy}>
+                      Load guide categories
+                    </button>
+                    <span className="field-hint">
+                      {wings.length} wings ·{' '}
+                      {wings.reduce((total, wing) => total + wing.categories.length, 0)} categories
+                    </span>
+                  </div>
 
                   <form
                     className="field-row"
@@ -526,9 +571,7 @@ export default function AdminPage() {
                     </button>
                   </form>
 
-                  <details className="admin-more">
-                    <summary>Edit wings, categories and rounds</summary>
-                    <div className="wing-tree">
+                  <div className="wing-tree">
                     {wings.map(wing => (
                       <div className="tree-wing" key={wing.id}>
                         <div className="tree-head">
@@ -641,6 +684,16 @@ export default function AdminPage() {
                           ))}
                         </ul>
 
+                        {(() => {
+                          const missing = missingGuide(wing);
+                          if (missing.length === 0) return null;
+                          return (
+                            <p className="field-hint">
+                              From the guide, missing: {missing.join(' · ')}
+                            </p>
+                          );
+                        })()}
+
                         <form
                           className="field-row compact"
                           onSubmit={event => {
@@ -674,9 +727,8 @@ export default function AdminPage() {
                         </form>
                       </div>
                     ))}
-                    </div>
-                  </details>
-                </section>
+                  </div>
+                </details>
 
                 <section className="panel">
                   <h2>Teams</h2>
@@ -932,9 +984,11 @@ export default function AdminPage() {
                 )}
               </section>
 
-              <section className="panel">
+              <details className="panel admin-more">
+                <summary>
+                  Recorded results{results.length > 0 ? ` (${results.length})` : ''}
+                </summary>
                 <div className="panel-head">
-                  <h2>Recorded results</h2>
                   <a className="text-link" href="/api/admin/export">
                     Download CSV
                   </a>
@@ -959,7 +1013,7 @@ export default function AdminPage() {
                     ))}
                   </div>
                 )}
-              </section>
+              </details>
                 </>
               )}
             </div>
