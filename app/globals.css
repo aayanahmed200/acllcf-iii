@@ -3888,7 +3888,7 @@ body {
 }
 
 .register-card.primary {
-  border-color: var(--line);
+  border: 1px solid var(--line);
   background: rgba(238, 243, 249, 0.04);
 }
 
