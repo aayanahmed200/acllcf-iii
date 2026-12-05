@@ -12,7 +12,18 @@ export const metadata = {
     title: 'ACLLCF III — Aitchison College Festival',
     description:
       'Five wings and thirty categories across two days at Aitchison College, Lahore. 3–4 February 2027.',
-    url: '/'
+    url: '/',
+    siteName: 'ACLLCF III',
+    locale: 'en_PK',
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Aitchison College main building with the ACLLCF III festival name'
+      }
+    ]
   }
 };
 

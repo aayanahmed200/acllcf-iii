@@ -7,7 +7,15 @@ export const metadata = {
     'Photographs from past editions of the Aitchison College Literary, Languages & Cultural Festival.',
   openGraph: {
     title: 'ACLLCF gallery',
-    description: 'Stalls, stages, halls and delegates from past editions of ACLLCF.'
+    description: 'Stalls, stages, halls and delegates from past editions of ACLLCF.',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Aitchison College main building with the ACLLCF III festival name'
+      }
+    ]
   }
 };
 
