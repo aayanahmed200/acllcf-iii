@@ -75,6 +75,14 @@ const PHOTOS = [
   {
     src: '/gallery/german-visitors.webp',
     caption: 'Visitors at the German stall.'
+  },
+  {
+    src: '/gallery/best-delegation-trophy.webp',
+    caption: 'Delegates from the winning school with the Best Delegation trophy.'
+  },
+  {
+    src: '/gallery/lectern-address.webp',
+    caption: 'A speaker addressing the hall from the lectern.'
   }
 ];
 

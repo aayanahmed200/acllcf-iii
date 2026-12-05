@@ -3889,6 +3889,7 @@ body {
 
 .register-card.primary {
   border: 1px solid var(--line);
+  border-radius: 18px;
   background: rgba(238, 243, 249, 0.04);
 }
 
