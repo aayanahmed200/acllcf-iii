@@ -24,7 +24,7 @@ function portrait(slug) {
   const file = path.join(process.cwd(), 'public', 'council', `${slug}.jpg`);
   try {
     // The version keeps browsers from showing a portrait cached before a reshoot.
-    return fs.existsSync(file) ? `/council/${slug}.jpg?v=2` : null;
+    return fs.existsSync(file) ? `/council/${slug}.jpg?v=3` : null;
   } catch {
     return null;
   }

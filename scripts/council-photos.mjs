@@ -7,8 +7,8 @@ const OUT = path.resolve('public/council');
 fs.mkdirSync(OUT, { recursive: true });
 
 // Order given by the festival: mehdi, aayan, tawassal, ali nawaz, momin, piracha.
-// The small snapshots are lifted with a plain resample and unsharp mask: no AI
-// pass, so the faces stay exactly as they were photographed.
+// This is the plain resample fallback. The three 150x150 snapshots in the live
+// build come from scripts/council-upscale.mjs, which lifts them without a face pass.
 const PHOTOS = [
   {
     file: '810619212f07ca5e25af09ade18863efe17a051d45588ab0bb7a92299cf08122.webp',
