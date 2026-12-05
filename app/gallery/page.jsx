@@ -23,8 +23,8 @@ const PHOTOS = [
     caption: 'The Switzerland stall at the countries’ expo.'
   },
   {
-    src: '/gallery/german-stall.webp',
-    caption: 'The German stall, with its delegates in front.'
+    src: '/gallery/best-delegation-trophy.webp',
+    caption: 'The extended event EC of ACLLCF II, with the Best Delegation trophy.'
   },
   {
     src: '/gallery/delegates-trophies.webp',
@@ -32,7 +32,7 @@ const PHOTOS = [
   },
   {
     src: '/gallery/podium.webp',
-    caption: 'A delegate addressing the hall.'
+    caption: 'The president of ACLLCF I addressing the hall.'
   },
   {
     src: '/gallery/campus-festival.webp',
@@ -73,10 +73,6 @@ const PHOTOS = [
   {
     src: '/gallery/german-visitors.webp',
     caption: 'Visitors at the German stall.'
-  },
-  {
-    src: '/gallery/best-delegation-trophy.webp',
-    caption: 'Delegates from the winning school with the Best Delegation trophy.'
   },
   {
     src: '/gallery/lectern-address.webp',
