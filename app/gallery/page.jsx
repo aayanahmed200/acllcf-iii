@@ -101,6 +101,7 @@ export default function GalleryPage() {
                   alt={photo.caption}
                   width="750"
                   height="500"
+                  draggable={false}
                   loading="lazy"
                   decoding="async"
                 />

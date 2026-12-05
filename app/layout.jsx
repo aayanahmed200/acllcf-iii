@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import ImageGuard from '../components/ImageGuard';
 
 const serif = Fraunces({
   subsets: ['latin'],
@@ -108,6 +109,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <ImageGuard />
         <Analytics />
         <SpeedInsights />
         <script

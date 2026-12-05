@@ -46,7 +46,14 @@ function CouncilCard({ person }) {
     <li>
       <div className="council-photo">
         {photo ? (
-          <img src={photo} alt={person.name} width="600" height="800" loading="lazy" />
+          <img
+            src={photo}
+            alt={person.name}
+            width="600"
+            height="800"
+            draggable={false}
+            loading="lazy"
+          />
         ) : (
           <span className="council-initials" aria-hidden="true">
             {initials(person.name)}

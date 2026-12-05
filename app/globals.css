@@ -3872,14 +3872,28 @@ body {
   padding-inline: var(--pad);
 }
 
-/* With the cards gone, the register links need a visible cue. */
-.register-card .register-label {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: rgba(156, 196, 238, 0.4);
-  text-underline-offset: 7px;
+/* Register keeps its boxes: one flat fill, one line, one radius, like the wings. */
+.register-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(238, 243, 249, 0.04);
 }
 
-.register-card:hover .register-label {
-  text-decoration-color: var(--accent);
+.register-card:hover {
+  border-color: rgba(156, 196, 238, 0.36);
+  background: rgba(156, 196, 238, 0.07);
+}
+
+.register-card.primary {
+  border-color: rgba(156, 196, 238, 0.44);
+  background: rgba(156, 196, 238, 0.09);
+}
+
+/* The event photographs are shown, not handed over: no drag, no save menu, no text pick. */
+.gallery-item img,
+.council-photo img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
 }

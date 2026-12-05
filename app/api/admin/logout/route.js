@@ -11,5 +11,5 @@ export async function POST(request) {
 
   const store = await cookies();
   store.delete(COOKIE);
-  return Response.json({ ok: true });
+  return Response.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
 }

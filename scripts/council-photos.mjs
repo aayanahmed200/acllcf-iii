@@ -7,7 +7,8 @@ const OUT = path.resolve('public/council');
 fs.mkdirSync(OUT, { recursive: true });
 
 // Order given by the festival: mehdi, aayan, tawassal, ali nawaz, momin, piracha.
-// No resampling: each portrait is the source crop at its own pixel size.
+// The small snapshots are lifted with a plain resample and unsharp mask: no AI
+// pass, so the faces stay exactly as they were photographed.
 const PHOTOS = [
   {
     file: '810619212f07ca5e25af09ade18863efe17a051d45588ab0bb7a92299cf08122.webp',
@@ -30,28 +31,45 @@ const PHOTOS = [
   {
     file: '334fbe420d098856dc0a739d98961eb66911a7f52f30b5535cdfe3f22aff1a99.webp',
     slug: 'ali-nawaz',
-    // 150x150 snapshot: take the tallest 3:4 strip, at native size.
-    crop: { width: 112, height: 150, left: 19, top: 0 }
+    // 150x150 snapshot: take the tallest 3:4 strip and sharpen it softly.
+    crop: { width: 112, height: 150, left: 19, top: 0 },
+    out: { width: 600, height: 800 }, sharpen: 2
   },
   {
     file: '1a2baddfe560b9280af2c3a1e454beb5bc86543aa3f902708671b10e9d54cb76.webp',
     slug: 'momin-hashim',
-    crop: { width: 112, height: 150, left: 19, top: 0 }
+    crop: { width: 112, height: 150, left: 19, top: 0 },
+    out: { width: 600, height: 800 }, sharpen: 1.6
   },
   {
     file: '6e95a040583395a93d09cdd47b953538bc17c9371275664f870e08b9a216c6e7.webp',
     slug: 'ali-piracha',
     // The face sits right of centre, so take the right-hand strip.
-    crop: { width: 112, height: 150, left: 38, top: 0 }
+    crop: { width: 112, height: 150, left: 38, top: 0 },
+    out: { width: 600, height: 800 }, sharpen: 2.4
   }
 ];
 
 for (const photo of PHOTOS) {
-  await sharp(path.join(SRC, photo.file))
-    .extract(photo.crop)
-    .modulate({ saturation: 0.97 })
-    .sharpen({ sigma: 0.6 })
+  let image = sharp(path.join(SRC, photo.file)).extract(photo.crop);
+
+  if (photo.out) {
+    image = image.resize(photo.out.width, photo.out.height, {
+      kernel: 'lanczos3',
+      fit: 'fill'
+    });
+  }
+
+  image = image.modulate({ saturation: 0.97 });
+
+  image = photo.sharpen
+    ? image.sharpen({ sigma: photo.sharpen, m1: 1, m2: 1.6 })
+    : image.sharpen({ sigma: 0.6 });
+
+  await image
     .jpeg({ quality: 90, mozjpeg: true })
     .toFile(path.join(OUT, `${photo.slug}.jpg`));
-  console.log('wrote', photo.slug, `${photo.crop.width}x${photo.crop.height}`);
+
+  const size = photo.out || photo.crop;
+  console.log('wrote', photo.slug, `${size.width}x${size.height}`);
 }

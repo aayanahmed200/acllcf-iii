@@ -53,5 +53,8 @@ export async function POST(request) {
   const store = await cookies();
   store.set(COOKIE, token, cookieOptions);
 
-  return Response.json({ ok: true });
+  return Response.json(
+    { ok: true },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }
