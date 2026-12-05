@@ -11,21 +11,23 @@ const PHOTOS = [
   {
     file: '810619212f07ca5e25af09ade18863efe17a051d45588ab0bb7a92299cf08122.webp',
     slug: 'mehdi-ali-syed',
-    // 1227x1600 full-length shot: crop to the head and shoulders so the face
-    // matches the other cards.
-    crop: { width: 620, height: 827, left: 302, top: 18 }
+    // 1227x1600: keep the full height at high resolution so the face is crisp.
+    crop: { width: 900, height: 1200, left: 164, top: 0 },
+    out: { width: 900, height: 1200 }
   },
   {
     file: '0eadfa40f458b8473fda65b687f9b9d87f7e7887a5495d77b952deefd0710e60.webp',
     slug: 'aayan-ahmed',
-    // 701x984 full-length shot: crop to the head and shoulders.
-    crop: { width: 420, height: 560, left: 164, top: 388 }
+    // 701x984: centre the face in the frame instead of letting it sit left.
+    crop: { width: 480, height: 640, left: 128, top: 340 },
+    out: { width: 600, height: 800 }
   },
   {
     file: '9d354f1f79b2741f1ccf965e9fcd24984d99e0964e1f14cd52ff43319f9a7fea.webp',
     slug: 'tawassal-khan',
     // 499x850: keep the head and shoulders, cut the ceiling.
-    crop: { width: 499, height: 665, left: 0, top: 90 }
+    crop: { width: 499, height: 665, left: 0, top: 90 },
+    out: { width: 750, height: 1000 }
   },
   {
     file: '334fbe420d098856dc0a739d98961eb66911a7f52f30b5535cdfe3f22aff1a99.webp',
