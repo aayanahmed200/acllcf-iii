@@ -15,9 +15,9 @@ export default function AdminPage() {
   const [teams, setTeams] = useState([]);
   const [results, setResults] = useState([]);
 
-  const [selection, setSelection] = useState({ wingId: '', categoryId: '', roundId: '' });
+  const [selection, setSelection] = useState({ wingId: '', categoryId: '' });
   const [scores, setScores] = useState({});
-  const [roundState, setRoundState] = useState('draft');
+  const [categoryState, setCategoryState] = useState('draft');
   const [scoresBusy, setScoresBusy] = useState(false);
 
   const loadAll = useCallback(async () => {
@@ -62,30 +62,25 @@ export default function AdminPage() {
     [wings, selection.wingId]
   );
 
-  const rounds = useMemo(
-    () => categories.find(category => category.id === selection.categoryId)?.rounds || [],
-    [categories, selection.categoryId]
-  );
-
-  const loadScores = useCallback(async roundId => {
-    if (!roundId) {
+  const loadScores = useCallback(async categoryId => {
+    if (!categoryId) {
       setScores({});
+      setCategoryState('draft');
       return;
     }
     setScoresBusy(true);
     try {
-      const response = await fetch(`/api/admin/scores?roundId=${encodeURIComponent(roundId)}`, {
-        cache: 'no-store'
-      });
+      const response = await fetch(
+        `/api/admin/scores?categoryId=${encodeURIComponent(categoryId)}`,
+        { cache: 'no-store' }
+      );
       const payload = await response.json();
-      let published = false;
-      for (const row of payload.scores || []) {
-        if (row.status === 'published') published = true;
-      }
 
       let draft = null;
       try {
-        draft = JSON.parse(window.localStorage.getItem(`acllcf-draft:${roundId}`) || 'null');
+        draft = JSON.parse(
+          window.localStorage.getItem(`acllcf-draft:${categoryId}`) || 'null'
+        );
       } catch {
         // A blocked or full localStorage simply means there is no draft to restore.
       }
@@ -96,36 +91,37 @@ export default function AdminPage() {
         try {
           if (Object.keys(merged.pending).length > 0) {
             window.localStorage.setItem(
-              `acllcf-draft:${roundId}`,
+              `acllcf-draft:${categoryId}`,
               JSON.stringify(merged.pending)
             );
           } else {
-            window.localStorage.removeItem(`acllcf-draft:${roundId}`);
+            window.localStorage.removeItem(`acllcf-draft:${categoryId}`);
           }
         } catch {
           // The restored points are on screen whether or not the draft can be pruned.
         }
 
         if (merged.restored > 0) {
-          const rest = merged.setAside > 0 ? ' Points already sent from another device were kept.' : '';
+          const rest =
+            merged.setAside > 0 ? ' Points already sent from another device were kept.' : '';
           setNotice(
             `Restored ${merged.restored} unsent score${merged.restored === 1 ? '' : 's'} from this device.${rest}`
           );
         } else if (merged.setAside > 0) {
-          setNotice('A saved draft was set aside — the server holds newer points for this round.');
+          setNotice('A saved draft was set aside — the server holds newer points for this category.');
         }
       }
 
       setScores(merged.scores);
-      setRoundState(published ? 'published' : 'draft');
+      setCategoryState(payload.status === 'published' ? 'published' : 'draft');
     } finally {
       setScoresBusy(false);
     }
   }, []);
 
   useEffect(() => {
-    loadScores(selection.roundId);
-  }, [selection.roundId, loadScores]);
+    loadScores(selection.categoryId);
+  }, [selection.categoryId, loadScores]);
 
   async function signIn(event) {
     event.preventDefault();
@@ -154,12 +150,12 @@ export default function AdminPage() {
     setWings([]);
     setTeams([]);
     setResults([]);
-    setSelection({ wingId: '', categoryId: '', roundId: '' });
+    setSelection({ wingId: '', categoryId: '' });
     setScores({});
   }
 
   async function saveScores() {
-    if (!selection.roundId) return;
+    if (!selection.categoryId) return;
     setScoresBusy(true);
     setError('');
     setNotice('');
@@ -168,12 +164,12 @@ export default function AdminPage() {
       const response = await fetch('/api/admin/scores', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ roundId: selection.roundId, entries })
+        body: JSON.stringify({ categoryId: selection.categoryId, entries })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not save.');
       try {
-        window.localStorage.removeItem(`acllcf-draft:${selection.roundId}`);
+        window.localStorage.removeItem(`acllcf-draft:${selection.categoryId}`);
       } catch {
         // Nothing to clear if storage is unavailable.
       }
@@ -182,7 +178,7 @@ export default function AdminPage() {
     } catch (problem) {
       try {
         window.localStorage.setItem(
-          `acllcf-draft:${selection.roundId}`,
+          `acllcf-draft:${selection.categoryId}`,
           JSON.stringify(scores)
         );
       } catch {
@@ -196,22 +192,22 @@ export default function AdminPage() {
     }
   }
 
-  async function setRoundStatus(status) {
+  async function setCategoryStatus(status) {
     setScoresBusy(true);
     setError('');
     try {
       const response = await fetch('/api/admin/scores', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ roundId: selection.roundId, status })
+        body: JSON.stringify({ categoryId: selection.categoryId, status })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Could not update.');
-      setRoundState(status);
+      setCategoryState(status);
       setNotice(
         status === 'published'
-          ? 'Round published to the standings.'
-          : 'Round hidden from the standings.'
+          ? 'Points sent to the standings.'
+          : 'Points hidden from the standings.'
       );
       await loadAll();
     } catch (problem) {
@@ -221,7 +217,7 @@ export default function AdminPage() {
     }
   }
 
-  const selectedRound = rounds.find(round => round.id === selection.roundId);
+  const selectedCategory = categories.find(category => category.id === selection.categoryId);
   const scored = useMemo(
     () => Object.values(scores).filter(value => value !== '').length,
     [scores]
@@ -248,9 +244,11 @@ export default function AdminPage() {
     <main id="main">
       <header className="page-hero admin-hero">
         <div className="wrap">
-          <h1 className="page-title">Points.</h1>
+          <h1 className="page-title">{session === 'in' ? 'Points.' : 'Staff.'}</h1>
           <p className="page-lead">
-            Pick the round, type the points and save. Teams come from the registration form.
+            {session === 'in'
+              ? 'Pick the category, type each team’s points and save.'
+              : 'Enter the staff password to record points.'}
           </p>
         </div>
       </header>
@@ -298,7 +296,7 @@ export default function AdminPage() {
                     label="Wing"
                     value={selection.wingId}
                     placeholder="Select wing"
-                    onChange={wingId => setSelection({ wingId, categoryId: '', roundId: '' })}
+                    onChange={wingId => setSelection({ wingId, categoryId: '' })}
                     options={wings.map(wing => ({ value: wing.id, label: wing.name }))}
                   />
                   <Select
@@ -307,28 +305,20 @@ export default function AdminPage() {
                     placeholder="Select category"
                     disabled={!selection.wingId}
                     onChange={categoryId =>
-                      setSelection(current => ({ ...current, categoryId, roundId: '' }))
+                      setSelection(current => ({ ...current, categoryId }))
                     }
                     options={categories.map(category => ({
                       value: category.id,
                       label: category.name
                     }))}
                   />
-                  <Select
-                    label="Round"
-                    value={selection.roundId}
-                    placeholder="Select round"
-                    disabled={!selection.categoryId}
-                    onChange={roundId => setSelection(current => ({ ...current, roundId }))}
-                    options={rounds.map(round => ({ value: round.id, label: round.name }))}
-                  />
                 </div>
 
-                {selection.roundId && (
+                {selection.categoryId && (
                   <div className="score-toolbar-actions">
                     <span className="score-state">
-                      {selectedRound?.name || 'Round'}
-                      <em>{roundState}</em>
+                      {selectedCategory?.name || 'Category'}
+                      <em>{categoryState}</em>
                     </span>
                     <div className="score-actions">
                       <button
@@ -343,21 +333,23 @@ export default function AdminPage() {
                         className="button solid"
                         type="button"
                         onClick={() =>
-                          setRoundStatus(roundState === 'published' ? 'draft' : 'published')
+                          setCategoryStatus(
+                            categoryState === 'published' ? 'draft' : 'published'
+                          )
                         }
                         disabled={scoresBusy || busy}
                       >
-                        {roundState === 'published' ? 'Unpublish round' : 'Publish round'}
+                        {categoryState === 'published' ? 'Unpublish points' : 'Publish points'}
                       </button>
                     </div>
                   </div>
                 )}
               </div>
 
-              {!selection.roundId ? (
+              {!selection.categoryId ? (
                 <p className="admin-hint">
-                  Choose a wing, then a category, then a round. This page only takes points:
-                  teams, categories and results are set up elsewhere.
+                  Choose a wing, then a category. Each team gets one overall score for the
+                  category; teams themselves come from the registration form.
                 </p>
               ) : teams.length === 0 ? (
                 <p className="panel-empty">
@@ -410,8 +402,9 @@ export default function AdminPage() {
                         <div className="result-main">
                           <span className="result-team">{result.acllcf_teams?.name}</span>
                           <span className="result-category">
-                            {result.acllcf_rounds?.acllcf_categories?.name || result.category || '—'}
-                            {result.acllcf_rounds ? ` · ${result.acllcf_rounds.name}` : ''}
+                            {result.acllcf_rounds?.acllcf_categories?.name ||
+                              result.category ||
+                              '—'}
                           </span>
                         </div>
                         <span className="result-school">{result.acllcf_teams?.school}</span>

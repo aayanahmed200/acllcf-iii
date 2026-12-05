@@ -3791,3 +3791,14 @@ body::before {
     flex: 1 1 auto;
   }
 }
+
+/* ---------- One flat ground: nothing behind the panels varies ---------- */
+
+body {
+  background-image: none;
+  background-color: #04121f;
+}
+
+.cta-band {
+  background: rgba(238, 243, 249, 0.04);
+}

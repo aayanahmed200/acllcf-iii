@@ -15,19 +15,62 @@ function toInt(value, fallback = null) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
+function cleanId(value) {
+  return typeof value === 'string' ? value.trim().slice(0, 40) : '';
+}
+
+async function roundsFor(categoryId) {
+  const rows = await sb(
+    `acllcf_rounds?select=id,name,sort&category_id=eq.${encodeURIComponent(categoryId)}&order=sort.asc`
+  );
+  return rows || [];
+}
+
+// A category keeps its points on one round, created the first time a score is saved.
+async function pointsRound(categoryId, { create = false } = {}) {
+  const rounds = await roundsFor(categoryId);
+  if (rounds.length > 0) return rounds[0];
+
+  if (!create) return null;
+
+  const [round] = await sb('acllcf_rounds', {
+    method: 'POST',
+    body: JSON.stringify({ category_id: categoryId, name: 'Overall', sort: 1 })
+  });
+  return round || null;
+}
+
 export async function GET(request) {
   if (!(await authorized())) {
     return Response.json({ error: 'Not signed in.' }, { status: 401 });
   }
 
-  const roundId = new URL(request.url).searchParams.get('roundId');
-  if (!roundId) return Response.json({ error: 'Missing round.' }, { status: 400 });
+  const categoryId = cleanId(new URL(request.url).searchParams.get('categoryId'));
+  if (!categoryId) return Response.json({ error: 'Missing category.' }, { status: 400 });
 
-  const rows = await sb(
-    `acllcf_results?select=id,team_id,points,position,status&round_id=eq.${encodeURIComponent(roundId)}`
-  );
+  try {
+    const round = await pointsRound(categoryId);
+    if (!round) {
+      return Response.json(
+        { roundId: null, status: 'draft', scores: [] },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
+    }
 
-  return Response.json({ scores: rows || [] }, { headers: { 'Cache-Control': 'no-store' } });
+    const rows = await sb(
+      `acllcf_results?select=id,team_id,points,position,status&round_id=eq.${encodeURIComponent(round.id)}`
+    );
+
+    const scores = rows || [];
+    const status = scores.some(row => row.status === 'published') ? 'published' : 'draft';
+
+    return Response.json(
+      { roundId: round.id, status, scores },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
+  } catch {
+    return Response.json({ error: 'Could not load the scores.' }, { status: 500 });
+  }
 }
 
 export async function POST(request) {
@@ -40,11 +83,11 @@ export async function POST(request) {
   }
 
   const body = await request.json().catch(() => null);
-  const roundId = typeof body?.roundId === 'string' ? body.roundId : '';
+  const categoryId = cleanId(body?.categoryId);
   const entries = Array.isArray(body?.entries) ? body.entries : [];
 
-  if (!roundId) {
-    return Response.json({ error: 'Missing round.' }, { status: 400 });
+  if (!categoryId) {
+    return Response.json({ error: 'Missing category.' }, { status: 400 });
   }
 
   const clean = [];
@@ -66,8 +109,11 @@ export async function POST(request) {
   }
 
   try {
+    const round = await pointsRound(categoryId, { create: true });
+    if (!round) throw new Error('No round');
+
     const existing = await sb(
-      `acllcf_results?select=id,team_id&round_id=eq.${encodeURIComponent(roundId)}`
+      `acllcf_results?select=id,team_id&round_id=eq.${encodeURIComponent(round.id)}`
     );
     const byTeam = new Map((existing || []).map(row => [row.team_id, row.id]));
 
@@ -91,7 +137,7 @@ export async function POST(request) {
           method: 'POST',
           body: JSON.stringify({
             team_id: teamId,
-            round_id: roundId,
+            round_id: round.id,
             category: '',
             points,
             status: 'draft'
@@ -100,7 +146,11 @@ export async function POST(request) {
       }
     }
 
-    return Response.json({ ok: true, saved: clean.filter(entry => entry.points !== null).length });
+    return Response.json({
+      ok: true,
+      roundId: round.id,
+      saved: clean.filter(entry => entry.points !== null).length
+    });
   } catch {
     return Response.json({ error: 'Could not save the scores.' }, { status: 500 });
   }
@@ -116,18 +166,24 @@ export async function PATCH(request) {
   }
 
   const body = await request.json().catch(() => null);
-  const roundId = typeof body?.roundId === 'string' ? body.roundId : '';
+  const categoryId = cleanId(body?.categoryId);
   const status = body?.status === 'published' ? 'published' : 'draft';
 
-  if (!roundId) return Response.json({ error: 'Missing round.' }, { status: 400 });
+  if (!categoryId) return Response.json({ error: 'Missing category.' }, { status: 400 });
 
   try {
-    await sb(`acllcf_results?round_id=eq.${encodeURIComponent(roundId)}`, {
+    const rounds = await roundsFor(categoryId);
+    if (rounds.length === 0) {
+      return Response.json({ ok: true, status });
+    }
+
+    const ids = rounds.map(round => encodeURIComponent(round.id)).join(',');
+    await sb(`acllcf_results?round_id=in.(${ids})`, {
       method: 'PATCH',
       body: JSON.stringify({ status, updated_at: new Date().toISOString() })
     });
     return Response.json({ ok: true, status });
   } catch {
-    return Response.json({ error: 'Could not update the round.' }, { status: 500 });
+    return Response.json({ error: 'Could not update the category.' }, { status: 500 });
   }
 }
