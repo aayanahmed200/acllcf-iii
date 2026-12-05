@@ -3802,3 +3802,31 @@ body {
 .cta-band {
   background: rgba(238, 243, 249, 0.04);
 }
+
+/* ---------- Menu over the bright banner ---------- */
+
+.site-header .site-nav a {
+  color: rgba(9, 32, 53, 0.86);
+}
+
+.site-header .site-nav a:hover,
+.site-header .site-nav a[aria-current='page'] {
+  color: #05131f;
+}
+
+.site-header .site-mark img {
+  filter: invert(1) brightness(0.34) contrast(1.1);
+}
+
+.site-header .menu-toggle {
+  color: #08243c;
+}
+
+/* The full-screen menu is dark, so the close control goes back to white. */
+body.menu-open .site-header .menu-toggle {
+  color: var(--text);
+}
+
+body.menu-open .site-header .site-mark img {
+  filter: none;
+}

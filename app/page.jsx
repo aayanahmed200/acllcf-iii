@@ -41,11 +41,11 @@ export default function HomePage() {
         <div className="hero-media" aria-hidden="true">
           <img
             src="/campus-field.webp"
-            srcSet="/campus-field.webp 1280w, /campus-field-1920.webp 1920w, /campus-field-2560.webp 2560w"
+            srcSet="/campus-field.webp 1024w, /campus-field-1600.webp 1600w, /campus-field-2200.webp 2200w"
             sizes="100vw"
             alt=""
-            width="1280"
-            height="960"
+            width="1024"
+            height="683"
             fetchPriority="high"
             decoding="async"
             className="hero-image"
