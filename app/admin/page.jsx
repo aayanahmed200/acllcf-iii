@@ -351,10 +351,15 @@ export default function AdminPage() {
       const payload = await post('/api/admin/taxonomy', { type: 'guide' });
       const wings = payload.wings || 0;
       const categories = payload.categories || 0;
+      const renamed = payload.renamed || 0;
+      const parts = [];
+      if (wings) parts.push(`added ${wings} wing${wings === 1 ? '' : 's'}`);
+      if (categories) parts.push(`added ${categories} categor${categories === 1 ? 'y' : 'ies'}`);
+      if (renamed) parts.push(`renamed ${renamed} to the guide names`);
       setNotice(
-        wings + categories === 0
+        parts.length === 0
           ? 'The workspace already matches the category guide.'
-          : `Added ${wings} wing${wings === 1 ? '' : 's'} and ${categories} categor${categories === 1 ? 'y' : 'ies'} from the guide.`
+          : `Guide applied: ${parts.join(', ')}.`
       );
     });
   }
@@ -536,12 +541,14 @@ export default function AdminPage() {
                 <details className="panel admin-more">
                   <summary>Wings &amp; categories</summary>
                   <p className="field-hint">
-                    The category guide names thirty categories across five wings. Load them once and
-                    every dropdown here uses those exact names.
+                    The category guide names thirty categories across five wings. Applying it keeps
+                    every wing and category exactly as the guide does: a list that came from
+                    somewhere else is renamed in order, missing entries are added, nothing is
+                    deleted.
                   </p>
                   <div className="field-row admin-guide">
                     <button className="button" type="button" onClick={loadGuide} disabled={busy}>
-                      Load guide categories
+                      Use the category guide
                     </button>
                     <span className="field-hint">
                       {wings.length} wings ·{' '}
