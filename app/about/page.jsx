@@ -15,6 +15,11 @@ const COUNCIL = [
   { name: 'Momin Hashim', role: 'General Secretary of Event', slug: 'momin-hashim' }
 ];
 
+const EXTENDED = [
+  { name: 'Tawassal Khan', role: 'Head of Core Team', slug: 'tawassal-khan' },
+  { name: 'Ali Piracha', role: 'Head of Core Team', slug: 'ali-piracha' }
+];
+
 function portrait(slug) {
   const file = path.join(process.cwd(), 'public', 'council', `${slug}.jpg`);
   try {
@@ -33,6 +38,25 @@ function initials(name) {
     .map(part => part[0])
     .join('')
     .toUpperCase();
+}
+
+function CouncilCard({ person }) {
+  const photo = portrait(person.slug);
+  return (
+    <li>
+      <div className="council-photo">
+        {photo ? (
+          <img src={photo} alt={person.name} width="600" height="800" loading="lazy" />
+        ) : (
+          <span className="council-initials" aria-hidden="true">
+            {initials(person.name)}
+          </span>
+        )}
+      </div>
+      <span className="name">{person.name}</span>
+      <span className="role">{person.role}</span>
+    </li>
+  );
 }
 
 export default function AboutPage() {
@@ -61,36 +85,16 @@ export default function AboutPage() {
 
             <h2>The council</h2>
             <ul className="council">
-              {COUNCIL.map(person => {
-                const photo = portrait(person.slug);
-                return (
-                  <li key={person.name}>
-                    <div className="council-photo">
-                      {photo ? (
-                        <img src={photo} alt={person.name} width="240" height="300" loading="lazy" />
-                      ) : (
-                        <span className="council-initials" aria-hidden="true">
-                          {initials(person.name)}
-                        </span>
-                      )}
-                    </div>
-                    <span className="name">{person.name}</span>
-                    <span className="role">{person.role}</span>
-                  </li>
-                );
-              })}
+              {COUNCIL.map(person => (
+                <CouncilCard key={person.name} person={person} />
+              ))}
             </ul>
 
             <h3 className="council-subhead">Extended council</h3>
-            <ul className="council-extended">
-              <li>
-                <span className="name">Tawassal Khan</span>
-                <span className="role">Head of Core Team</span>
-              </li>
-              <li>
-                <span className="name">Ali Piracha</span>
-                <span className="role">Head of Core Team</span>
-              </li>
+            <ul className="council">
+              {EXTENDED.map(person => (
+                <CouncilCard key={person.name} person={person} />
+              ))}
             </ul>
 
             <h2>Welcome</h2>
