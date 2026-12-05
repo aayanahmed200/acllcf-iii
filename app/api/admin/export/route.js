@@ -7,8 +7,9 @@ export const dynamic = 'force-dynamic';
 function escape(value) {
   let text = String(value ?? '');
 
-  // A cell that begins with a formula character is text, not a formula.
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  // A cell that begins with a formula character is text, not a formula,
+  // including when leading spaces push the character along.
+  if (/^\s*[=+\-@\t\r]/.test(text)) text = `'${text}`;
 
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }

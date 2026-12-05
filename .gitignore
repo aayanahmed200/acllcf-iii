@@ -4,4 +4,6 @@ out/
 .DS_Store
 screens/
 admin-password.txt
-.env*.local
+.env
+.env.*
+!.env.example

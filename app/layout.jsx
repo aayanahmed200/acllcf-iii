@@ -99,7 +99,13 @@ export default function RootLayout({ children }) {
         <SpeedInsights />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(EVENT) }}
+          dangerouslySetInnerHTML={{
+            // A < in the data must never be able to close this script element.
+            __html: JSON.stringify(EVENT)
+              .replace(/</g, '\\u003c')
+              .replace(/\u2028/g, '\\u2028')
+              .replace(/\u2029/g, '\\u2029')
+          }}
         />
       </body>
     </html>
