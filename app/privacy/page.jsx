@@ -30,11 +30,11 @@ export default function PrivacyPage() {
             details.
           </p>
 
-          <h2>Staff accounts</h2>
+          <h2>Staff access</h2>
           <p>
-            Staff sign-in is invitation-only. A staff account may store an email address, an
-            account identifier, a display name and a role so category heads and
-            administrators can use the scoring workspace.
+            The staff workspace is locked with a password held by the festival office. Signing
+            in sets a session cookie in that browser. No staff names, email addresses or roles
+            are stored by this website.
           </p>
 
           <h2>Registration spreadsheet</h2>
@@ -47,10 +47,10 @@ export default function PrivacyPage() {
 
           <h2>Cookies and analytics</h2>
           <p>
-            This website does not intentionally use advertising or behavioural analytics
-            cookies. Staff authentication may use browser storage to maintain a signed-in
-            session. The contact page embeds a Google Map, which is served by Google and
-            may set its own cookies once the map loads.
+            This website sets one cookie: the staff session. Page views and loading speed are
+            measured with Vercel Analytics, which does not use cookies and does not track you
+            across other sites. The contact page embeds a Google Map, which is served by
+            Google and may set its own cookies once the map loads.
           </p>
 
           <h2>Data questions</h2>
@@ -60,10 +60,6 @@ export default function PrivacyPage() {
             sensitive personal information through the public website.
           </p>
 
-          <p>
-            This notice describes the current site implementation and is not a substitute
-            for legal advice or an organiser-approved privacy policy.
-          </p>
           </div>
         </div>
       </section>

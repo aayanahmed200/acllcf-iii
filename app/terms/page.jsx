@@ -48,10 +48,6 @@ export default function TermsPage() {
             <a href="mailto:acllcf.iii@gmail.com">acllcf.iii@gmail.com</a>.
           </p>
 
-          <p>
-            These website terms are a practical notice pending formal approval by the event
-            organisers; they are not legal advice.
-          </p>
           </div>
         </div>
       </section>

@@ -2551,12 +2551,11 @@ html { scroll-padding-top: 24px; }
 
 /* ---------- 2027: photographic shell, no hairlines ---------- */
 
+/* The scrollbar stays visible: light blue thumb, transparent track. */
 html {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: #9cc4ee transparent;
   }
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
   body::before {
     content: '';
@@ -3863,6 +3862,14 @@ body {
 .contact-card:hover {
   border-color: rgba(156, 196, 238, 0.36);
   background: rgba(156, 196, 238, 0.07);
+}
+
+/* The footer runs the full width of the page, at the header's padding. */
+.footer-row {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--pad);
 }
 
 /* With the cards gone, the register links need a visible cue. */
