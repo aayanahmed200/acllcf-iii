@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Flag from '../components/Flags';
 import Countdown from '../components/Countdown';
-import { WINGS as GUIDE_WINGS } from '../lib/guide';
+import { WINGS_IN_SITE_ORDER } from '../lib/guide';
 
 export const metadata = {
   title: 'ACLLCF III — Aitchison College Literary, Languages & Cultural Festival',
@@ -34,7 +34,6 @@ const INVITE =
 const CAT_GUIDE =
   'https://drive.google.com/file/d/1spsUG0ZKPZtNzW876ALJebNpFFZBURzm/view';
 
-const ORDER = ['english', 'french', 'german', 'faith-expression', 'heritage-horizons'];
 const FLAGS = {
   english: 'gb',
   french: 'fr',
@@ -43,16 +42,13 @@ const FLAGS = {
   'heritage-horizons': 'world'
 };
 
-const WINGS = ORDER.map(slug => {
-  const wing = GUIDE_WINGS.find(item => item.slug === slug);
-  return {
-    slug,
-    name: wing.name.replace(' Wing', ''),
-    copy: wing.blurb,
-    flag: FLAGS[slug],
-    count: `${wing.categories.length} categories`
-  };
-});
+const WINGS = WINGS_IN_SITE_ORDER.map(wing => ({
+  slug: wing.slug,
+  name: wing.name.replace(' Wing', ''),
+  copy: wing.blurb,
+  flag: FLAGS[wing.slug],
+  count: `${wing.categories.length} categories`
+}));
 
 export default function HomePage() {
   return (
@@ -101,7 +97,7 @@ export default function HomePage() {
               Delegations enter by wing. A school may enter as many categories as it can
               staff, and the overall trophy is decided on points across all five.
             </p>
-            <Link className="text-link" href="/about">
+            <Link className="button ghost" href="/about">
               About the festival
             </Link>
           </div>

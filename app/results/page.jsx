@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Flag from '../../components/Flags';
-import { WINGS } from '../../lib/guide';
+import { WINGS_IN_SITE_ORDER } from '../../lib/guide';
 import { publishedResults } from '../../lib/results';
 
 export const dynamic = 'force-dynamic';
@@ -20,20 +20,11 @@ const FLAGS = {
   'heritage-horizons': 'world'
 };
 
-// The site's wing order, as the home page lists the wings, with the flag shown
-// beside each name.
-const SITE_ORDER = [
-  'english',
-  'french',
-  'german',
-  'faith-expression',
-  'heritage-horizons'
-];
-
-const WINGS_IN_ORDER = SITE_ORDER.map(slug => {
-  const wing = WINGS.find(item => item.slug === slug);
-  return { name: wing.name, flag: FLAGS[slug] };
-});
+// The wings in the site's order, with the flag shown beside each name.
+const WINGS_IN_ORDER = WINGS_IN_SITE_ORDER.map(wing => ({
+  name: wing.name,
+  flag: FLAGS[wing.slug]
+}));
 
 function groupByWing(sheets) {
   return WINGS_IN_ORDER.map(wing => ({
