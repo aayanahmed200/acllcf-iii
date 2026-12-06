@@ -4029,8 +4029,16 @@ body {
 .board-switch {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   gap: 10px;
-  margin-bottom: 26px;
+  margin: 0 auto 22px 0;
+}
+
+.page-hero + .section.board-section {
+  padding-top: clamp(14px, 1.6vw, 20px);
 }
 
 .board-switch .button[aria-pressed='true'] {

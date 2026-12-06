@@ -47,7 +47,7 @@ export default function LeaderboardPage() {
         </div>
       </header>
 
-      <section className="section">
+      <section className="section board-section">
         <div className="wrap">
           <div className="board-switch">
             <button
