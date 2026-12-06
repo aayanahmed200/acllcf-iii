@@ -4026,12 +4026,6 @@ body {
 
 /* ---------- 2027: category points on the standings page ---------- */
 
-.category-points {
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-
 .category-filters {
   display: flex;
   flex-wrap: wrap;
