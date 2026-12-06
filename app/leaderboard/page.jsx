@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import Loader from '../../components/Loader';
+import CategoryPoints from '../../components/CategoryPoints';
 
 export default function LeaderboardPage() {
   const [data, setData] = useState(null);
   const [state, setState] = useState('loading');
+  const [view, setView] = useState('overall');
 
   const load = useCallback(async () => {
     try {
@@ -48,59 +49,82 @@ export default function LeaderboardPage() {
 
       <section className="section">
         <div className="wrap">
-          {state === 'loading' && <Loader label="Loading standings" />}
+          <div className="board-switch">
+            <button
+              className="button ghost"
+              type="button"
+              aria-pressed={view === 'overall'}
+              onClick={() => setView('overall')}
+            >
+              Overall
+            </button>
+            <button
+              className="button ghost"
+              type="button"
+              aria-pressed={view === 'category'}
+              onClick={() => setView('category')}
+            >
+              Category
+            </button>
+          </div>
 
-          {state !== 'loading' && (
+          {view === 'category' ? (
+            <CategoryPoints />
+          ) : (
             <>
-              {rows.length === 0 && (
-                <p className="board-meta board-empty">
-                  The table opens as soon as teams are registered. Teams arrive from the
-                  registration form automatically.
-                </p>
-              )}
+              {state === 'loading' && <Loader label="Loading standings" />}
 
-              {rows.length > 0 && (
+              {state !== 'loading' && (
                 <>
-                  <div className="leaderboard">
-                    <div className="lb-row lb-head">
-                      <span>Rank</span>
-                      <span>Team</span>
-                      <span>School</span>
-                      <span className="lb-points">Points</span>
-                    </div>
+                  {rows.length === 0 && (
+                    <p className="board-meta board-empty">
+                      The table opens as soon as teams are registered. Teams arrive from the
+                      registration form automatically.
+                    </p>
+                  )}
 
-                    <ol className="lb-list">
-                      {rows.map(row => (
-                        <li className="lb-row" key={`${row.team}-${row.school}`}>
-                          <span className="lb-rank">{String(row.rank).padStart(2, '0')}</span>
-                          <span className="lb-team">
-                            {row.team}
-                            {row.points > 0 && (row.rank === 1 || row.rank === 2) ? (
-                              <span className={`lb-tag ${row.rank === 1 ? 'gold' : 'silver'}`}>
-                                {row.rank === 1 ? 'Best team' : 'Runner-up'}
+                  {rows.length > 0 && (
+                    <>
+                      <div className="leaderboard">
+                        <div className="lb-row lb-head">
+                          <span>Rank</span>
+                          <span>Team</span>
+                          <span>School</span>
+                          <span className="lb-points">Points</span>
+                        </div>
+
+                        <ol className="lb-list">
+                          {rows.map(row => (
+                            <li className="lb-row" key={`${row.team}-${row.school}`}>
+                              <span className="lb-rank">
+                                {String(row.rank).padStart(2, '0')}
                               </span>
-                            ) : null}
-                          </span>
-                          <span className="lb-school">{row.school}</span>
-                          <span className="lb-points">{row.points}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
+                              <span className="lb-team">
+                                {row.team}
+                                {row.points > 0 && (row.rank === 1 || row.rank === 2) ? (
+                                  <span
+                                    className={`lb-tag ${row.rank === 1 ? 'gold' : 'silver'}`}
+                                  >
+                                    {row.rank === 1 ? 'Best team' : 'Runner-up'}
+                                  </span>
+                                ) : null}
+                              </span>
+                              <span className="lb-school">{row.school}</span>
+                              <span className="lb-points">{row.points}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
 
-                  <p className="board-meta">
-                    {data.results > 0
-                      ? `${data.results} published result${data.results === 1 ? '' : 's'} · updates every 30 seconds`
-                      : 'Provisional table — points are added as rounds are scored.'}
-                  </p>
+                      <p className="board-meta">
+                        {data.results > 0
+                          ? `${data.results} published result${data.results === 1 ? '' : 's'} · updates every 30 seconds`
+                          : 'Provisional table — points are added as rounds are scored.'}
+                      </p>
+                    </>
+                  )}
                 </>
               )}
-
-              <div className="section-actions">
-                <Link className="button ghost" href="/category-points">
-                  Category points
-                </Link>
-              </div>
             </>
           )}
         </div>

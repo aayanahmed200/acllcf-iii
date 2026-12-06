@@ -4024,7 +4024,24 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 2027: category points on the standings page ---------- */
+/* ---------- 2027: the standings switch and category points ---------- */
+
+.board-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.board-switch .button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: rgba(156, 196, 238, 0.12);
+  color: var(--accent);
+}
+
+.band-copy .button {
+  margin-top: 20px;
+}
 
 .category-filters {
   display: flex;
