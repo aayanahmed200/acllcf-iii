@@ -18,6 +18,10 @@ const sans = Inter({
   variable: '--font-inter'
 });
 
+// Set GOOGLE_SITE_VERIFICATION in Vercel to the token Search Console gives you;
+// the tag is only emitted when the value is present.
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
 export const metadata = {
   metadataBase: new URL('https://acllcf.vercel.app'),
   applicationName: 'ACLLCF III',
@@ -26,6 +30,7 @@ export const metadata = {
   publisher: 'Aitchison College',
   category: 'education',
   robots: { index: true, follow: true },
+  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
   title: {
     default: 'ACLLCF III — Aitchison College Festival',
     template: '%s | ACLLCF III'
@@ -102,6 +107,17 @@ const EVENT = {
   url: 'https://acllcf.vercel.app'
 };
 
+const ORGANISATION = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Aitchison College Literary, Languages & Cultural Festival',
+  alternateName: 'ACLLCF III',
+  url: 'https://acllcf.vercel.app',
+  logo: 'https://acllcf.vercel.app/icons/icon-512.png',
+  email: 'acllcf.iii@gmail.com',
+  sameAs: ['https://instagram.com/acllcf', 'https://linktr.ee/acllcf.iii']
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
@@ -116,7 +132,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             // A < in the data must never be able to close this script element.
-            __html: JSON.stringify(EVENT)
+            __html: JSON.stringify([EVENT, ORGANISATION])
               .replace(/</g, '\\u003c')
               .replace(/\u2028/g, '\\u2028')
               .replace(/\u2029/g, '\\u2029')
