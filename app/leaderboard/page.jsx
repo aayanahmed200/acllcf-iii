@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import Loader from '../../components/Loader';
 
 export default function LeaderboardPage() {
@@ -94,6 +95,12 @@ export default function LeaderboardPage() {
               </p>
                 </>
               )}
+
+              <div className="section-actions">
+                <Link className="text-link" href="/results">
+                  Category results, wing by wing
+                </Link>
+              </div>
             </>
           )}
         </div>

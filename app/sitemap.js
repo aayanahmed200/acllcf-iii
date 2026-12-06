@@ -9,6 +9,7 @@ export default function sitemap() {
     '/programme',
     '/register',
     '/leaderboard',
+    '/results',
     '/gallery',
     '/contact',
     '/privacy',
