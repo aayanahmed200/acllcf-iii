@@ -3,13 +3,12 @@
 import { useEffect, useState } from 'react';
 import Loader from './Loader';
 import Select from './Select';
-import { WINGS_IN_SITE_ORDER } from '../lib/guide';
-
-const WING_NAMES = WINGS_IN_SITE_ORDER.map(wing => wing.name);
+import { WING_NAMES, key, picks, wingFor, withRegisteredTeams } from '../lib/category-picks';
 
 export default function CategoryPoints() {
   const [state, setState] = useState('loading');
   const [sheets, setSheets] = useState([]);
+  const [roster, setRoster] = useState([]);
   const [wing, setWing] = useState('');
   const [category, setCategory] = useState('');
 
@@ -23,6 +22,7 @@ export default function CategoryPoints() {
         if (!response.ok) throw new Error();
         if (!active) return;
         setSheets(payload.categories || []);
+        setRoster(Array.isArray(payload.roster) ? payload.roster : []);
         setState('ready');
       } catch {
         if (active) setState('error');
@@ -34,11 +34,30 @@ export default function CategoryPoints() {
     };
   }, []);
 
-  const wings = WING_NAMES.filter(name => sheets.some(sheet => sheet.wing === name));
+  // Categories that a team picked but that no round has scored yet still get
+  // a board, placed in the wing the guide gives them.
+  const registered = [];
+
+  for (const team of roster) {
+    for (const pick of picks(team.category)) {
+      const wingName = wingFor(pick);
+      if (!wingName) continue;
+      registered.push({ category: pick, wing: wingName });
+    }
+  }
+
+  const options = [
+    ...sheets.map(sheet => ({ category: sheet.category, wing: sheet.wing })),
+    ...registered
+  ];
+
+  const wings = WING_NAMES.filter(name => options.some(option => option.wing === name));
   const chosenWing = wings.includes(wing) ? wing : wings[0] || '';
   const categories = [
     ...new Set(
-      sheets.filter(sheet => sheet.wing === chosenWing).map(sheet => sheet.category)
+      options
+        .filter(option => option.wing === chosenWing)
+        .map(option => option.category)
     )
   ].sort((a, b) => a.localeCompare(b));
   const chosenCategory = categories.includes(category) ? category : categories[0] || '';
@@ -47,20 +66,19 @@ export default function CategoryPoints() {
   );
 
   // A category can be scored round by round; its one table adds them together.
-  const totals = new Map();
+  const scored = [];
 
   for (const sheet of roundSheets) {
     for (const entry of sheet.entries) {
-      const key = `${entry.name}::${entry.school}`;
-      const row = totals.get(key) || { name: entry.name, school: entry.school, points: 0 };
-      row.points += entry.points;
-      totals.set(key, row);
+      const rowKey = `${key(entry.name)}::${key(entry.school)}`;
+      const row = scored.find(item => `${key(item.name)}::${key(item.school)}` === rowKey);
+      if (row) row.points += entry.points;
+      else scored.push({ name: entry.name, school: entry.school, points: entry.points });
     }
   }
 
-  const board = [...totals.values()].sort(
-    (a, b) => b.points - a.points || a.name.localeCompare(b.name)
-  );
+  // Every team that picked this category stands in it, scored or not.
+  const { rows: board, waiting } = withRegisteredTeams(scored, roster, chosenCategory);
 
   if (state === 'loading') return <Loader label="Loading category points" />;
 
@@ -75,7 +93,7 @@ export default function CategoryPoints() {
   if (wings.length === 0) {
     return (
       <p className="board-empty">
-        Category points appear here once a category is published.
+        Category points appear here once a team registers or a category is published.
       </p>
     );
   }
@@ -126,6 +144,14 @@ export default function CategoryPoints() {
 
       {roundSheets.length > 1 ? (
         <p className="board-meta">Points from every round of the category added together.</p>
+      ) : null}
+
+      {waiting > 0 ? (
+        <p className="board-meta">
+          {waiting === 1
+            ? 'One registered team is not scored yet.'
+            : `${waiting} registered teams are not scored yet.`}
+        </p>
       ) : null}
     </>
   );
