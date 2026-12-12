@@ -34,12 +34,17 @@ export default function CategoryPoints() {
     };
   }, []);
 
+  const teams = roster.map(team => ({
+    ...team,
+    categories: picks(team.categories?.length ? team.categories : team.category)
+  }));
+
   // Categories that a team picked but that no round has scored yet still get
   // a board, placed in the wing the guide gives them.
   const registered = [];
 
-  for (const team of roster) {
-    for (const pick of picks(team.category)) {
+  for (const team of teams) {
+    for (const pick of team.categories) {
       const wingName = wingFor(pick);
       if (!wingName) continue;
       registered.push({ category: pick, wing: wingName });
@@ -78,7 +83,7 @@ export default function CategoryPoints() {
   }
 
   // Every team that picked this category stands in it, scored or not.
-  const { rows: board, waiting } = withRegisteredTeams(scored, roster, chosenCategory);
+  const { rows: board, waiting } = withRegisteredTeams(scored, teams, chosenCategory);
 
   if (state === 'loading') return <Loader label="Loading category points" />;
 
