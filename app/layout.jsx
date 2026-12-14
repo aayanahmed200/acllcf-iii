@@ -82,6 +82,8 @@ const EVENT = {
   '@type': 'Event',
   name: 'Aitchison College Literary, Languages & Cultural Festival III',
   alternateName: 'ACLLCF III',
+  description:
+    'The third edition of the Aitchison College Literary, Languages & Cultural Festival: two days of debate, writing, theatre, music and art across five wings — English, German, French, Faith & Expression, and Heritage & Horizons — for school delegations from across Pakistan.',
   startDate: '2027-02-03T12:30:00+05:00',
   endDate: '2027-02-04T20:00:00+05:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -102,6 +104,22 @@ const EVENT = {
     '@type': 'Organization',
     name: 'Aitchison College',
     url: 'https://acllcf.vercel.app'
+  },
+  // Change this when the festival office names a guest artist or speaker.
+  performer: {
+    '@type': 'Organization',
+    name: 'Aitchison College',
+    url: 'https://acllcf.vercel.app'
+  },
+  // Entry is by delegation registration, so the lowest price is 0.
+  // If the festival office charges delegates, change price to that amount.
+  offers: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'PKR',
+    availability: 'https://schema.org/InStock',
+    url: 'https://acllcf.vercel.app/register',
+    description: 'Entry is by delegation registration through the festival office.'
   },
   image: ['https://acllcf.vercel.app/og-image.jpg'],
   url: 'https://acllcf.vercel.app'
