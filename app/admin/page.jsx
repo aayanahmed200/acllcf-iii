@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { mergeServerAndDraft } from '../../lib/score-draft';
 import Select from '../../components/Select';
+import AdminSkeleton from '../../components/AdminSkeleton';
 
 export default function AdminPage() {
   const [session, setSession] = useState('checking');
@@ -224,20 +225,7 @@ export default function AdminPage() {
   );
 
   if (session === 'checking') {
-    return (
-      <main id="main">
-        <section className="section">
-          <div className="wrap skeleton-list" aria-busy="true">
-            {[0, 1, 2].map(row => (
-              <div className="skeleton-row" key={row}>
-                <span className="skeleton skeleton-line" />
-                <span className="skeleton skeleton-points" />
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-    );
+    return <AdminSkeleton />;
   }
 
   return (
