@@ -1334,10 +1334,6 @@ select option {
 
 /* The staff placeholder copies the points sheet: bar, toolbar panel, two-column grid. */
 
-.admin-skeleton-bar {
-  align-items: center;
-}
-
 .skeleton-bar { width: 190px; height: 12px; }
 .skeleton-bar-short { width: 64px; }
 
@@ -1352,7 +1348,6 @@ select option {
 
 .admin-skeleton .skeleton-line {
   max-width: none;
-  height: 14px;
 }
 
 .skeleton-input {

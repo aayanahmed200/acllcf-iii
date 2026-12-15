@@ -19,7 +19,7 @@ export default function AdminSkeleton() {
             Loading the staff workspace
           </span>
 
-          <div className="admin-bar admin-skeleton-bar">
+          <div className="admin-bar">
             <span className="skeleton skeleton-bar" />
             <span className="skeleton skeleton-bar skeleton-bar-short" />
           </div>
